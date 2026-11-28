@@ -84,8 +84,11 @@ Awaken. To close that gap:
   props; train roof units, vents, handles, gangways and seats seen through the windows; three skyline cut-out layers
   with lit windows for parallax. Every new set should get the same layers: texture, trim, signage, small props,
   background depth.
-- **Figures.** Clothes with shape (collars, hoods, sleeves, pockets), hands that can point and hold, eyelashes and
-  blush options, better hair shapes. Walk and sit are done (2026-11-28): legs have hip, knee and ankle joints
+- **Figures.** Clothes with shape (collars, hoods, sleeves, pockets), eyelashes and blush options, better hair
+  shapes. Hands are done (2026-11-28): `handL/R` takes 'open', 'fist', 'point' or 'thumb', and `holdL/R` takes
+  'phone', 'cup' or 'ticket' (a held prop closes the hand). Props are bright and slightly oversized so they read in
+  wides. Angle a gesture across the camera, not at it: a finger or thumb aimed at the lens disappears. The thumbs-up
+  doesn't read yet at our angles. Walk and sit are done (2026-11-28): legs have hip, knee and ankle joints
   (`hipL/R`, `kneeL/R`, `bob`, `seat` in `Pose`); `walkCycle(t)` gives about 1.7 steps a second, so move a walker
   0.8 m/s along the way it faces; `SIT` plus `seat: <height>` drops the body onto a seat. Furniture is built for these
   short legs: seats about 0.32 m high (`BENCH_SEAT`). `PoseCheck` renders both poses up close.

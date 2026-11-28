@@ -57,11 +57,13 @@ const posesAt = (t: number) => {
     tilt: Math.sin(t * 1.4) * 0.07 + (t > 3.4 && t < 5.8 ? 0.12 : 0),
     nod: t > 3.3 && t < 5.9 ? Math.sin(t * 5) * 0.04 : 0,
     turn: -0.45,
-    armR: t < 5.9 ? 0.25 + gest * 0.06 : interpolate(t, [8.7, 9.2], [0.1, 0.35], clamp),
-    foreR: t < 5.9 ? -1.55 + gest * 0.2 : interpolate(t, [8.7, 9.2], [-0.1, -1.6], clamp),
+    armR: t < 5.9 ? 0.55 + gest * 0.06 : interpolate(t, [8.7, 9.2], [0.1, 0.4], clamp),
+    foreR: t < 5.9 ? -0.9 + gest * 0.2 : interpolate(t, [8.7, 9.2], [-0.1, -1.5], clamp),
     swingR: t < 5.9 ? -0.25 : 0,
     armL: 0.05,
     foreL: -0.15,
+    handR: t < 5.9 ? 'point' : t > 8.9 ? 'thumb' : 'open', // points while she explains, thumbs up at the end
+    holdL: 'ticket',
     breathe: Math.sin(t * 1.8),
     look: [-0.6, 0.1],
   };
@@ -74,6 +76,7 @@ const posesAt = (t: number) => {
     foreL: t > 8.8 ? interpolate(t, [8.8, 9.3], [0, -1.9], clamp) : -0.1,
     armR: 0.05,
     foreR: t > 6.1 && t < 8.6 ? -1.75 : -0.1, // hand to chin while he doubts
+    handR: t > 6.1 && t < 8.6 ? 'fist' : 'open',
     swingR: t > 6.1 && t < 8.6 ? -0.2 : 0,
     breathe: Math.sin(t * 1.6 + 2),
     look: [0.6, 0.15],
@@ -111,9 +114,9 @@ export const StyleF: React.FC = () => {
         <Figure look={LEADS.hoodie} pose={scarf} p={SCARF_AT} ry={0.6} />
         <Figure look={LOOKS.gran} pose={gran} p={GRAN_AT} ry={-0.6} />
         {/* a commuter sits on the bench, reading a phone in one hand */}
-        <Figure look={LOOKS.commuterA} pose={{...SIT, seat: BENCH_SEAT, eyes: 'narrow', breathe: Math.sin(t * 1.5), tilt: 0.1, look: [0.2, -0.6], armR: 0.12, swingR: -0.35, foreR: -1.55}} p={[-1.6, 0, -4.93]} ry={0.2} />
+        <Figure look={LOOKS.commuterA} pose={{...SIT, seat: BENCH_SEAT, eyes: 'narrow', breathe: Math.sin(t * 1.5), tilt: 0.1, look: [0.2, -0.6], armR: 0.12, swingR: -0.35, foreR: -1.55, holdR: 'phone'}} p={[-1.6, 0, -4.93]} ry={0.2} />
         {/* another walks up the platform toward camera at walking pace (0.8 m/s) */}
-        <Figure look={LOOKS.commuterB} pose={{...walkCycle(t), eyes: 'open', blink: t % 2.9 < 0.1 ? 1 : 0, look: [-0.2, 0]}} p={[0.55, 0, -14 + 0.8 * t]} ry={0} />
+        <Figure look={LOOKS.commuterB} pose={{...walkCycle(t), eyes: 'open', blink: t % 2.9 < 0.1 ? 1 : 0, look: [-0.2, 0], armR: 0.06, swingR: -0.1, foreR: -1.25, holdR: 'cup'}} p={[0.55, 0, -14 + 0.8 * t]} ry={0} />
         <EffectComposer multisampling={4}>
           <DepthOfField target={shot.focus} focalLength={0.02} bokehScale={shot.bokeh} />
           <Bloom intensity={0.75} luminanceThreshold={0.78} luminanceSmoothing={0.25} mipmapBlur />
