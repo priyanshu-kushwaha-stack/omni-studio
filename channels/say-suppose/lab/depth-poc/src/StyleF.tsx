@@ -8,7 +8,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing} from
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {EffectComposer, Bloom, DepthOfField, Vignette} from '@react-three/postprocessing';
-import {Figure, LOOKS, type Pose, type V3} from './three/Figure';
+import {Figure, LEADS, LOOKS, type Pose, type V3} from './three/Figure';
 import {PlatformSunset, PlatformLights} from './three/PlatformSunset';
 
 const W = 1280, H = 720;
@@ -107,7 +107,8 @@ export const StyleF: React.FC = () => {
         <CamRig pos={lerp3(shot.pos[0], shot.pos[1], p)} look={lerp3(shot.look[0], shot.look[1], p)} fov={shot.fov} />
         <PlatformLights />
         <PlatformSunset />
-        <Figure look={LOOKS.scarf} pose={scarf} p={SCARF_AT} ry={0.6} />
+        {/* the lead: teal hoodie (owner's pick, 2026-11-28) */}
+        <Figure look={LEADS.hoodie} pose={scarf} p={SCARF_AT} ry={0.6} />
         <Figure look={LOOKS.gran} pose={gran} p={GRAN_AT} ry={-0.6} />
         <Figure look={LOOKS.commuterA} pose={{eyes: 'narrow', breathe: Math.sin(t * 1.5), tilt: 0.1, look: [0.4, -0.4], foreR: -1.4, armR: 0.15}} p={[-1.5, 0, -3.6]} ry={0.9} />
         <Figure look={LOOKS.commuterB} pose={{eyes: 'open', blink: t % 2.9 < 0.1 ? 1 : 0, breathe: Math.sin(t * 1.7 + 1), look: [-0.3, 0]}} p={[0.5, 0, -8.5]} ry={2.6} />
