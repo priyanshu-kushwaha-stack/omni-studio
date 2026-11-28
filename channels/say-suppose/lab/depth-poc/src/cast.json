@@ -1,0 +1,346 @@
+{
+ "scarf": {
+  "head": {
+   "src": "cast/pieces/s5_0.png",
+   "w": 378,
+   "h": 487
+  },
+  "torso": {
+   "src": "cast/pieces/s5_1.png",
+   "w": 456,
+   "h": 773
+  },
+  "uarmL": {
+   "src": "cast/pieces/s5_2.png",
+   "w": 150,
+   "h": 476
+  },
+  "farmL": {
+   "src": "cast/pieces/s5_6.png",
+   "w": 147,
+   "h": 509
+  },
+  "uarmR": {
+   "src": "cast/pieces/s5_3.png",
+   "w": 154,
+   "h": 480
+  },
+  "farmR": {
+   "src": "cast/pieces/s5_7.png",
+   "w": 150,
+   "h": 509
+  },
+  "thighL": {
+   "src": "cast/pieces/s5_4.png",
+   "w": 145,
+   "h": 467
+  },
+  "shinL": {
+   "src": "cast/pieces/s5_8.png",
+   "w": 186,
+   "h": 532
+  },
+  "thighR": {
+   "src": "cast/pieces/s5_5.png",
+   "w": 147,
+   "h": 467
+  },
+  "shinR": {
+   "src": "cast/pieces/s5_9.png",
+   "w": 189,
+   "h": 532
+  },
+  "hip": 0.5,
+  "sh": [
+   0.206,
+   0.8
+  ],
+  "face": [
+   0.559,
+   0.604,
+   0.553
+  ],
+  "roles": [
+   "hero"
+  ],
+  "signature": "Scarf's full-colour scarf; this colour is never used on anyone else",
+  "voice": null,
+  "height": 1756.17
+ },
+ "gran": {
+  "head": {
+   "src": "cast/pieces/s3_12.png",
+   "w": 391,
+   "h": 376
+  },
+  "torso": {
+   "src": "cast/pieces/s3_11.png",
+   "w": 381,
+   "h": 598
+  },
+  "uarmL": {
+   "src": "cast/pieces/s3_13.png",
+   "w": 137,
+   "h": 368
+  },
+  "farmL": {
+   "src": "cast/pieces/s3_14.png",
+   "w": 124,
+   "h": 373
+  },
+  "uarmR": {
+   "src": "cast/pieces/s3_15.png",
+   "w": 135,
+   "h": 369
+  },
+  "farmR": {
+   "src": "cast/pieces/s3_16.png",
+   "w": 122,
+   "h": 371
+  },
+  "thighL": {
+   "src": "cast/pieces/s3_17.png",
+   "w": 138,
+   "h": 344
+  },
+  "shinL": {
+   "src": "cast/pieces/s3_18.png",
+   "w": 135,
+   "h": 366
+  },
+  "thighR": {
+   "src": "cast/pieces/s3_19.png",
+   "w": 139,
+   "h": 344
+  },
+  "shinR": {
+   "src": "cast/pieces/s3_20.png",
+   "w": 139,
+   "h": 368
+  },
+  "hip": 0.55,
+  "sh": [
+   0.152,
+   0.853
+  ],
+  "face": [
+   0.6,
+   0.508,
+   0.596
+  ],
+  "roles": [
+   "crowd",
+   "elder"
+  ],
+  "signature": "grey bun and round glasses, plum cardigan over a floral blouse, brown skirt",
+  "voice": null,
+  "height": 1329.64
+ },
+ "gent": {
+  "head": {
+   "src": "cast/pieces/s3_0.png",
+   "w": 339,
+   "h": 399
+  },
+  "torso": {
+   "src": "cast/pieces/s3_1.png",
+   "w": 343,
+   "h": 641
+  },
+  "uarmL": {
+   "src": "cast/pieces/s3_2.png",
+   "w": 131,
+   "h": 410
+  },
+  "farmL": {
+   "src": "cast/pieces/s3_7.png",
+   "w": 120,
+   "h": 410
+  },
+  "uarmR": {
+   "src": "cast/pieces/s3_3.png",
+   "w": 133,
+   "h": 409
+  },
+  "farmR": {
+   "src": "cast/pieces/s3_8.png",
+   "w": 119,
+   "h": 410
+  },
+  "thighL": {
+   "src": "cast/pieces/s3_4.png",
+   "w": 134,
+   "h": 391
+  },
+  "shinL": {
+   "src": "cast/pieces/s3_9.png",
+   "w": 140,
+   "h": 405
+  },
+  "thighR": {
+   "src": "cast/pieces/s3_5.png",
+   "w": 134,
+   "h": 392
+  },
+  "shinR": {
+   "src": "cast/pieces/s3_10.png",
+   "w": 154,
+   "h": 405
+  },
+  "hip": 0.5,
+  "sh": [
+   0.143,
+   0.869
+  ],
+  "face": [
+   0.559,
+   0.468,
+   0.649
+  ],
+  "roles": [
+   "crowd",
+   "elder"
+  ],
+  "signature": "grey swept hair, round glasses and moustache, grey overcoat, brown knit muffler",
+  "voice": null,
+  "height": 1420.56
+ },
+ "office": {
+  "head": {
+   "src": "cast/pieces/s2_0.png",
+   "w": 353,
+   "h": 353
+  },
+  "torso": {
+   "src": "cast/pieces/s2_1.png",
+   "w": 315,
+   "h": 618
+  },
+  "uarmL": {
+   "src": "cast/pieces/s2_2.png",
+   "w": 138,
+   "h": 367
+  },
+  "farmL": {
+   "src": "cast/pieces/s2_7.png",
+   "w": 104,
+   "h": 356
+  },
+  "uarmR": {
+   "src": "cast/pieces/s2_3.png",
+   "w": 138,
+   "h": 367
+  },
+  "farmR": {
+   "src": "cast/pieces/s2_8.png",
+   "w": 103,
+   "h": 352
+  },
+  "thighL": {
+   "src": "cast/pieces/office_thighL.png",
+   "w": 136,
+   "h": 283
+  },
+  "shinL": {
+   "src": "cast/pieces/s2_9.png",
+   "w": 108,
+   "h": 374
+  },
+  "thighR": {
+   "src": "cast/pieces/office_thighR.png",
+   "w": 144,
+   "h": 281
+  },
+  "shinR": {
+   "src": "cast/pieces/office_shinR.png",
+   "w": 108,
+   "h": 374
+  },
+  "hip": 0.62,
+  "sh": [
+   0.133,
+   0.87
+  ],
+  "face": [
+   0.56,
+   0.553,
+   0.541
+  ],
+  "roles": [
+   "crowd",
+   "office-worker"
+  ],
+  "signature": "brown bob with pearl earrings, camel coat over a cream turtleneck",
+  "voice": null,
+  "height": 1317.19
+ },
+ "student": {
+  "head": {
+   "src": "cast/pieces/s2_11.png",
+   "w": 354,
+   "h": 403
+  },
+  "torso": {
+   "src": "cast/pieces/s2_12.png",
+   "w": 330,
+   "h": 507
+  },
+  "uarmL": {
+   "src": "cast/pieces/s2_13.png",
+   "w": 124,
+   "h": 350
+  },
+  "farmL": {
+   "src": "cast/pieces/s2_14.png",
+   "w": 103,
+   "h": 356
+  },
+  "uarmR": {
+   "src": "cast/pieces/s2_15.png",
+   "w": 126,
+   "h": 354
+  },
+  "farmR": {
+   "src": "cast/pieces/s2_16.png",
+   "w": 104,
+   "h": 354
+  },
+  "thighL": {
+   "src": "cast/pieces/student_thighL.png",
+   "w": 139,
+   "h": 267
+  },
+  "shinL": {
+   "src": "cast/pieces/s2_18.png",
+   "w": 119,
+   "h": 358
+  },
+  "thighR": {
+   "src": "cast/pieces/student_thighR.png",
+   "w": 140,
+   "h": 267
+  },
+  "shinR": {
+   "src": "cast/pieces/student_shinR.png",
+   "w": 119,
+   "h": 358
+  },
+  "hip": 0.86,
+  "sh": [
+   0.142,
+   0.855
+  ],
+  "face": [
+   0.534,
+   0.633,
+   0.61
+  ],
+  "roles": [
+   "crowd",
+   "student"
+  ],
+  "signature": "spiky black hair, navy high-collar school jacket with gold buttons",
+  "voice": null,
+  "height": 1388.59
+ }
+}
