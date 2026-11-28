@@ -57,13 +57,16 @@ another Awaken video:
    angry, happy, blink, lashes), a hair cap from a small library (messy, bun, cap, hat, long), capsule body and limbs,
    mitten hands, clothes as colours and a few add-ons (scarf, glasses, skirt, apron). A thin back-face glow hull
    outlines it. A character is a short spec, so the cast costs nothing to keep consistent.
-5. **Shoot in the grammar.** Each beat gets a two-shot, then a speaker close-up, a reaction close-up and back to the
+5. **Lens: the 0.5x look** (owner, 2026-11-28: zoom out, figures a little taller). Use ultra-wide lenses: about a 74-76° vertical
+   FOV for wides, 64-66° for close-ups. Keep the camera low (0.45-0.9 m) and close, looking slightly up, so the figures
+   tower and the set stretches away. The figures use a tall build (longer legs and body, same head).
+6. **Shoot in the grammar.** Each beat gets a two-shot, then a speaker close-up, a reaction close-up and back to the
    two-shot, 2-3 s per shot. Each shot has a slow push or truck that settles before the cut. Put a foreground object in
    front of the action in wides. Close-ups use DOF with focus on the head. Inserts and in-world cards carry the facts.
-6. **Act with eyes, heads and hands.** Expressions change on the beat (doubt to narrow, anger to slant, joy to arcs),
+7. **Act with eyes, heads and hands.** Expressions change on the beat (doubt to narrow, anger to slant, joy to arcs),
    blinks every 3-4 s, head tilts, breathing, gestures. Owner bans still apply: no lip-sync, no MiniMax H3, no wobble or
    line-boil (the camera and rig move; artwork never deforms).
-7. **Render** through `python -m studio.jobs run --queue render`, `--gl=angle`, one render at a time on the Mac.
+8. **Render** through `python -m studio.jobs run --queue render`, `--gl=angle`, one render at a time on the Mac.
 
 ## Gap to close before it is film-ready
 

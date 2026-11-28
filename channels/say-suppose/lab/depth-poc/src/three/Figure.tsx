@@ -124,17 +124,17 @@ const Hair: React.FC<{look: Look; m: THREE.Material}> = ({look, m}) => {
 
 const Arm: React.FC<{side: -1 | 1; a: number; fore: number; swing: number; coat: THREE.Material; trim: THREE.Material; y: number}> = ({side, a, fore, swing, coat, trim, y}) => (
   <group position={[side * 0.2, y, 0]} rotation={[swing, 0, side * (0.1 + a)]}>
-    <mesh position={[0, -0.1, 0]} material={coat} castShadow>
-      <capsuleGeometry args={[0.055, 0.13, 4, 12]} />
+    <mesh position={[0, -0.12, 0]} material={coat} castShadow>
+      <capsuleGeometry args={[0.055, 0.17, 4, 12]} />
     </mesh>
-    <group position={[0, -0.2, 0]} rotation={[fore, 0, 0]}>
-      <mesh position={[0, -0.075, 0]} material={coat} castShadow>
-        <capsuleGeometry args={[0.05, 0.1, 4, 12]} />
+    <group position={[0, -0.24, 0]} rotation={[fore, 0, 0]}>
+      <mesh position={[0, -0.095, 0]} material={coat} castShadow>
+        <capsuleGeometry args={[0.05, 0.14, 4, 12]} />
       </mesh>
-      <mesh position={[0, -0.14, 0]} rotation={[Math.PI / 2, 0, 0]} material={trim}>
+      <mesh position={[0, -0.18, 0]} rotation={[Math.PI / 2, 0, 0]} material={trim}>
         <torusGeometry args={[0.045, 0.014, 8, 16]} />
       </mesh>
-      <group position={[0, -0.19, 0.005]}>
+      <group position={[0, -0.23, 0.005]}>
         <mesh scale={[1, 1.1, 0.75]} material={SHARED.hand} castShadow>
           <sphereGeometry args={[0.056, 14, 10]} />
         </mesh>
@@ -163,9 +163,10 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
     }),
     [look],
   );
-  const k = look.h / 1.25;
+  const k = look.h / 1.45; // h is the figure's full height in metres-ish
   const br = pose.breathe ?? 0;
-  const legY = 0.42, torsoY = legY + 0.23, neckY = torsoY + 0.25, headY = neckY + R * 0.93;
+  // tall build (owner, 2026-11-28: 'tall characters a little'): longer legs and body, same head
+  const legY = 0.54, torsoY = legY + 0.26, neckY = torsoY + 0.28, headY = neckY + R * 0.93;
   const skirt = !!look.skirt;
   return (
     <group position={p} rotation={[0, ry, 0]} scale={k}>
@@ -185,31 +186,31 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
       <group rotation={[pose.lean ?? 0, 0, 0]} scale={[1, 1 + br * 0.012, 1]}>
         {skirt && (
           <mesh position={[0, legY + 0.03, 0]} material={m.skirt} castShadow>
-            <cylinderGeometry args={[0.16, 0.22, 0.24, 24]} />
+            <cylinderGeometry args={[0.16, 0.23, 0.3, 24]} />
           </mesh>
         )}
         <mesh position={[0, torsoY, 0]} material={m.coat} castShadow>
-          <capsuleGeometry args={[0.19, 0.21, 8, 18]} />
+          <capsuleGeometry args={[0.18, 0.28, 8, 18]} />
         </mesh>
         <mesh position={[0, torsoY / 1.035, 0]} scale={1.035} material={SHARED.glow}>
-          <capsuleGeometry args={[0.19, 0.21, 8, 18]} />
+          <capsuleGeometry args={[0.18, 0.28, 8, 18]} />
         </mesh>
         {/* hem and front placket give the coat a shape */}
-        <mesh position={[0, torsoY - 0.17, 0]} rotation={[Math.PI / 2, 0, 0]} material={m.trim}>
-          <torusGeometry args={[0.175, 0.018, 8, 28]} />
+        <mesh position={[0, torsoY - 0.2, 0]} rotation={[Math.PI / 2, 0, 0]} material={m.trim}>
+          <torusGeometry args={[0.165, 0.018, 8, 28]} />
         </mesh>
-        <mesh position={[0, torsoY, 0.188]} material={m.trim}>
-          <boxGeometry args={[0.022, 0.36, 0.01]} />
+        <mesh position={[0, torsoY, 0.178]} material={m.trim}>
+          <boxGeometry args={[0.022, 0.44, 0.01]} />
         </mesh>
         {look.buttons &&
-          [0.1, 0.02, -0.06].map((dy) => (
-            <mesh key={dy} position={[0.03, torsoY + dy, 0.19]} material={m.buttons}>
+          [0.12, 0.03, -0.06, -0.15].map((dy) => (
+            <mesh key={dy} position={[0.03, torsoY + dy, 0.18]} material={m.buttons}>
               <sphereGeometry args={[0.014, 10, 8]} />
             </mesh>
           ))}
         {look.pockets &&
           [-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.1, torsoY - 0.09, 0.172]} rotation={[0, s * 0.45, 0]} material={m.trim}>
+            <mesh key={s} position={[s * 0.1, torsoY - 0.11, 0.165]} rotation={[0, s * 0.45, 0]} material={m.trim}>
               <boxGeometry args={[0.075, 0.012, 0.012]} />
             </mesh>
           ))}
@@ -236,8 +237,8 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
             </mesh>
           </>
         )}
-        <Arm side={-1} a={pose.armL ?? 0} fore={pose.foreL ?? 0} swing={pose.swingL ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.15} />
-        <Arm side={1} a={pose.armR ?? 0} fore={pose.foreR ?? 0} swing={pose.swingR ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.15} />
+        <Arm side={-1} a={pose.armL ?? 0} fore={pose.foreL ?? 0} swing={pose.swingL ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.19} />
+        <Arm side={1} a={pose.armR ?? 0} fore={pose.foreR ?? 0} swing={pose.swingR ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.19} />
         <group position={[0, headY, 0]} rotation={[pose.nod ?? 0, pose.turn ?? 0, pose.tilt ?? 0]}>
           <mesh material={SHARED.head} castShadow>
             <sphereGeometry args={[R, 48, 32]} />
@@ -272,8 +273,8 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
 };
 
 export const LOOKS: Record<string, Look> = {
-  scarf: {coat: '#36303a', coatTrim: '#2a252d', trousers: '#2a2830', shoes: '#3a3438', h: 1.25, hair: 'messy', hairColor: '#4a3122', scarf: '#64a03c', pockets: true},
-  gran: {coat: '#a3647f', coatTrim: '#8a4f68', trousers: '#2a2224', shoes: '#6a4430', h: 1.12, hair: 'bun', hairColor: '#c2bcba', skirt: '#7a5638', glasses: '#c9933f', lashes: true, blush: true, buttons: '#f3e7d8', socks: '#8a5a6a', collar: true},
-  commuterA: {coat: '#d07a3a', coatTrim: '#b5622a', trousers: '#2f3550', shoes: '#ece6dc', h: 1.3, hair: 'cap', hairColor: '#2f4a7a', hood: true},
-  commuterB: {coat: '#4f7fa8', coatTrim: '#3d6a8f', trousers: '#2b2b33', shoes: '#30282a', h: 1.18, hair: 'long', hairColor: '#3a2418', lashes: true, collar: true},
+  scarf: {coat: '#36303a', coatTrim: '#2a252d', trousers: '#2a2830', shoes: '#3a3438', h: 1.5, hair: 'messy', hairColor: '#4a3122', scarf: '#64a03c', pockets: true},
+  gran: {coat: '#a3647f', coatTrim: '#8a4f68', trousers: '#2a2224', shoes: '#6a4430', h: 1.34, hair: 'bun', hairColor: '#c2bcba', skirt: '#7a5638', glasses: '#c9933f', lashes: true, blush: true, buttons: '#f3e7d8', socks: '#8a5a6a', collar: true},
+  commuterA: {coat: '#d07a3a', coatTrim: '#b5622a', trousers: '#2f3550', shoes: '#ece6dc', h: 1.55, hair: 'cap', hairColor: '#2f4a7a', hood: true},
+  commuterB: {coat: '#4f7fa8', coatTrim: '#3d6a8f', trousers: '#2b2b33', shoes: '#30282a', h: 1.42, hair: 'long', hairColor: '#3a2418', lashes: true, collar: true},
 };

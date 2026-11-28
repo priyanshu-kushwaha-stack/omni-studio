@@ -32,15 +32,17 @@ const SCARF_AT: V3 = [-0.8, 0, 0.35], GRAN_AT: V3 = [0.1, 0, -0.15];
 const lerp3 = (a: V3, b: V3, p: number): V3 => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p];
 
 type Shot = {from: number; to: number; pos: [V3, V3]; look: [V3, V3]; fov: number; focus: V3; bokeh: number};
+// 0.5x look (owner, 2026-11-28): an ultra-wide lens, the camera low and close, so the figures tower a little and the
+// set stretches away behind them. Head heights: Scarf about 1.45, Gran about 1.3.
 const SHOTS: Shot[] = [
-  // the scenario's own view: down the platform toward the sunset, train on the right; slow push
-  {from: 0, to: 3.3, pos: [[-0.35, 1.3, 4.4], [-0.3, 1.22, 3.7]], look: [[0.35, 0.95, -6], [0.3, 0.92, -6]], fov: 46, focus: [-0.35, 0.9, 0.1], bokeh: 1.2},
-  // close-up on Gran from beside Scarf: the train windows and the sunset go soft behind her
-  {from: 3.3, to: 5.9, pos: [[-0.75, 1.0, 1.35], [-0.68, 0.98, 1.15]], look: [[0.1, 0.96, -0.15], [0.1, 0.96, -0.15]], fov: 30, focus: [0.1, 0.98, -0.15], bokeh: 5},
-  // reaction close-up on Scarf from Gran's side: posters, clock and plants soft behind him
-  {from: 5.9, to: 8.6, pos: [[0.35, 1.08, 1.0], [0.3, 1.06, 0.85]], look: [[-0.8, 1.06, 0.35], [-0.8, 1.06, 0.35]], fov: 30, focus: [-0.8, 1.08, 0.35], bokeh: 5},
-  // front three-quarter two-shot from the train side, low; posters and plants behind them; slow truck
-  {from: 8.6, to: 12, pos: [[1.05, 0.72, 2.7], [0.85, 0.74, 2.45]], look: [[-0.55, 0.85, -0.3], [-0.6, 0.85, -0.3]], fov: 38, focus: [-0.35, 0.85, 0.1], bokeh: 1.8},
+  // down the platform toward the sunset, train on the right; low and wide, slow push
+  {from: 0, to: 3.3, pos: [[0.15, 0.62, 2.45], [0.1, 0.6, 2.0]], look: [[-0.1, 1.05, -6], [-0.12, 1.02, -6]], fov: 76, focus: [-0.35, 1.0, 0.1], bokeh: 0.8},
+  // close on Gran from just beside Scarf, low, looking up a little
+  {from: 3.3, to: 5.9, pos: [[-0.3, 0.92, 0.82], [-0.27, 0.92, 0.7]], look: [[0.05, 1.12, -0.15], [0.05, 1.12, -0.15]], fov: 64, focus: [0.1, 1.28, -0.15], bokeh: 3},
+  // close on Scarf from Gran's side, low
+  {from: 5.9, to: 8.6, pos: [[0.0, 0.9, 1.0], [-0.04, 0.9, 0.9]], look: [[-0.8, 1.35, 0.35], [-0.8, 1.35, 0.35]], fov: 66, focus: [-0.8, 1.42, 0.35], bokeh: 3},
+  // front three-quarter two-shot from the train side, very low and wide; slow truck
+  {from: 8.6, to: 12, pos: [[0.75, 0.45, 1.85], [0.6, 0.47, 1.7]], look: [[-0.5, 1.05, -0.3], [-0.55, 1.05, -0.3]], fov: 74, focus: [-0.35, 1.0, 0.1], bokeh: 0.9},
 ];
 
 const posesAt = (t: number) => {
