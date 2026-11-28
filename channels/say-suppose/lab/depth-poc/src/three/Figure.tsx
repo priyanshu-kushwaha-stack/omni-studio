@@ -200,17 +200,20 @@ const Arm: React.FC<{side: -1 | 1; a: number; fore: number; swing: number; coat:
   </group>
 );
 
+// clothes glow a little in their own colour, so they stay bright under a warm, dim set (owner, 2026-11-28: bright clothes)
+const cloth = (c: string, roughness: number) => std(c, roughness, {emissive: c, emissiveIntensity: 0.18});
+
 export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({look, pose, p, ry}) => {
   const m = useMemo(
     () => ({
-      coat: std(look.coat, 0.85),
-      trim: std(look.coatTrim ?? look.coat, 0.8),
-      trousers: std(look.trousers, 0.85),
+      coat: cloth(look.coat, 0.85),
+      trim: cloth(look.coatTrim ?? look.coat, 0.8),
+      trousers: cloth(look.trousers, 0.85),
       shoes: std(look.shoes, 0.5),
       sole: std(look.sole ?? '#efe8de', 0.6),
       hair: std(look.hairColor, 0.65),
-      scarf: std(look.scarf ?? '#000', 0.95),
-      skirt: std(look.skirt ?? '#000', 0.85),
+      scarf: cloth(look.scarf ?? '#000', 0.95),
+      skirt: cloth(look.skirt ?? '#000', 0.85),
       glasses: std(look.glasses ?? '#c9933f', 0.3, {metalness: 0.7}),
       buttons: std(look.buttons ?? '#f0e6d6', 0.4),
       socks: std(look.socks ?? look.trousers, 0.85),
@@ -346,7 +349,7 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
 
 // Lead-character options (owner, 2026-11-28: "change the main character, make it look like one").
 export const LEADS: Record<string, Look> = {
-  hoodie: {coat: '#2f9e9a', coatTrim: '#258582', trousers: '#2d3550', shoes: '#f2ede4', sole: '#ffffff', h: 1.5, hair: 'swoop', hairColor: '#8a5a34', hood: true, strings: '#f2ede4', pockets: true},
+  hoodie: {coat: '#18d4e0', coatTrim: '#10b0c0', trousers: '#3346a8', shoes: '#f2ede4', sole: '#ffffff', h: 1.5, hair: 'swoop', hairColor: '#8a5a34', hood: true, strings: '#f2ede4', pockets: true},
   scarfBright: {coat: '#e2a93a', coatTrim: '#c98f22', trousers: '#33363f', shoes: '#3a3438', sole: '#f2ede4', h: 1.5, hair: 'swoop', hairColor: '#6a4128', scarf: '#5fa23c', collar: true, pockets: true},
   beanie: {coat: '#e2683a', coatTrim: '#c9552c', trousers: '#2f3a4a', shoes: '#e9e4da', sole: '#ffffff', h: 1.5, hair: 'beanie', hairColor: '#3a2618', hat: '#f2c34a', hood: true, strings: '#f2ede4', backpack: '#3e6b8f'},
   curly: {coat: '#f4efe6', coatTrim: '#d8d0c2', trousers: '#4a5a8a', shoes: '#c94a3a', sole: '#ffffff', h: 1.5, hair: 'curly', hairColor: '#5a3622', scarf: '#d9534f', backpack: '#2f6a4a'},
@@ -354,7 +357,7 @@ export const LEADS: Record<string, Look> = {
 
 export const LOOKS: Record<string, Look> = {
   scarf: {coat: '#36303a', coatTrim: '#2a252d', trousers: '#2a2830', shoes: '#3a3438', h: 1.5, hair: 'messy', hairColor: '#4a3122', scarf: '#64a03c', pockets: true},
-  gran: {coat: '#a3647f', coatTrim: '#8a4f68', trousers: '#2a2224', shoes: '#6a4430', h: 1.34, hair: 'bun', hairColor: '#c2bcba', skirt: '#7a5638', glasses: '#c9933f', lashes: true, blush: true, buttons: '#f3e7d8', socks: '#8a5a6a', collar: true},
-  commuterA: {coat: '#d07a3a', coatTrim: '#b5622a', trousers: '#2f3550', shoes: '#ece6dc', h: 1.55, hair: 'cap', hairColor: '#2f4a7a', hood: true},
-  commuterB: {coat: '#4f7fa8', coatTrim: '#3d6a8f', trousers: '#2b2b33', shoes: '#30282a', h: 1.42, hair: 'long', hairColor: '#3a2418', lashes: true, collar: true},
+  gran: {coat: '#ee4f93', coatTrim: '#cc3a78', trousers: '#2a2224', shoes: '#8a4a2a', h: 1.34, hair: 'bun', hairColor: '#c2bcba', skirt: '#f5b52e', glasses: '#e0a23a', lashes: true, blush: true, buttons: '#fff4e2', socks: '#7fd0ff', collar: true},
+  commuterA: {coat: '#ff8a1f', coatTrim: '#e06f10', trousers: '#2f55d0', shoes: '#ffffff', h: 1.55, hair: 'cap', hairColor: '#e8322e', hood: true},
+  commuterB: {coat: '#8a5cf0', coatTrim: '#7044d6', trousers: '#2b2b33', shoes: '#30282a', h: 1.42, hair: 'long', hairColor: '#3a2418', lashes: true, collar: true},
 };

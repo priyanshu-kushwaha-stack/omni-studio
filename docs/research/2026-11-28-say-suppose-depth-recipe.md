@@ -57,9 +57,11 @@ another Awaken video:
    angry, happy, blink, lashes), a hair cap from a small library (messy, bun, cap, hat, long), capsule body and limbs,
    mitten hands, clothes as colours and a few add-ons (scarf, glasses, skirt, apron). A thin back-face glow hull
    outlines it. A character is a short spec, so the cast costs nothing to keep consistent. The main character is
-   `LEADS.hoodie` in `lab/depth-poc/src/three/Figure.tsx`: teal hoodie with hood, drawstrings and a front pocket,
-   swoop hair, dark trousers, white trainers, a little taller than Gran (owner's pick of four, 2026-11-28; the old
-   Scarf is retired). The other three options stay in `LEADS` for side characters.
+   `LEADS.hoodie` in `lab/depth-poc/src/three/Figure.tsx`: bright cyan hoodie with hood, drawstrings and a front
+   pocket, swoop hair, royal-blue trousers, white trainers, a little taller than Gran (owner's pick of four, 2026-11-28; the old
+   Scarf is retired). The other three options stay in `LEADS` for side characters. **Clothes are bright** (owner,
+   2026-11-28): saturated colours (cyan, hot pink, mustard, orange, violet, royal blue), and clothing materials glow
+   faintly in their own colour (`cloth()`, emissive 0.18) so warm, dim sets don't mute them.
 5. **Lens: the 0.5x look** (owner, 2026-11-28: zoom out, figures a little taller). Use ultra-wide lenses: about a 74-76° vertical
    FOV for wides, 64-66° for close-ups. Keep the camera low (0.45-0.9 m) and close, looking slightly up, so the figures
    tower and the set stretches away. The figures use a tall build (longer legs and body, same head).
