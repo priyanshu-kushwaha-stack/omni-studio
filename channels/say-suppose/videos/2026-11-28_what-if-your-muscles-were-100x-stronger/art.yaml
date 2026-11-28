@@ -65,7 +65,8 @@ items:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
   images: 1
   credits: 2
-  job: null
+  job: 2a219726-e09f-402d-a91e-e99f9491f867
+  file: art/sets/kitchen/wide.png
 - name: street outside the station, wide plate
   kind: set
   prompt: set-plate.md
@@ -118,7 +119,8 @@ items:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
   images: 1
   credits: 2
-  job: null
+  job: 80291277-7977-4885-a2e5-d0160cd1a7ad
+  file: art/sets/street/wide.png
 - name: platform with the train, wide plate
   kind: set
   prompt: set-plate.md
@@ -172,7 +174,8 @@ items:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
   images: 1
   credits: 2
-  job: null
+  job: c21ede10-e5d1-45b8-b841-6c70e1bdd0e5
+  file: art/sets/platform/wide.png
 - name: platform, close on the train door
   kind: set
   prompt: set-plate.md
@@ -225,10 +228,11 @@ items:
     photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
   refs:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
-  - the platform wide plate's job, once made
+  - c21ede10-e5d1-45b8-b841-6c70e1bdd0e5
   images: 1
   credits: 2
-  job: null
+  job: 2a281048-56f9-4f37-82b6-a9ef33996b3a
+  file: art/sets/platform/close.png
 - name: platform from above, high plate
   kind: set
   prompt: set-plate.md
@@ -282,7 +286,8 @@ items:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
   images: 1
   credits: 2
-  job: null
+  job: dede763f-7d6d-43c0-875f-daef0d80711a
+  file: art/sets/platform/high.png
 - name: gym, wide plate
   kind: set
   prompt: set-plate.md
@@ -333,7 +338,8 @@ items:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
   images: 1
   credits: 2
-  job: null
+  job: d7fd61d9-a787-4ca8-ba43-366e68da39af
+  file: art/sets/gym/wide.png
 - name: clinic room, wide plate
   kind: set
   prompt: set-plate.md
@@ -384,7 +390,8 @@ items:
   - 2ecb2081-44cd-4d71-bf7f-5ef855371405
   images: 1
   credits: 2
-  job: null
+  job: 571c15e1-d5da-4991-bffa-64104b84b084
+  file: art/sets/clinic/wide.png
 - name: bodybuilder, lineup sheet
   kind: cast
   prompt: cast-lineup.md
@@ -438,7 +445,8 @@ items:
   - ca00753c
   images: 1
   credits: 2
-  job: null
+  job: 6924ae6d-a7a6-4186-b4fd-938bb3b10232
+  file: art/cast/sheets/bodybuilder-lineup.png
 - name: bodybuilder, parts sheet (with the car, jam jar and table props)
   kind: cast
   prompt: parts-sheet.md
@@ -482,10 +490,11 @@ items:
 
     photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
   refs:
-  - the bodybuilder lineup job, once made
+  - 6924ae6d-a7a6-4186-b4fd-938bb3b10232
   images: 1
   credits: 2
-  job: null
+  job: 452555b1-97b6-4a79-bf39-1fd93a98435a
+  file: art/cast/sheets/bodybuilder-parts.png
 - name: doctor, lineup sheet
   kind: cast
   prompt: cast-lineup.md
@@ -537,7 +546,8 @@ items:
   refs: *id001
   images: 1
   credits: 2
-  job: null
+  job: f634def9-1b6b-4b4f-a9fe-15a7a7c75816
+  file: art/cast/sheets/doctor-lineup.png
 - name: doctor, parts sheet
   kind: cast
   prompt: parts-sheet.md
@@ -580,10 +590,11 @@ items:
 
     photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
   refs:
-  - the doctor lineup job, once made
+  - f634def9-1b6b-4b4f-a9fe-15a7a7c75816
   images: 1
   credits: 2
-  job: null
+  job: 95a9fd42-01f2-4ade-b5f8-74892bbb30d9
+  file: art/cast/sheets/doctor-parts.png
 thumbnail_quote: '30 credits spent: 15 images x 2 (GPT Image 2.6), in three rounds the owner OKed in chat on 2026-11-28
   (6, 12, 12); not part of the art quote above.'
 thumbnails:

@@ -1,0 +1,13 @@
+channel: say-suppose
+format: film
+stage: story_script
+severity: low
+example: '2026-11-28_what-if-your-muscles-were-100x-stronger: prompts/script.md asks
+  for ''TOPIC: <title> SCRIPT: <script>'' on one line, but studio/claims.py reads
+  that whole line as spoken, so a title with digits (100x) and any year in digits
+  (the prompt allows years as digits) fail ''spoken number with no claim id'' on a
+  what-if film. Worked around by putting ''# TOPIC: ...'' on its own heading line
+  and writing the year in words.'
+recorded_at: '2026-11-28T06:19:03.804040+00:00'
+note: Fix either the prompt layout or claims.spoken_lines (skip the TOPIC prefix;
+  allow 4-digit years or the 100x title).

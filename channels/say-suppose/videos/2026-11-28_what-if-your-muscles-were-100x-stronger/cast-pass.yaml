@@ -1,0 +1,589 @@
+lines:
+- n: 1
+  text: A morning platform.
+  speaker: narrator
+- n: 2
+  text: A crowd has backed away into a perfect circle.
+  speaker: narrator
+- n: 3
+  text: And you're standing alone in the middle of it.
+  speaker: narrator
+- n: 4
+  text: At your feet lies a train door.
+  speaker: narrator
+- n: 5
+  text: Peeled open... like the lid of a tin.
+  speaker: narrator
+- n: 6
+  text: Your hands are shaking.
+  speaker: narrator
+- n: 7
+  text: What did I do?
+  speaker: narrator
+- n: 8
+  text: Nobody answers.
+  speaker: narrator
+- n: 9
+  text: Nobody moves.
+  speaker: narrator
+- n: 10
+  text: This morning... you couldn't open a jam jar.
+  speaker: narrator
+- n: 11
+  text: Yesterday.
+  speaker: narrator
+- n: 12
+  text: You, skinny, red in the face, losing to the jam jar.
+  speaker: narrator
+- n: 13
+  text: Gran takes it from you.
+  speaker: narrator
+- n: 14
+  text: One twist.
+  speaker: narrator
+- n: 15
+  text: Pop.
+  speaker: narrator
+- n: 16
+  text: She tucks a rice ball into your hand.
+  speaker: narrator
+- n: 17
+  text: Eat something, love.
+  speaker: gran
+- n: 18
+  text: Overnight, every muscle in your body starts pulling a hundred times harder.
+  speaker: narrator
+- n: 19
+  text: Only the muscle.
+  speaker: narrator
+- n: 20
+  text: Your bones?
+  speaker: narrator
+- n: 21
+  text: Same bones.
+  speaker: narrator
+- n: 22
+  text: Your tendons?
+  speaker: narrator
+- n: 23
+  text: Same.
+  speaker: narrator
+- n: 24
+  text: Your skin, your nerves... exactly the same.
+  speaker: narrator
+- n: 25
+  text: Remember that.
+  speaker: narrator
+- n: 26
+  text: So what if your muscles were a hundred times stronger?
+  speaker: narrator
+- n: 27
+  text: The alarm.
+  speaker: narrator
+- n: 28
+  text: You tap snooze... and your thumb goes straight through the phone.
+  speaker: narrator
+- n: 29
+  text: An adult hand squeezes with about forty kilos.
+  speaker: narrator
+- n: 30
+  text: You?
+  speaker: narrator
+- n: 31
+  text: Four tonnes.
+  speaker: narrator
+- n: 32
+  text: Breakfast.
+  speaker: narrator
+- n: 33
+  text: Your fork ties itself into a knot.
+  speaker: narrator
+- n: 34
+  text: The bowl is in pieces.
+  speaker: narrator
+- n: 35
+  text: Gran stares.
+  speaker: narrator
+- n: 36
+  text: Your cousin stares.
+  speaker: narrator
+- n: 37
+  text: Dude... what is wrong with your hands?
+  speaker: student
+- n: 38
+  text: A human jaw bites with up to seven hundred newtons.
+  speaker: narrator
+- n: 39
+  text: That's a grown man standing on one tooth.
+  speaker: narrator
+- n: 40
+  text: A hundred times that is a truck... and your teeth are still teeth.
+  speaker: narrator
+- n: 41
+  text: You learn to chew like you're defusing something.
+  speaker: narrator
+- n: 42
+  text: A beginner deadlifts about seventy kilos.
+  speaker: narrator
+- n: 43
+  text: So you lift seven tonnes.
+  speaker: narrator
+- n: 44
+  text: Heavier than a bull elephant.
+  speaker: narrator
+- n: 45
+  text: You lift a parked car with one hand.
+  speaker: narrator
+- n: 46
+  text: Easy.
+  speaker: narrator
+- n: 47
+  text: Then the pavement cracks.
+  speaker: narrator
+- n: 48
+  text: All seven tonnes... on two shoes.
+  speaker: narrator
+- n: 49
+  text: 'Plus: you''re a crane.'
+  speaker: narrator
+- n: 50
+  text: 'Minus: you''re a crane... in sneakers.'
+  speaker: narrator
+- n: 51
+  text: The catch?
+  speaker: narrator
+- n: 52
+  text: A stalled bus.
+  speaker: narrator
+- n: 53
+  text: You push.
+  speaker: narrator
+- n: 54
+  text: And your feet just slide.
+  speaker: narrator
+- n: 55
+  text: You still weigh seventy kilos.
+  speaker: narrator
+- n: 56
+  text: The ground only grips you as hard as you press down.
+  speaker: narrator
+- n: 57
+  text: But where it gets really crazy... is the jump.
+  speaker: narrator
+- n: 58
+  text: Same legs.
+  speaker: narrator
+- n: 59
+  text: Same push.
+  speaker: narrator
+- n: 60
+  text: A hundred times the energy.
+  speaker: narrator
+- n: 61
+  text: A forty centimetre hop becomes forty metres.
+  speaker: narrator
+- n: 62
+  text: A thirteen storey building.
+  speaker: narrator
+- n: 63
+  text: Your cousin films the whole thing.
+  speaker: narrator
+- n: 64
+  text: This is going everywhere!
+  speaker: student
+- n: 65
+  text: You come down at a hundred kilometres an hour.
+  speaker: narrator
+- n: 66
+  text: The throw is stranger.
+  speaker: narrator
+- n: 67
+  text: A hundred times the energy is only ten times the speed.
+  speaker: narrator
+- n: 68
+  text: A lazy eighty kilometre toss leaves your hand at eight hundred.
+  speaker: narrator
+- n: 69
+  text: A passenger jet.
+  speaker: narrator
+- n: 70
+  text: The fastest pitch ever recorded?
+  speaker: narrator
+- n: 71
+  text: One hundred and seventy.
+  speaker: narrator
+- n: 72
+  text: By lunch, the clip has a hundred million views.
+  speaker: narrator
+- n: 73
+  text: The strongest man at the gym wants a handshake.
+  speaker: narrator
+- n: 74
+  text: Big fan, mate!
+  speaker: bodybuilder
+- n: 75
+  text: Shake on it?
+  speaker: bodybuilder
+- n: 76
+  text: You don't dare.
+  speaker: narrator
+- n: 77
+  text: Fine.
+  speaker: bodybuilder
+- n: 78
+  text: Arm wrestle me, then.
+  speaker: bodybuilder
+- n: 79
+  text: You try to lose gently.
+  speaker: narrator
+- n: 80
+  text: The table snaps in half... and he's the one who's scared.
+  speaker: narrator
+- n: 81
+  text: Mate... what are you?
+  speaker: bodybuilder
+- n: 82
+  text: Sorry!
+  speaker: narrator
+- n: 83
+  text: The heaviest deadlift ever is five hundred and ten kilos.
+  speaker: narrator
+- n: 84
+  text: You're almost fourteen of those.
+  speaker: narrator
+- n: 85
+  text: By dinner, every sport on Earth has banned you.
+  speaker: narrator
+- n: 86
+  text: Amazing.
+  speaker: narrator
+- n: 87
+  text: And awful.
+  speaker: narrator
+- n: 88
+  text: And there's a cost.
+  speaker: narrator
+- n: 89
+  text: Your arm aches.
+  speaker: narrator
+- n: 90
+  text: So you see a doctor.
+  speaker: narrator
+- n: 91
+  text: She clips your X-ray to the lightbox.
+  speaker: narrator
+- n: 92
+  text: Hairline cracks... all the way down your forearm.
+  speaker: narrator
+- n: 93
+  text: From one arm wrestle.
+  speaker: narrator
+- n: 94
+  text: These are the same bones you had last week.
+  speaker: doctor
+- n: 95
+  text: A muscle only pulls.
+  speaker: doctor
+- n: 96
+  text: Tendon and bone take the load.
+  speaker: doctor
+- n: 97
+  text: Yours are still built for the old you.
+  speaker: doctor
+- n: 98
+  text: Running, your heel tendon takes up to twelve times your body weight.
+  speaker: narrator
+- n: 99
+  text: Now the muscle pulling on it... is a hundred times stronger.
+  speaker: narrator
+- n: 100
+  text: Young sprinters have pulled chips of bone clean off their hips.
+  speaker: narrator
+- n: 101
+  text: Your body has a brake for this.
+  speaker: narrator
+- n: 102
+  text: Sensors in your tendons that tell the muscle to ease off.
+  speaker: narrator
+- n: 103
+  text: Now the brake is a hundred times too weak.
+  speaker: narrator
+- n: 104
+  text: Worse... the harder a muscle pulls, the more it trembles.
+  speaker: narrator
+- n: 105
+  text: Your tiniest slip is now a hundred slips.
+  speaker: narrator
+- n: 106
+  text: You can't button a shirt.
+  speaker: narrator
+- n: 107
+  text: And then there's Gran.
+  speaker: narrator
+- n: 108
+  text: Every morning she takes your arm through the station crowd.
+  speaker: narrator
+- n: 109
+  text: She taps her cane twice at the gate.
+  speaker: narrator
+- n: 110
+  text: And she presses a rice ball into your palm.
+  speaker: narrator
+- n: 111
+  text: Hold it like it's asleep.
+  speaker: gran
+- n: 112
+  text: Today... it bursts between your fingers.
+  speaker: narrator
+- n: 113
+  text: She holds out her hand.
+  speaker: narrator
+- n: 114
+  text: You hide yours behind your back.
+  speaker: narrator
+- n: 115
+  text: The steel pillar you leaned on... has your handprint in it.
+  speaker: narrator
+- n: 116
+  text: Did I do something wrong, love?
+  speaker: gran
+- n: 117
+  text: So every night, you practise.
+  speaker: narrator
+- n: 118
+  text: An egg in two fingers.
+  speaker: narrator
+- n: 119
+  text: A rice ball.
+  speaker: narrator
+- n: 120
+  text: A hug around a lamppost... that folds in half.
+  speaker: narrator
+- n: 121
+  text: Forty one burst.
+  speaker: narrator
+- n: 122
+  text: None held.
+  speaker: narrator
+- n: 123
+  text: Monday.
+  speaker: narrator
+- n: 124
+  text: The morning platform.
+  speaker: narrator
+- n: 125
+  text: You walk one step apart from her now.
+  speaker: narrator
+- n: 126
+  text: Why so far away, love?
+  speaker: gran
+- n: 127
+  text: The doors close.
+  speaker: narrator
+- n: 128
+  text: On the strap of Gran's cane.
+  speaker: narrator
+- n: 129
+  text: The train starts to roll.
+  speaker: narrator
+- n: 130
+  text: And it pulls her.
+  speaker: narrator
+- n: 131
+  text: Down the platform.
+  speaker: narrator
+- n: 132
+  text: Toward the end wall.
+  speaker: narrator
+- n: 133
+  text: Her feet can't keep up.
+  speaker: narrator
+- n: 134
+  text: You can tear that door open.
+  speaker: narrator
+- n: 135
+  text: But a full power pull will rip your own arm apart.
+  speaker: narrator
+- n: 136
+  text: Tendon from bone.
+  speaker: narrator
+- n: 137
+  text: For good.
+  speaker: narrator
+- n: 138
+  text: And the other hand... the one that catches her... must close on a wrist as thin as a rice ball.
+  speaker: narrator
+- n: 139
+  text: Forty one burst.
+  speaker: narrator
+- n: 140
+  text: None held.
+  speaker: narrator
+- n: 141
+  text: How fast can you be gentle?
+  speaker: narrator
+- n: 142
+  text: Your arm... or your Gran.
+  speaker: narrator
+- n: 143
+  text: You choose her.
+  speaker: narrator
+- n: 144
+  text: Left hand on the door.
+  speaker: narrator
+- n: 145
+  text: Full power.
+  speaker: narrator
+- n: 146
+  text: Steel peels like paper.
+  speaker: narrator
+- n: 147
+  text: And the tendon in your arm lets go with it.
+  speaker: narrator
+- n: 148
+  text: Right hand around her wrist.
+  speaker: narrator
+- n: 149
+  text: Held like it's asleep.
+  speaker: narrator
+- n: 150
+  text: And for the first time... nothing bursts.
+  speaker: narrator
+- n: 151
+  text: The train stops.
+  speaker: narrator
+- n: 152
+  text: The crowd backs away into a circle.
+  speaker: narrator
+- n: 153
+  text: The door at your feet.
+  speaker: narrator
+- n: 154
+  text: What did I do?
+  speaker: narrator
+- n: 155
+  text: Then Gran walks into the circle... and takes your good hand.
+  speaker: narrator
+- n: 156
+  text: You held me, love.
+  speaker: gran
+- n: 157
+  text: You held me.
+  speaker: gran
+- n: 158
+  text: The strength is still in that arm.
+  speaker: narrator
+- n: 159
+  text: Nothing ties it to the bone anymore.
+  speaker: narrator
+- n: 160
+  text: You spent it once.
+  speaker: narrator
+- n: 161
+  text: On her.
+  speaker: narrator
+- n: 162
+  text: Is any of this real?
+  speaker: narrator
+- n: 163
+  text: Not a hundred times.
+  speaker: narrator
+- n: 164
+  text: But the pieces are.
+  speaker: narrator
+- n: 165
+  text: In two thousand four, doctors described a boy in Berlin.
+  speaker: narrator
+- n: 166
+  text: He was born without the gene that limits muscle growth.
+  speaker: narrator
+- n: 167
+  text: At four and a half, he held two three kilo dumbbells, arms straight out.
+  speaker: narrator
+- n: 168
+  text: And those tendon sensors?
+  speaker: narrator
+- n: 169
+  text: You have them right now.
+  speaker: narrator
+- n: 170
+  text: Telling your muscles to ease off before they pull too hard.
+  speaker: narrator
+- n: 171
+  text: You're stronger than you're allowed to feel.
+  speaker: narrator
+- n: 172
+  text: So how strong are you... really?
+  speaker: narrator
+- n: 173
+  text: Weeks later.
+  speaker: narrator
+- n: 174
+  text: Arm in a sling.
+  speaker: narrator
+- n: 175
+  text: Back at the gate.
+  speaker: narrator
+- n: 176
+  text: Gran presses a rice ball into your good hand... and it holds.
+  speaker: narrator
+- n: 177
+  text: Then she taps her cane twice.
+  speaker: narrator
+- n: 178
+  text: And the steel handle crumples in her fingers.
+  speaker: narrator
+- n: 179
+  text: She looks at it.
+  speaker: narrator
+- n: 180
+  text: She looks at you.
+  speaker: narrator
+- n: 181
+  text: Uh oh.
+  speaker: narrator
+- n: 182
+  text: What do you think?
+  speaker: narrator
+- n: 183
+  text: Tell us the first thing you would lift.
+  speaker: narrator
+- n: 184
+  text: And which body part should we supercharge next?
+  speaker: narrator
+- n: 185
+  text: Hit like, and subscribe for more What Ifs.
+  speaker: narrator
+claims:
+- n: 29
+  claim: An adult's maximum hand grip is about forty kilograms.
+- n: 38
+  claim: Maximum human bite force is up to about seven hundred newtons.
+- n: 44
+  claim: A bull African bush elephant weighs up to about six tonnes.
+- n: 61
+  claim: An average standing vertical jump is about forty centimetres, and jump height scales with the energy the legs put in.
+- n: 65
+  claim: Falling from forty metres, you land at about a hundred kilometres an hour.
+- n: 67
+  claim: Speed grows with the square root of energy, so a hundred times the energy gives ten times the speed.
+- n: 71
+  claim: The fastest recorded baseball pitch is about one hundred and seventy kilometres an hour.
+- n: 83
+  claim: The heaviest deadlift on record is five hundred and ten kilograms.
+- n: 96
+  claim: A muscle only pulls, and its tendon and bone carry the load.
+- n: 98
+  claim: In running, the Achilles tendon can carry up to about twelve times body weight.
+- n: 100
+  claim: Sudden hard muscle contractions in young athletes can pull fragments of bone off the pelvis.
+- n: 102
+  claim: Sensors in the tendons, the Golgi tendon organs, inhibit the muscle that is pulling.
+- n: 104
+  claim: A muscle's force gets noisier in proportion to how hard it pulls.
+- n: 147
+  claim: A tendon can tear off the bone under one heavy load.
+- n: 166
+  claim: In 2004, doctors described a boy in Berlin with a mutation that switched off myostatin, the gene that limits muscle growth.
+- n: 167
+  claim: At four and a half, the boy could hold two three-kilogram dumbbells with his arms extended.

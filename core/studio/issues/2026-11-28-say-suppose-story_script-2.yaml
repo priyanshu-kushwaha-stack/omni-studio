@@ -1,0 +1,11 @@
+channel: say-suppose
+format: film
+stage: story_script
+severity: medium
+example: '2026-11-28_what-if-your-muscles-were-100x-stronger: voices.py stopped with
+  ''missing <main>/channels/say-suppose/brand/voice/narrator-b-cool.txt''. The fresh-worktree
+  setup in RESTART.md does not mention it; the text had to be copied from COOL_TEXT
+  in narrator.py at tag say-suppose-v1.'
+recorded_at: '2026-11-28T06:21:25.107898+00:00'
+note: Commit the reference text next to the kit (or the brand folder) so the first
+  voice run works.

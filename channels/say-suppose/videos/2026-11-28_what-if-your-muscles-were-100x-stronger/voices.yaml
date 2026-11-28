@@ -1,0 +1,6 @@
+# voices.yaml: character id -> voice (prompts/character-voice.md). Free local Qwen3 VoiceDesign; wins over the library.
+# Seeds picked by the agent from pitch measurements, not by ear (2026-11-28); the owner picks by ear from audio/sweep/.
+gran: {desc: "An elderly female alto: a grandmother of about seventy-five who walks her grandchild to the station every morning. Soft, warm and a little creaky, unhurried and fond, gently teasing, clear diction, natural pace, casual modern English.", seed: 37}
+student: {desc: "A young male tenor: a cheeky boy of about twelve, the hero's kid cousin, who films everything on his phone. Bright, fast and excitable, voice not yet broken, clear diction, natural pace, casual modern English.", seed: 23}
+bodybuilder: {desc: "A big male bass: a huge, friendly gym regular in his thirties. Deep, booming and chesty, loud and good-natured, slightly breathless with excitement, clear diction, natural pace, casual modern English.", seed: 37}
+doctor: {desc: "A middle-aged female mezzo: a brisk, kind hospital doctor of about fifty. Dry, calm and precise, matter-of-fact with a hint of warmth, clear diction, natural pace, casual modern English.", seed: 11}

@@ -1,0 +1,12 @@
+channel: say-suppose
+format: film
+stage: story_script
+severity: high
+example: '2026-11-28_what-if-your-muscles-were-100x-stronger: Library.stage merges
+  a video''s art/cast and art/sets over the library as one symlink per file (_merge);
+  the Remotion render''s static server answers 404 for file symlinks (s4_4.png, office_thighR.png
+  ...), so the first film with its own art could not render. Worked around by replacing
+  the staged file links in public/cast and public/sets with copies (cp -L).'
+recorded_at: '2026-11-28T06:30:19.520785+00:00'
+note: Have _merge hardlink or copy files, or link directories, so --public-dir serves
+  them.
