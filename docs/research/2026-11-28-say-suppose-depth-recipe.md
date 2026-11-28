@@ -75,8 +75,13 @@ another Awaken video:
 
 The first pass of E (12 s on the platform) proved the look and the grammar, but the owner rates its detail well below
 Awaken. To close that gap:
-- **Set detail.** Many more props per set, bevelled edges, wall textures (tiles, wood grain, posters), skirting and
-  trim, plants, signage text. The scenario images set the target for each set.
+- **Set detail.** First pass done on the platform (2026-11-28, `three/PlatformDetail.tsx`, shared helpers in
+  `three/setParts.tsx`): canvas textures for plaster, panel seams, ceiling tiles and varied scuffed floor tiles;
+  pilasters, skirting, cornice, conduit, light housings, roof columns; a hanging platform sign, map, timetable, speaker,
+  camera, extinguisher, exit sign and suitcase; edge coping and a tactile strip; bevelled boxes (`R`) for the train and
+  props; train roof units, vents, handles, gangways and seats seen through the windows; three skyline cut-out layers
+  with lit windows for parallax. Every new set should get the same layers: texture, trim, signage, small props,
+  background depth. Still open: floor reflections and visible light beams.
 - **Figures.** Clothes with shape (collars, hoods, sleeves, pockets), hands that can point and hold, eyelashes and
   blush options, better hair shapes. Walk and sit poses.
 - **Light.** Warmer pools, stronger contrast, volumetric beams where the reference has them, and reflections on floors.

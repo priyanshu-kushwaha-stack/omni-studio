@@ -6,24 +6,8 @@
 // the departure board, the tiles and the sky. Lab code: not the kit.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-
-type V3 = [number, number, number];
-const std = (color: string, roughness = 0.8, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({color, roughness, ...extra});
-
-const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
-  const c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
-  draw(c.getContext('2d')!);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
-  if (repeat) {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(...repeat);
-  }
-  return t;
-};
+import {B, R, canvasTex, rng, std, type V3} from './setParts';
+import {PlatformDetail} from './PlatformDetail';
 
 const skyTex = () =>
   canvasTex(2048, 1024, (g) => {
@@ -60,27 +44,100 @@ const skyTex = () =>
     }
   });
 
+// floor tiles with a little colour variation per tile, dark grout and scuffs
 const tileTex = () =>
+  canvasTex(
+    1024,
+    1024,
+    (g) => {
+      const r = rng(7);
+      g.fillStyle = '#7d6c70';
+      g.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 8; i++)
+        for (let j = 0; j < 8; j++) {
+          const v = Math.floor(r() * 14) - 7;
+          g.fillStyle = `rgb(${186 + v},${165 + v},${167 + v})`;
+          g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122);
+          g.fillStyle = 'rgba(255,255,255,.06)'; // top-left bevel light
+          g.fillRect(i * 128 + 3, j * 128 + 3, 122, 5);
+          g.fillStyle = 'rgba(60,40,50,.08)';
+          g.fillRect(i * 128 + 3, j * 128 + 120, 122, 5);
+        }
+      for (let k = 0; k < 90; k++) {
+        g.fillStyle = `rgba(70,50,60,${0.04 + r() * 0.06})`;
+        g.beginPath();
+        g.ellipse(r() * 1024, r() * 1024, 4 + r() * 22, 2 + r() * 8, r() * 3, 0, 7);
+        g.fill();
+      }
+    },
+    [1.075, 15],
+  );
+
+// wall plaster with faint panel seams and a darker band of grime near the floor
+const wallTex = (base: [number, number, number], seams: number) =>
+  canvasTex(1024, 512, (g) => {
+    const r = rng(base[0] + seams);
+    g.fillStyle = `rgb(${base.join(',')})`;
+    g.fillRect(0, 0, 1024, 512);
+    for (let k = 0; k < 1400; k++) {
+      g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.035)' : 'rgba(60,40,40,.04)';
+      g.fillRect(r() * 1024, r() * 512, 2 + r() * 6, 2 + r() * 6);
+    }
+    for (let i = 1; i < seams; i++) {
+      const x = (i / seams) * 1024;
+      g.fillStyle = 'rgba(60,40,45,.22)';
+      g.fillRect(x - 1, 0, 2, 512);
+      g.fillStyle = 'rgba(255,240,230,.12)';
+      g.fillRect(x + 1, 0, 2, 512);
+    }
+    const gr = g.createLinearGradient(0, 380, 0, 512);
+    gr.addColorStop(0, 'rgba(50,30,35,0)');
+    gr.addColorStop(1, 'rgba(50,30,35,.25)');
+    g.fillStyle = gr;
+    g.fillRect(0, 380, 1024, 132);
+  });
+
+// ceiling tiles in a light grid
+const ceilTex = () =>
   canvasTex(
     512,
     512,
     (g) => {
-      g.fillStyle = '#b9a4a6';
+      g.fillStyle = '#5e4e58';
       g.fillRect(0, 0, 512, 512);
       for (let i = 0; i < 4; i++)
         for (let j = 0; j < 4; j++) {
-          g.fillStyle = (i + j) % 2 ? '#bda8aa' : '#b5a0a3';
-          g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122);
+          g.fillStyle = (i * 3 + j) % 5 ? '#94808c' : '#8d7985';
+          g.fillRect(i * 128 + 4, j * 128 + 4, 120, 120);
+          g.fillStyle = 'rgba(50,35,45,.12)';
+          for (let d = 0; d < 30; d++) g.fillRect(i * 128 + 10 + ((d * 37) % 108), j * 128 + 10 + ((d * 53) % 108), 2, 2);
         }
-      g.strokeStyle = '#8f7c80';
-      g.lineWidth = 5;
-      for (let k = 0; k <= 512; k += 128) {
-        g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 512); g.stroke();
-        g.beginPath(); g.moveTo(0, k); g.lineTo(512, k); g.stroke();
-      }
     },
-    [6, 30],
+    [2, 4],
   );
+
+// the view into a car: warm ceiling light, seat backs and a few heads
+const trainWinTex = () =>
+  canvasTex(256, 192, (g) => {
+    const s = g.createLinearGradient(0, 0, 0, 192);
+    s.addColorStop(0, '#ffe7b8');
+    s.addColorStop(0.5, '#ffcf8a');
+    s.addColorStop(1, '#c88a5a');
+    g.fillStyle = s;
+    g.fillRect(0, 0, 256, 192);
+    g.fillStyle = 'rgba(255,250,230,.9)';
+    g.fillRect(0, 8, 256, 10);
+    g.fillStyle = 'rgba(170,90,70,.75)';
+    for (let x = 6; x < 256; x += 42) {
+      g.beginPath();
+      g.moveTo(x, 192); g.lineTo(x + 2, 150); g.quadraticCurveTo(x + 15, 140, x + 28, 150); g.lineTo(x + 30, 192);
+      g.fill();
+    }
+    g.fillStyle = 'rgba(58,42,46,.8)';
+    g.beginPath(); g.arc(104, 140, 11, 0, 7); g.fill();
+    g.fillStyle = '#6a5a5e';
+    g.fillRect(0, 40, 256, 4); // luggage rack
+  });
 
 const posterTex = (kind: 0 | 1 | 2) =>
   canvasTex(256, 384, (g) => {
@@ -124,12 +181,6 @@ const machineTex = () =>
     g.fillStyle = '#e8b04a'; g.fillRect(185, 150, 40, 120);
     g.fillStyle = '#222'; g.fillRect(60, 330, 140, 30);
   });
-
-const B: React.FC<{p: V3; s: V3; m: THREE.Material; cast?: boolean; r?: V3}> = ({p, s, m, cast = true, r}) => (
-  <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow>
-    <boxGeometry args={s} />
-  </mesh>
-);
 
 const Plant: React.FC<{p: V3; s?: number; pot: THREE.Material; leaf: THREE.Material}> = ({p, s = 1, pot, leaf}) => (
   <group position={p} scale={s}>
@@ -185,7 +236,7 @@ const TrainCar: React.FC<{z: number; m: Record<string, THREE.Material>}> = ({z, 
   const wins = [-5.4, -3.6, 3.6, 5.4], doors = [-1.6, 1.6];
   return (
     <group position={[2.65, 0.3, z]}>
-      <B p={[0, 1.15, 0]} s={[2.2, 2.3, L]} m={m.body} />
+      <R p={[0, 1.15, 0]} s={[2.2, 2.3, L]} m={m.body} rad={0.1} />
       <mesh position={[0, 2.3, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.32]} material={m.body} castShadow>
         <cylinderGeometry args={[1.1, 1.1, L, 32, 1, false, 0, Math.PI]} />
       </mesh>
@@ -205,6 +256,15 @@ const TrainCar: React.FC<{z: number; m: Record<string, THREE.Material>}> = ({z, 
         </group>
       ))}
       <B p={[-1.12, 0.45, 0.6]} s={[0.01, 0.12, 0.18]} m={m.lamp} cast={false} />
+      {/* small parts: roof units, vents, door handles, car number, step, gangway bellows, underframe boxes */}
+      {[-4.5, 4.5].map((uz) => <R key={uz} p={[0, 2.72, uz]} s={[1.3, 0.22, 2.2]} m={m.roofBox} rad={0.06} />)}
+      {[-4.5, 4.5].map((uz) => [-0.4, 0, 0.4].map((k) => <B key={`${uz}${k}`} p={[-0.66, 2.72, uz + k]} s={[0.02, 0.12, 0.28]} m={m.vent} cast={false} />))}
+      {[-6.6, 6.6].map((vz) => [0, 1, 2, 3].map((k) => <B key={`${vz}${k}`} p={[-1.112, 0.95 - k * 0.07, vz]} s={[0.01, 0.025, 0.5]} m={m.vent} cast={false} />))}
+      {doors.map((dz) => [-0.06, 0.06].map((k) => <B key={`${dz}${k}`} p={[-1.13, 1.0, dz + k]} s={[0.02, 0.3, 0.025]} m={m.metal} cast={false} />))}
+      {doors.map((dz) => <B key={`s${dz}`} p={[-1.15, -0.02, dz]} s={[0.12, 0.05, 1.3]} m={m.metal} />)}
+      <B p={[-1.112, 1.98, -4.5]} s={[0.01, 0.14, 0.5]} m={m.frame} cast={false} />
+      {[-7.05, 7.05].map((gz) => <R key={gz} p={[0, 1.25, gz]} s={[1.7, 2.2, 0.2]} m={m.rubber} rad={0.05} />)}
+      {[-3, 0, 3].map((bz) => <R key={bz} p={[-0.2, -0.12, bz]} s={[1.4, 0.3, 1.6]} m={m.under} rad={0.03} />)}
       {/* pantograph */}
       <group position={[0, 2.68, -2]}>
         <B p={[0, 0.25, 0]} s={[0.04, 0.6, 0.04]} m={m.metal} r={[0, 0, 0.6]} />
@@ -219,14 +279,15 @@ export const PlatformSunset: React.FC = () => {
   const m = useMemo(() => {
     const tiles = tileTex();
     return {
-      floor: std('#ffffff', 0.32, {map: tiles}),
+      floor: std('#ffffff', 0.26, {map: tiles}),
       edge: std('#9a8a8a', 0.6),
       track: std('#3a2a30', 0.9),
       yellow: std('#f2c230', 0.55),
-      wallLow: std('#7f8a82', 0.8),
-      wall: std('#b39a8e', 0.9),
-      wallDark: std('#8e7870', 0.9),
-      ceiling: std('#8a7380', 0.9),
+      wallLow: std('#ffffff', 0.8, {map: wallTex([127, 138, 130], 7)}),
+      wall: std('#ffffff', 0.9, {map: wallTex([179, 154, 142], 1)}),
+      wallLeft: std('#ffffff', 0.9, {map: wallTex([179, 154, 142], 7)}),
+      wallDark: std('#ffffff', 0.9, {map: wallTex([142, 120, 112], 1)}),
+      ceiling: std('#ffffff', 0.9, {map: ceilTex()}),
       beam: std('#6e5c66', 0.8),
       frame: std('#3a3036', 0.5),
       sky: new THREE.MeshBasicMaterial({map: skyTex(), toneMapped: false, fog: false}),
@@ -252,7 +313,10 @@ export const PlatformSunset: React.FC = () => {
         under: std('#3a3236', 0.7),
         frame: std('#4a4044', 0.5),
         door: std('#e0742c', 0.55),
-        win: new THREE.MeshStandardMaterial({color: '#4a3020', emissive: '#ffcf8a', emissiveIntensity: 1.05, roughness: 0.2}),
+        win: new THREE.MeshStandardMaterial({color: '#ffffff', map: trainWinTex(), emissive: '#ffffff', emissiveMap: trainWinTex(), emissiveIntensity: 0.85, roughness: 0.15}),
+        roofBox: std('#d8cfc2', 0.6),
+        vent: std('#8a8288', 0.5),
+        rubber: std('#2a2428', 0.8),
         lamp: new THREE.MeshStandardMaterial({color: '#ff9a6a', emissive: '#ff8a5a', emissiveIntensity: 1.5}),
         metal: std('#3c3a40', 0.4, {metalness: 0.5}),
       } as Record<string, THREE.Material>,
@@ -280,7 +344,7 @@ export const PlatformSunset: React.FC = () => {
         <planeGeometry args={[4, 60]} />
       </mesh>
       {/* left wall with a lower dado, posters, clock, alcove with ticket machine */}
-      <B p={[-2.85, 1.8, -1.2]} s={[0.15, 3.6, 8.6]} m={m.wall} cast={false} />
+      <B p={[-2.85, 1.8, -1.2]} s={[0.15, 3.6, 8.6]} m={m.wallLeft} cast={false} />
       <B p={[-2.76, 0.5, -1.2]} s={[0.04, 1.0, 8.6]} m={m.wallLow} cast={false} />
       <B p={[-2.74, 1.0, -1.2]} s={[0.05, 0.05, 8.6]} m={m.frame} cast={false} />
       <B p={[-2.76, 2.25, 1.6]} s={[0.02, 1.15, 0.78]} m={m.p0} cast={false} />
@@ -341,6 +405,7 @@ export const PlatformSunset: React.FC = () => {
       <mesh position={[2.65, 4.75, -20]} rotation={[Math.PI / 2, 0, 0]} material={m.metal}>
         <cylinderGeometry args={[0.012, 0.012, 60, 6]} />
       </mesh>
+      <PlatformDetail />
       {/* train */}
       {[2, -12.4, -26.8, -41.2].map((z) => <TrainCar key={z} z={z} m={m.train} />)}
     </>
@@ -363,11 +428,11 @@ export const PlatformLights: React.FC = () => {
   }, []);
   return (
     <>
-      <hemisphereLight args={['#b39ad0', '#5a3a4a', 0.55]} />
+      <hemisphereLight args={['#b39ad0', '#5a3a4a', 0.45]} />
       <primitive object={sun} />
       <primitive object={sun.target} />
       {[1.8, -1.0, -3.8].map((z) => (
-        <pointLight key={z} position={[-0.7, 3.3, z]} intensity={2.4} distance={6} decay={1.6} color="#ffe2c0" />
+        <pointLight key={z} position={[-0.7, 3.3, z]} intensity={2.8} distance={6} decay={1.6} color="#ffd9b0" />
       ))}
       <pointLight position={[1.3, 1.6, 0]} intensity={1.2} distance={3.5} decay={2} color="#ffcf8a" />
     </>
