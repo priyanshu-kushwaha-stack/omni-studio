@@ -98,3 +98,11 @@ export const CeilingPools: React.FC<{zs: number[]}> = ({zs}) => {
     </>
   );
 };
+
+// The low sun, seen through the back window from every shot. It is the source for the god-ray post effect: the
+// window frame, the walls and the figures block it, so crisp rays stream past their edges toward the camera.
+export const makeSun = () => {
+  const s = new THREE.Mesh(new THREE.SphereGeometry(1.6, 32, 16), new THREE.MeshBasicMaterial({color: '#fff0c8', fog: false, toneMapped: false}));
+  s.position.set(-7, 7.5, -40);
+  return s;
+};

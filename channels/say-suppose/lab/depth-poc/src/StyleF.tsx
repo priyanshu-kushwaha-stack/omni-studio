@@ -2,14 +2,16 @@
 // figures. Same beat as every other take: Gran explains, Scarf doubts, then both smile. Shot grammar from the
 // reference: two-shot, speaker close-up, reaction close-up, reverse two-shot; 2.6-3.4 s each with a slow move.
 // Lab code: not the kit.
-import React from 'react';
+import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import {EffectComposer, Bloom, DepthOfField, Vignette} from '@react-three/postprocessing';
+import {EffectComposer, Bloom, DepthOfField, GodRays, Vignette} from '@react-three/postprocessing';
+import {KernelSize} from 'postprocessing';
 import {Figure, LEADS, LOOKS, type Pose, type V3} from './three/Figure';
 import {PlatformSunset, PlatformLights} from './three/PlatformSunset';
+import {makeSun} from './three/PlatformAtmos';
 
 const W = 1280, H = 720;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
@@ -101,18 +103,21 @@ export const StyleF: React.FC = () => {
   const shot = SHOTS.find((s) => t >= s.from && t < s.to) ?? SHOTS[SHOTS.length - 1];
   const p = interpolate(t, [shot.from, shot.to], [0, 1], {...clamp, easing: ease});
   const {gran, scarf} = posesAt(t);
+  const sun = useMemo(makeSun, []);
   return (
     <AbsoluteFill style={{background: '#2a1d2c'}}>
       <ThreeCanvas width={W} height={H} dpr={1} shadows gl={{antialias: true}}>
         <CamRig pos={lerp3(shot.pos[0], shot.pos[1], p)} look={lerp3(shot.look[0], shot.look[1], p)} fov={shot.fov} />
         <PlatformLights />
         <PlatformSunset />
+        <primitive object={sun} />
         {/* the lead: teal hoodie (owner's pick, 2026-11-28) */}
         <Figure look={LEADS.hoodie} pose={scarf} p={SCARF_AT} ry={0.6} />
         <Figure look={LOOKS.gran} pose={gran} p={GRAN_AT} ry={-0.6} />
         <Figure look={LOOKS.commuterA} pose={{eyes: 'narrow', breathe: Math.sin(t * 1.5), tilt: 0.1, look: [0.4, -0.4], foreR: -1.4, armR: 0.15}} p={[-1.5, 0, -3.6]} ry={0.9} />
         <Figure look={LOOKS.commuterB} pose={{eyes: 'open', blink: t % 2.9 < 0.1 ? 1 : 0, breathe: Math.sin(t * 1.7 + 1), look: [-0.3, 0]}} p={[0.5, 0, -8.5]} ry={2.6} />
         <EffectComposer multisampling={4}>
+          <GodRays sun={sun} samples={100} density={0.98} decay={0.97} weight={0.6} exposure={0.5} clampMax={1} kernelSize={KernelSize.VERY_SMALL} blur={false} />
           <DepthOfField target={shot.focus} focalLength={0.02} bokehScale={shot.bokeh} />
           <Bloom intensity={0.75} luminanceThreshold={0.78} luminanceSmoothing={0.25} mipmapBlur />
           <Vignette offset={0.3} darkness={0.45} />

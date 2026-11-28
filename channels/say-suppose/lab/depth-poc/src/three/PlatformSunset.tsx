@@ -419,7 +419,7 @@ export const PlatformSunset: React.FC = () => {
 export const PlatformLights: React.FC = () => {
   const sun = useMemo(() => {
     const l = new THREE.DirectionalLight('#ffad78', 3.2);
-    l.position.set(1.5, 3.2, -24);
+    l.position.set(-4.4, 4.6, -24.3); // same direction as the sun disc, so window light falls on the floor
     l.castShadow = true;
     l.shadow.mapSize.set(2048, 2048);
     const sc = l.shadow.camera as THREE.OrthographicCamera;
