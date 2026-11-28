@@ -1,0 +1,37 @@
+# Set scenarios (step 1 of docs/research/2026-11-28-say-suppose-depth-recipe.md). Free, local: FLUX.2 klein 4B through
+# mflux in .venv-media, 1344x768, 4 steps, -q 8. Same prompt + seed gives the same image again. Images live once in the
+# main checkout's channels/say-suppose/library/scenarios/ (git-ignored, like the rest of the library media).
+style: >-
+  stylized 3D animated film still, low-poly toon render like a cozy indie game, smooth matte materials, soft rounded
+  bevelled shapes, rich small props everywhere, warm practical lights in a darker room, soft cast shadows, gentle bloom,
+  shallow depth of field, cinematic composition, no people, no characters, no text, no letters
+scenarios:
+  - file: platform-sunset.png
+    seed: 11
+    status: picked for the platform (owner, 2026-11-28); built as lab/depth-poc/src/three/PlatformSunset.tsx
+    prompt: >-
+      small city train platform at sunset, seen from platform level, tiled floor with yellow edge line, a cream and
+      orange commuter train with glowing windows on the right, tall windows on the far wall showing a flat pink and
+      orange skyline, wooden bench, wall clock, vending machine, posters, hanging departure board with amber lights,
+      potted plants
+  - file: station-waiting-room-dusk.png
+    seed: 23
+    status: kept for another place (owner, 2026-11-28; "not as that is a platform", usable elsewhere)
+    prompt: >-
+      cozy little station waiting area at dusk, three-quarter view, big arched windows onto a purple city skyline with
+      lit windows, wooden benches, a ticket counter with a glass screen, round wall clock, pendant lamps with green
+      shades casting warm pools of light, tiled floor with reflections, notice board with flyers, a newspaper stand
+  - file: metro-platform-night.png
+    seed: 37
+    status: kept for another scenario (owner, 2026-11-28; "all 4 looks fine depending on different scenarios")
+    prompt: >-
+      underground metro platform at night, low camera angle, square pillars with tiles, a train with lit windows
+      arriving on the right, neon pink and cyan sign light, ceiling light strips, puddle reflections on the floor, a
+      vending machine glowing, trash bin, map board on the wall
+  - file: elevated-platform-golden-hour.png
+    seed: 41
+    status: kept for another scenario (owner, 2026-11-28)
+    prompt: >-
+      elevated outdoor train platform at golden hour, canopy roof with steel beams, long shadows across the platform, a
+      city of small buildings behind with a low orange sun, railing in the foreground, bench, lamp posts, timetable
+      sign, potted shrubs, a train waiting with lit windows
