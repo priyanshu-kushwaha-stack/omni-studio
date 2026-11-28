@@ -85,7 +85,10 @@ Awaken. To close that gap:
   with lit windows for parallax. Every new set should get the same layers: texture, trim, signage, small props,
   background depth.
 - **Figures.** Clothes with shape (collars, hoods, sleeves, pockets), hands that can point and hold, eyelashes and
-  blush options, better hair shapes. Walk and sit poses.
+  blush options, better hair shapes. Walk and sit are done (2026-11-28): legs have hip, knee and ankle joints
+  (`hipL/R`, `kneeL/R`, `bob`, `seat` in `Pose`); `walkCycle(t)` gives about 1.7 steps a second, so move a walker
+  0.8 m/s along the way it faces; `SIT` plus `seat: <height>` drops the body onto a seat. Furniture is built for these
+  short legs: seats about 0.32 m high (`BENCH_SEAT`). `PoseCheck` renders both poses up close.
 - **Light.** First pass done on the platform (2026-11-28, `three/PlatformAtmos.tsx`): a low-resolution three.js
   `Reflector` just under a slightly see-through floor (opacity about 0.74) gives soft reflections of figures, train
   windows and sky; soft spotlights under each ceiling panel make warm pools; additive shaft planes and a radial haze

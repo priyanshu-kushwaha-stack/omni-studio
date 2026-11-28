@@ -5,10 +5,12 @@ import {DepthC} from './DepthC';
 import {StyleE} from './StyleE';
 import {StyleF} from './StyleF';
 import {LeadLineup} from './LeadLineup';
+import {PoseCheck} from './PoseCheck';
 
 const Root: React.FC = () => (
   <>
     <Composition id="DepthB" component={DepthB} durationInFrames={12 * 30} fps={30} width={1280} height={720} />
+    <Composition id="PoseCheck" component={PoseCheck} durationInFrames={2} fps={30} width={1280} height={720} />
     <Composition id="LeadLineup" component={LeadLineup} durationInFrames={5} fps={30} width={1280} height={720} />
     <Composition id="StyleF" component={StyleF} durationInFrames={12 * 30} fps={30} width={1280} height={720} />
     <Composition id="StyleE" component={StyleE} durationInFrames={12 * 30} fps={30} width={1280} height={720} />

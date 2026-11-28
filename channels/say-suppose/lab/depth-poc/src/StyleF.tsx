@@ -8,8 +8,8 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing} from
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {EffectComposer, Bloom, DepthOfField, Vignette} from '@react-three/postprocessing';
-import {Figure, LEADS, LOOKS, type Pose, type V3} from './three/Figure';
-import {PlatformSunset, PlatformLights} from './three/PlatformSunset';
+import {Figure, LEADS, LOOKS, SIT, walkCycle, type Pose, type V3} from './three/Figure';
+import {PlatformSunset, PlatformLights, BENCH_SEAT} from './three/PlatformSunset';
 
 const W = 1280, H = 720;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
@@ -110,8 +110,10 @@ export const StyleF: React.FC = () => {
         {/* the lead: teal hoodie (owner's pick, 2026-11-28) */}
         <Figure look={LEADS.hoodie} pose={scarf} p={SCARF_AT} ry={0.6} />
         <Figure look={LOOKS.gran} pose={gran} p={GRAN_AT} ry={-0.6} />
-        <Figure look={LOOKS.commuterA} pose={{eyes: 'narrow', breathe: Math.sin(t * 1.5), tilt: 0.1, look: [0.4, -0.4], foreR: -1.4, armR: 0.15}} p={[-1.5, 0, -3.6]} ry={0.9} />
-        <Figure look={LOOKS.commuterB} pose={{eyes: 'open', blink: t % 2.9 < 0.1 ? 1 : 0, breathe: Math.sin(t * 1.7 + 1), look: [-0.3, 0]}} p={[0.5, 0, -8.5]} ry={2.6} />
+        {/* a commuter sits on the bench, reading a phone in one hand */}
+        <Figure look={LOOKS.commuterA} pose={{...SIT, seat: BENCH_SEAT, eyes: 'narrow', breathe: Math.sin(t * 1.5), tilt: 0.1, look: [0.2, -0.6], armR: 0.12, swingR: -0.35, foreR: -1.55}} p={[-1.6, 0, -4.93]} ry={0.2} />
+        {/* another walks up the platform toward camera at walking pace (0.8 m/s) */}
+        <Figure look={LOOKS.commuterB} pose={{...walkCycle(t), eyes: 'open', blink: t % 2.9 < 0.1 ? 1 : 0, look: [-0.2, 0]}} p={[0.55, 0, -14 + 0.8 * t]} ry={0} />
         <EffectComposer multisampling={4}>
           <DepthOfField target={shot.focus} focalLength={0.02} bokehScale={shot.bokeh} />
           <Bloom intensity={0.75} luminanceThreshold={0.78} luminanceSmoothing={0.25} mipmapBlur />

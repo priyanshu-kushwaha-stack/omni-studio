@@ -218,14 +218,16 @@ const Clock: React.FC<{p: V3; r?: V3; s?: number; face: THREE.Material; rim: THR
   </group>
 );
 
+// seat height suits the figures' short legs, so a sitting figure's feet reach the floor
+export const BENCH_SEAT = 0.3225;
 const Bench: React.FC<{p: V3; ry?: number; wood: THREE.Material; metal: THREE.Material}> = ({p, ry = 0, wood, metal}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    {[0, 1, 2].map((i) => <B key={i} p={[0, 0.44, -0.12 + i * 0.12]} s={[1.5, 0.045, 0.1]} m={wood} />)}
-    {[0, 1].map((i) => <B key={i} p={[0, 0.66 + i * 0.13, -0.24]} s={[1.5, 0.09, 0.035]} m={wood} r={[-0.15, 0, 0]} />)}
+    {[0, 1, 2].map((i) => <B key={i} p={[0, 0.3, -0.12 + i * 0.12]} s={[1.5, 0.045, 0.1]} m={wood} />)}
+    {[0, 1].map((i) => <B key={i} p={[0, 0.52 + i * 0.13, -0.24]} s={[1.5, 0.09, 0.035]} m={wood} r={[-0.15, 0, 0]} />)}
     {[-0.62, 0.62].map((x) => (
       <group key={x}>
-        <B p={[x, 0.21, 0.08]} s={[0.04, 0.42, 0.04]} m={metal} />
-        <B p={[x, 0.42, -0.22]} s={[0.04, 0.84, 0.04]} m={metal} r={[-0.15, 0, 0]} />
+        <B p={[x, 0.14, 0.08]} s={[0.04, 0.28, 0.04]} m={metal} />
+        <B p={[x, 0.35, -0.21]} s={[0.04, 0.7, 0.04]} m={metal} r={[-0.15, 0, 0]} />
         <B p={[x, 0.03, -0.06]} s={[0.04, 0.04, 0.36]} m={metal} />
       </group>
     ))}

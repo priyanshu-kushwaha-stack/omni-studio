@@ -12,7 +12,25 @@ export type Pose = {
   eyes: Eyes; blink?: number; tilt?: number; turn?: number; nod?: number;
   armL?: number; armR?: number; foreL?: number; foreR?: number; swingL?: number; swingR?: number;
   breathe?: number; look?: [number, number]; lean?: number;
+  // legs: hip swing (negative = thigh forward), knee bend (positive = shin back), body bob, and the seat height in
+  // metres when sitting (the body drops so the coat rests on the seat)
+  hipL?: number; hipR?: number; kneeL?: number; kneeR?: number; bob?: number; seat?: number;
 };
+
+// A walk cycle at a given time: about 1.7 steps a second and 0.8 m/s for these figures, so move the figure 0.8 m per
+// second along the way it faces. Arms swing against the legs, the body bobs at each step and leans in a little.
+export const walkCycle = (t: number, rate = 1.7, amp = 1): Partial<Pose> => {
+  const ph = t * rate * Math.PI, sn = Math.sin(ph), cs = Math.cos(ph);
+  return {
+    hipL: -0.42 * amp * sn, hipR: 0.42 * amp * sn,
+    kneeL: 0.12 + 0.75 * amp * Math.max(0, cs), kneeR: 0.12 + 0.75 * amp * Math.max(0, -cs),
+    swingL: 0.38 * amp * sn, swingR: -0.38 * amp * sn, foreL: -0.35, foreR: -0.35, armL: 0.04, armR: 0.04,
+    bob: -0.022 * Math.abs(sn), lean: 0.06,
+  };
+};
+
+// Sitting: thighs level, shins down, a slight lean back, hands resting on the lap. Pass the seat height with it.
+export const SIT: Partial<Pose> = {hipL: -1.5, hipR: -1.5, kneeL: 1.5, kneeR: 1.5, lean: -0.06, armL: -0.06, armR: -0.06, swingL: -0.4, swingR: -0.4, foreL: -0.8, foreR: -0.8};
 export type Look = {
   coat: string; coatTrim?: string; trousers: string; shoes: string; h: number;
   hair: 'messy' | 'bun' | 'short' | 'long' | 'cap' | 'swoop' | 'curly' | 'beanie'; hairColor: string; hat?: string;
@@ -200,6 +218,31 @@ const Arm: React.FC<{side: -1 | 1; a: number; fore: number; swing: number; coat:
   </group>
 );
 
+// A leg jointed at hip, knee and ankle. The foot counter-rotates so it stays level with the floor.
+const Leg: React.FC<{side: -1 | 1; hip: number; knee: number; legY: number; r: number; leg: THREE.Material; shoe: THREE.Material; sole: THREE.Material}> = ({side, hip, knee, legY, r, leg, shoe, sole}) => {
+  const ankle = 0.045, L1 = (legY - ankle) * 0.48, L2 = legY - ankle - L1;
+  return (
+    <group position={[side * 0.07, legY, 0]} rotation={[hip, 0, 0]}>
+      <mesh position={[0, -L1 / 2, 0]} material={leg} castShadow>
+        <capsuleGeometry args={[r, L1 - 0.02, 4, 10]} />
+      </mesh>
+      <group position={[0, -L1, 0]} rotation={[knee, 0, 0]}>
+        <mesh position={[0, -L2 / 2, 0]} material={leg} castShadow>
+          <capsuleGeometry args={[r * 0.94, L2 - 0.02, 4, 10]} />
+        </mesh>
+        <group position={[0, -L2, 0]} rotation={[-(hip + knee), 0, 0]}>
+          <mesh position={[0, 0, 0.035]} scale={[1, 0.75, 1.55]} material={shoe} castShadow>
+            <sphereGeometry args={[0.056, 14, 10]} />
+          </mesh>
+          <mesh position={[0, -0.033, 0.035]} scale={[1.05, 0.25, 1.6]} material={sole}>
+            <sphereGeometry args={[0.056, 14, 8]} />
+          </mesh>
+        </group>
+      </group>
+    </group>
+  );
+};
+
 // clothes glow a little in their own colour, so they stay bright under a warm, dim set (owner, 2026-11-28: bright clothes)
 const cloth = (c: string, roughness: number) => std(c, roughness, {emissive: c, emissiveIntensity: 0.18});
 
@@ -225,20 +268,13 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
   // tall build (owner, 2026-11-28: 'tall characters a little'): longer legs and body, same head
   const legY = 0.54, torsoY = legY + 0.26, neckY = torsoY + 0.28, headY = neckY + R * 0.93;
   const skirt = !!look.skirt;
+  // sitting drops the whole body so the bottom of the coat (0.06 under the hips) rests on the seat
+  const drop = pose.seat !== undefined ? legY - (pose.seat / k + 0.06) : -(pose.bob ?? 0);
   return (
     <group position={p} rotation={[0, ry, 0]} scale={k}>
+     <group position={[0, -drop, 0]}>
       {[-1, 1].map((s) => (
-        <group key={s} position={[s * 0.07, 0, 0]}>
-          <mesh position={[0, legY / 2 + 0.03, 0]} material={skirt ? m.socks : m.trousers} castShadow>
-            <capsuleGeometry args={[skirt ? 0.034 : 0.05, legY - 0.1, 4, 10]} />
-          </mesh>
-          <mesh position={[0, 0.045, 0.035]} scale={[1, 0.75, 1.55]} material={m.shoes} castShadow>
-            <sphereGeometry args={[0.056, 14, 10]} />
-          </mesh>
-          <mesh position={[0, 0.012, 0.035]} scale={[1.05, 0.25, 1.6]} material={m.sole}>
-            <sphereGeometry args={[0.056, 14, 8]} />
-          </mesh>
-        </group>
+        <Leg key={s} side={s as -1 | 1} hip={(s < 0 ? pose.hipL : pose.hipR) ?? 0} knee={(s < 0 ? pose.kneeL : pose.kneeR) ?? 0} legY={legY} r={skirt ? 0.034 : 0.05} leg={skirt ? m.socks : m.trousers} shoe={m.shoes} sole={m.sole} />
       ))}
       <group rotation={[pose.lean ?? 0, 0, 0]} scale={[1, 1 + br * 0.012, 1]}>
         {skirt && (
@@ -343,6 +379,7 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
           )}
         </group>
       </group>
+     </group>
     </group>
   );
 };
