@@ -8,6 +8,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {B, R, canvasTex, rng, std, type V3} from './setParts';
 import {PlatformDetail} from './PlatformDetail';
+import {PlatformAtmos, CeilingPools} from './PlatformAtmos';
 
 const skyTex = () =>
   canvasTex(2048, 1024, (g) => {
@@ -279,7 +280,8 @@ export const PlatformSunset: React.FC = () => {
   const m = useMemo(() => {
     const tiles = tileTex();
     return {
-      floor: std('#ffffff', 0.26, {map: tiles}),
+      // slightly see-through so the mirror under it shows as a soft reflection
+      floor: std('#ffffff', 0.26, {map: tiles, transparent: true, opacity: 0.74}),
       edge: std('#9a8a8a', 0.6),
       track: std('#3a2a30', 0.9),
       yellow: std('#f2c230', 0.55),
@@ -406,6 +408,7 @@ export const PlatformSunset: React.FC = () => {
         <cylinderGeometry args={[0.012, 0.012, 60, 6]} />
       </mesh>
       <PlatformDetail />
+      <PlatformAtmos />
       {/* train */}
       {[2, -12.4, -26.8, -41.2].map((z) => <TrainCar key={z} z={z} m={m.train} />)}
     </>
@@ -432,8 +435,9 @@ export const PlatformLights: React.FC = () => {
       <primitive object={sun} />
       <primitive object={sun.target} />
       {[1.8, -1.0, -3.8].map((z) => (
-        <pointLight key={z} position={[-0.7, 3.3, z]} intensity={2.8} distance={6} decay={1.6} color="#ffd9b0" />
+        <pointLight key={z} position={[-0.7, 3.3, z]} intensity={1.2} distance={6} decay={1.6} color="#ffd9b0" />
       ))}
+      <CeilingPools zs={[1.8, -1.0, -3.8]} />
       <pointLight position={[1.3, 1.6, 0]} intensity={1.2} distance={3.5} decay={2} color="#ffcf8a" />
     </>
   );

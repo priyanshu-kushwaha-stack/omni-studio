@@ -81,10 +81,14 @@ Awaken. To close that gap:
   camera, extinguisher, exit sign and suitcase; edge coping and a tactile strip; bevelled boxes (`R`) for the train and
   props; train roof units, vents, handles, gangways and seats seen through the windows; three skyline cut-out layers
   with lit windows for parallax. Every new set should get the same layers: texture, trim, signage, small props,
-  background depth. Still open: floor reflections and visible light beams.
+  background depth.
 - **Figures.** Clothes with shape (collars, hoods, sleeves, pockets), hands that can point and hold, eyelashes and
   blush options, better hair shapes. Walk and sit poses.
-- **Light.** Warmer pools, stronger contrast, volumetric beams where the reference has them, and reflections on floors.
+- **Light.** First pass done on the platform (2026-11-28, `three/PlatformAtmos.tsx`): a low-resolution three.js
+  `Reflector` just under a slightly see-through floor (opacity about 0.74) gives soft reflections of figures, train
+  windows and sky; soft spotlights under each ceiling panel make warm pools; additive shaft planes and a radial haze
+  mark where the sun enters. The shafts read as haze, not crisp rays, at these angles. Real volumetric light would need
+  a post effect.
 - **Kit work.** Moving the three.js layer into the kit (dependencies pinned in `core/lock.yaml`, the rig, sets and a
   shot list format) is studio code. It needs its own design and plan, not a film session.
 

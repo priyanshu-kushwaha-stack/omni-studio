@@ -1,7 +1,7 @@
 // Detail pass on the sunset platform (owner, 2026-11-28: "awaken quality is much better ... much detailed in all
 // aspects"). Wall trim and pilasters, roof columns, light housings and conduit, a hanging platform sign, a map, a
 // timetable case, a speaker, a camera, an extinguisher, an exit sign, a suitcase, the edge coping with a tactile strip,
-// layered skyline cut-outs for parallax, and soft sun beams through the back window. Lab code: not the kit.
+// layered skyline cut-outs for parallax. Lab code: not the kit.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {B, R, canvasTex, rng, std, type V3} from './setParts';
@@ -119,23 +119,6 @@ const skylineTex = (seed: number, color: string, lit: string, maxH: number) =>
     }
   });
 
-const beamTex = () =>
-  canvasTex(64, 256, (g) => {
-    const s = g.createLinearGradient(0, 0, 0, 256);
-    s.addColorStop(0, 'rgba(255,214,160,0.9)');
-    s.addColorStop(1, 'rgba(255,214,160,0)');
-    g.fillStyle = s;
-    g.fillRect(0, 0, 64, 256);
-    const e = g.createLinearGradient(0, 0, 64, 0); // soft side edges
-    e.addColorStop(0, 'rgba(0,0,0,1)');
-    e.addColorStop(0.25, 'rgba(0,0,0,0)');
-    e.addColorStop(0.75, 'rgba(0,0,0,0)');
-    e.addColorStop(1, 'rgba(0,0,0,1)');
-    g.globalCompositeOperation = 'destination-out';
-    g.fillStyle = e;
-    g.fillRect(0, 0, 64, 256);
-  });
-
 const Speaker: React.FC<{p: V3; m: Record<string, THREE.Material>}> = ({p, m}) => (
   <group position={p} rotation={[0, Math.PI / 2, 0]}>
     <R p={[0, 0, 0.08]} s={[0.22, 0.3, 0.14]} m={m.metalLight} rad={0.03} />
@@ -186,7 +169,6 @@ const Suitcase: React.FC<{p: V3; ry: number; m: Record<string, THREE.Material>}>
 
 export const PlatformDetail: React.FC = () => {
   const m = useMemo(() => {
-    const beam = new THREE.MeshBasicMaterial({map: beamTex(), transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false});
     return {
       skirting: std('#4a3d42', 0.55),
       cornice: std('#d2bfb2', 0.7),
@@ -212,7 +194,6 @@ export const PlatformDetail: React.FC = () => {
       skyNear: new THREE.MeshBasicMaterial({map: skylineTex(11, '#7a5878', '#ffd28a', 200), transparent: true, alphaTest: 0.5}),
       skyMid: new THREE.MeshBasicMaterial({map: skylineTex(23, '#946a8c', '#ffe0a8', 300), transparent: true, alphaTest: 0.5}),
       skyFar: new THREE.MeshBasicMaterial({map: skylineTex(37, '#b07f9c', '#ffe9c0', 260), transparent: true, alphaTest: 0.5}),
-      beam,
     };
   }, []);
 
@@ -281,12 +262,6 @@ export const PlatformDetail: React.FC = () => {
       <mesh position={[-4, 0.5, -26]} material={m.skyNear}><planeGeometry args={[40, 10]} /></mesh>
       <mesh position={[4, 2.0, -38]} material={m.skyMid}><planeGeometry args={[60, 15]} /></mesh>
       <mesh position={[0, 3.0, -52]} material={m.skyFar}><planeGeometry args={[80, 20]} /></mesh>
-      {/* soft sun beams through the back window */}
-      {[-0.25, 0.25].map((k) => (
-        <mesh key={k} position={[-1.1 + k, 1.25, -4.4]} rotation={[-1.18, k * 0.6, 0]} material={m.beam}>
-          <planeGeometry args={[0.9, 2.6]} />
-        </mesh>
-      ))}
     </>
   );
 };
