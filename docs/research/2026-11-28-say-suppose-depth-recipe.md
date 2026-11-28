@@ -41,7 +41,11 @@ another Awaken video:
 1. **Scenarios first.** For each place in the script, generate 3-4 scenario images with the free local model
    (FLUX.2 klein 4B through mflux in `.venv-media`). Each one is a set at a given time of day, in the benchmark look,
    with no characters. Paid models (GPT Image 2.6, 2 credits) only with the owner's yes, for a place the local model
-   can't get right. The owner reviews them on a page and picks one per place, with notes.
+   can't get right. The owner reviews them on a page and picks one per place, with notes. Scenarios the owner
+   doesn't pick for this place stay in the library for others. Prompts, seeds and status go in
+   `channels/say-suppose/lab/scenarios/scenarios.yaml`, and images in the main checkout's
+   `channels/say-suppose/library/scenarios/`. First pick: the sunset platform, built as
+   `lab/depth-poc/src/three/PlatformSunset.tsx`.
 2. **Build the picked scenario as a 3D set in code.** In three.js through `@remotion/three`: modular low-poly pieces
    (walls, floors, windows, furniture, props), toon-matte materials, a flat painted sky or skyline behind windows,
    and canvas-drawn textures for posters, signs and screens. Every set is saved as a reusable module (`sets/<place>`),
