@@ -1,0 +1,14 @@
+channel: say-suppose
+format: film
+stage: proposal
+severity: medium
+example: 2026-11-28_what-if-your-muscles-were-100x-stronger
+recorded_at: '2026-11-27T22:31:34.183337+00:00'
+note: 'Thumb still (kit/src/toolkit/Thumb.tsx): the number is fixed top-right and
+  the caption bottom-left, so thumbnail.md''s caption_side cannot be honoured (two
+  of three raws had to be mirrored, and captions were dropped where they would cover
+  the figure); and leaving caption out of --props renders the default ''Only 100 people''
+  on the film''s thumbnail, so an empty caption must be passed as "". Also GPT Image
+  painted no blank readout tag in any of the three raws, and two full-body raws (car
+  overhead, car on a fingertip) fail the 170 px face rule: thumbnail.md should ask
+  for a waist-up framing.'

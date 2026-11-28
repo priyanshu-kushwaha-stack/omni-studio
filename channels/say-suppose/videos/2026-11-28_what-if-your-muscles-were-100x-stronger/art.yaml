@@ -1,0 +1,1484 @@
+quote: '22 credits: 11 images x 2 (GPT Image 2.6): seven set plates and two new characters (a lineup and a parts
+  sheet each; the car, jam jar and table props ride on the bodybuilder''s parts sheet). Everything else is from
+  the library.'
+items:
+- name: 'station set (library: wide, high and close)'
+  kind: reuse
+- name: scarf, the hero (library)
+  kind: reuse
+- name: gran (library)
+  kind: reuse
+- name: student, as the kid cousin (library)
+  kind: reuse
+- name: 'crowd: office, packer, gent, salary (library)'
+  kind: reuse
+- name: 'props: rice ball, cane, phone, tote (library)'
+  kind: reuse
+- name: kitchen, wide plate
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a small, tidy apartment kitchen at early morning: a wide window over the counter with a low sun behind
+    thin curtains, a wooden counter with a rice cooker and a row of jars, a small round table with two stools, a
+    fridge with blank paper notes, a hanging pendant lamp that is switched off, a pale wooden floor with one long
+    warm light pool. Camera: wide eye-level (straight-on, the floor in the lower 40% of the frame).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the low morning sun through the window over the counter,
+    warm from behind and slightly left, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the open floor between the table and the counter, so dark figures standing there read clearly,
+    and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  images: 1
+  credits: 2
+  job: null
+- name: street outside the station, wide plate
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a wide city street in front of a train station entrance at mid-morning: the station''s glass entrance
+    with a glowing amber canopy, a thirteen-storey office building with rows of plain windows rising out of the
+    top of the frame, a bus shelter with a blank panel, a low hedge, street lamps, and a broad pale pavement and
+    an empty kerbside parking bay with warm light pools. Camera: wide eye-level (straight-on, the floor in the lower
+    40% of the frame).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the glowing amber station canopy and the morning sun
+    low behind the buildings, warm from behind and the right, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the broad pavement and the empty parking bay in front of the station entrance, so dark figures
+    standing there read clearly, and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  images: 1
+  credits: 2
+  job: null
+- name: platform with the train, wide plate
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a commuter train platform inside a big city station at morning rush: a long cream and orange commuter
+    train standing at the platform edge with a row of closed sliding doors, each door with a tall vertical steel
+    handle and a dark window, a yellow tactile strip along the platform edge, square tiled pillars, a plain amber
+    platform indicator with abstract unreadable glyph rows hanging from the roof, warm ceiling light strips, a far
+    end wall with a buffer stop, a wide polished platform floor with warm light pools. Camera: wide eye-level (straight-on,
+    the floor in the lower 40% of the frame).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the amber platform indicator and the ceiling strips,
+    with the lit train windows, warm from above and behind, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the platform floor in front of the middle train door, so dark figures standing there read clearly,
+    and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  images: 1
+  credits: 2
+  job: null
+- name: platform, close on the train door
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a commuter train platform inside a big city station at morning rush: a long cream and orange commuter
+    train standing at the platform edge with a row of closed sliding doors, each door with a tall vertical steel
+    handle and a dark window, a yellow tactile strip along the platform edge, square tiled pillars, a plain amber
+    platform indicator with abstract unreadable glyph rows hanging from the roof, warm ceiling light strips, a far
+    end wall with a buffer stop, a wide polished platform floor with warm light pools. This plate shows one pair
+    of closed sliding train doors with their tall steel handles and the platform edge in front of them. Camera:
+    close (one wall feature fills the upper middle, the floor line at about 75% of the frame height).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the lit window of the train door and the ceiling strip
+    above it, warm from above and behind, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the platform floor directly in front of the door, so dark figures standing there read clearly,
+    and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  - the platform wide plate's job, once made
+  images: 1
+  credits: 2
+  job: null
+- name: platform from above, high plate
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a commuter train platform inside a big city station at morning rush: a long cream and orange commuter
+    train standing at the platform edge with a row of closed sliding doors, each door with a tall vertical steel
+    handle and a dark window, a yellow tactile strip along the platform edge, square tiled pillars, a plain amber
+    platform indicator with abstract unreadable glyph rows hanging from the roof, warm ceiling light strips, a far
+    end wall with a buffer stop, a wide polished platform floor with warm light pools. Camera: high (the camera
+    about 45 degrees above, looking down at a floor that fills most of the frame).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the amber platform indicator and the ceiling strips,
+    warm from above, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the wide open platform floor in front of the middle train door, so dark figures standing there
+    read clearly, and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  images: 1
+  credits: 2
+  job: null
+- name: gym, wide plate
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a neighbourhood gym in the evening: a back wall of mirrors and racks of dumbbells, two hanging warm
+    pendant lamps, a punching bag, weight machines at the sides, a rubber floor with a wide clear area in the middle
+    and warm light pools. Camera: wide eye-level (straight-on, the floor in the lower 40% of the frame).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the two hanging pendant lamps, warm from above and
+    behind, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the clear floor in the middle of the gym under the lamps, so dark figures standing there read
+    clearly, and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  images: 1
+  credits: 2
+  job: null
+- name: clinic room, wide plate
+  kind: set
+  prompt: set-plate.md
+  filled: 'Background plate for a 2D animated film, in exactly the same painted style, palette and light as the
+    reference
+
+    station image. Take only the painting style, palette and light from the reference, never its place, objects
+    or
+
+    layout. a small, calm clinic examination room: a large glowing blank X-ray lightbox on the back wall, an exam
+    bed with a paper sheet, a cabinet with jars, a privacy curtain, a potted plant, a pale floor with a soft cool
+    light pool. Camera: wide eye-level (straight-on, the floor in the lower 40% of the frame).
+
+    An empty painted set: absolutely no people, no characters, no text, no letters, no logos and no signage lettering
+
+    anywhere; signs and boards carry only abstract unreadable glyphs or icons.
+
+    Light: one strong light source that is visible in frame, the glowing X-ray lightbox on the back wall, cool white
+    from behind, with its glow and its spill across the walls and
+
+    the floor, gentle haze in the air.
+
+    Values: 60–75% of the frame in dark mid-tones, with only one to three bright accents. The brightest area sits
+
+    directly behind the floor in front of the lightbox, beside the exam bed, so dark figures standing there read
+    clearly, and that area is open and uncluttered
+
+    with lots of floor so small characters can stand and walk on it.
+
+    Depth: clear layers from the far background through the middle ground to a near floor at the bottom of the frame.
+
+    Walls, floor, ceiling and sky continue past the frame edge on every side, with no border, vignette or frame,
+    so a
+
+    camera push or drift never shows an edge.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - 2ecb2081-44cd-4d71-bf7f-5ef855371405
+  images: 1
+  credits: 2
+  job: null
+- name: bodybuilder, lineup sheet
+  kind: cast
+  prompt: cast-lineup.md
+  filled: 'Character lineup sheet for a 2D cut-out animated short.
+
+    Reference 1: the character design sheet (job 658b292d); Reference 2: the lineup sheet (job ca00753c). Match
+    the soft
+
+    painted storybook style of the references exactly (rounded shapes, gentle shading, clean outlines, warm light).
+    Plain white background, no scenery.
+
+    Draw, left to right, evenly spaced, full body, front three-quarter view, arms hanging slightly away from the
+    body,
+
+    legs slightly apart, nothing overlapping:
+
+    first, for scale, the main character from Reference 1: the tall young man, the SECOND variation only, in FULL
+    warm
+
+    colour (not faded, not grey), ignoring the other variations and the other figures on that sheet: a TALL, lean
+    young man, about 1 to 6 head-to-body,
+
+    long legs, narrow shoulders, slightly slouched shy posture, natural warm skin tone, messy black hair, big gentle
+
+    eyes, a long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf;
+
+    then the new character: the strongest man at the local gym, a huge, friendly bodybuilder in his thirties with
+    a thick neck, enormous arms, tanned skin, black track trousers with a white stripe and white trainers, wearing
+    a red tank top as the one signature item, with a shaved head. An adult
+
+    stands about 0.88 of the main character''s height; a child stands 0.72 of an adult''s height. Appealing, friendly
+    cartoon
+
+    proportions with slightly large heads and rounded chunky shapes like the rest of the cast (Reference 2). Simple
+
+    expressive face with dot eyes and small eyebrows, a silhouette and hairstyle clearly different from the main
+    character''s.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs: &id001
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  - ca00753c
+  images: 1
+  credits: 2
+  job: null
+- name: bodybuilder, parts sheet (with the car, jam jar and table props)
+  kind: cast
+  prompt: parts-sheet.md
+  filled: 'Cut-out puppet parts sheet in the exact soft painted storybook style of the reference, plain pure white
+    background.
+
+    One character only: the bodybuilder, a huge man in his thirties, thick neck, enormous arms, tanned skin, a shaved
+    head, a red tank top, black track trousers with a white stripe, white trainers, and the red tank top as his
+    one signature item, exactly as in the reference (the bodybuilder lineup job, once made, figure 2), in full warm
+    colour.
+
+    Lay the body out as separate pieces in one row with generous white space between every piece so no piece touches
+
+    another, front view, same scale as the full figure: 1 head with hair (or headwear) and neck stub, face skin
+    left
+
+    blank with NO eyes, NO eyebrows, NO mouth and NO nose; 2 torso from shoulders to hips, a scarf, collar or coat
+    skirt
+
+    belongs to the torso; 3 left upper arm (sleeve); 4 left forearm with sleeve cuff and bare hand; 5 right upper
+    arm;
+
+    6 right forearm with hand; 7 left thigh; 8 left shin with shoe; 9 right thigh; 10 right shin with shoe. Props
+    drawn
+
+    as their own separate pieces after the body: a small rounded cream city car seen from the side, drawn as one
+    piece; a glass jam jar with a red lid; an arm-wrestling table snapped into two halves.
+
+    Limbs straight and vertical, rounded joint ends that would overlap neatly. Solid opaque colours, no transparency
+
+    fades. Nothing else on the sheet: no labels, no text, no numbers, no shadows on the ground.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - the bodybuilder lineup job, once made
+  images: 1
+  credits: 2
+  job: null
+- name: doctor, lineup sheet
+  kind: cast
+  prompt: cast-lineup.md
+  filled: 'Character lineup sheet for a 2D cut-out animated short.
+
+    Reference 1: the character design sheet (job 658b292d); Reference 2: the lineup sheet (job ca00753c). Match
+    the soft
+
+    painted storybook style of the references exactly (rounded shapes, gentle shading, clean outlines, warm light).
+    Plain white background, no scenery.
+
+    Draw, left to right, evenly spaced, full body, front three-quarter view, arms hanging slightly away from the
+    body,
+
+    legs slightly apart, nothing overlapping:
+
+    first, for scale, the main character from Reference 1: the tall young man, the SECOND variation only, in FULL
+    warm
+
+    colour (not faded, not grey), ignoring the other variations and the other figures on that sheet: a TALL, lean
+    young man, about 1 to 6 head-to-body,
+
+    long legs, narrow shoulders, slightly slouched shy posture, natural warm skin tone, messy black hair, big gentle
+
+    eyes, a long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf;
+
+    then the new character: a doctor, a brisk middle-aged woman with light skin, a blue shirt, grey trousers and
+    flat black shoes, a stethoscope around her neck, wearing a white doctor''s coat as the one signature item, with
+    short brown hair and glasses pushed up on her forehead. An adult
+
+    stands about 0.88 of the main character''s height; a child stands 0.72 of an adult''s height. Appealing, friendly
+    cartoon
+
+    proportions with slightly large heads and rounded chunky shapes like the rest of the cast (Reference 2). Simple
+
+    expressive face with dot eyes and small eyebrows, a silhouette and hairstyle clearly different from the main
+    character''s.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs: *id001
+  images: 1
+  credits: 2
+  job: null
+- name: doctor, parts sheet
+  kind: cast
+  prompt: parts-sheet.md
+  filled: 'Cut-out puppet parts sheet in the exact soft painted storybook style of the reference, plain pure white
+    background.
+
+    One character only: the doctor, a middle-aged woman, light skin, short brown hair with glasses pushed up on
+    her forehead, a white doctor''s coat over a blue shirt, grey trousers, flat black shoes, a stethoscope around
+    her neck, and the white coat as her one signature item, exactly as in the reference (the doctor lineup job,
+    once made, figure 2), in full warm colour.
+
+    Lay the body out as separate pieces in one row with generous white space between every piece so no piece touches
+
+    another, front view, same scale as the full figure: 1 head with hair (or headwear) and neck stub, face skin
+    left
+
+    blank with NO eyes, NO eyebrows, NO mouth and NO nose; 2 torso from shoulders to hips, a scarf, collar or coat
+    skirt
+
+    belongs to the torso; 3 left upper arm (sleeve); 4 left forearm with sleeve cuff and bare hand; 5 right upper
+    arm;
+
+    6 right forearm with hand; 7 left thigh; 8 left shin with shoe; 9 right thigh; 10 right shin with shoe. Props
+    drawn
+
+    as their own separate pieces after the body: none.
+
+    Limbs straight and vertical, rounded joint ends that would overlap neatly. Solid opaque colours, no transparency
+
+    fades. Nothing else on the sheet: no labels, no text, no numbers, no shadows on the ground.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  refs:
+  - the doctor lineup job, once made
+  images: 1
+  credits: 2
+  job: null
+thumbnail_quote: '30 credits spent: 15 images x 2 (GPT Image 2.6), in three rounds the owner OKed in chat on 2026-11-28
+  (6, 12, 12); not part of the art quote above.'
+thumbnails:
+- name: 'thumb 1: car in one hand, rice ball burst in the other'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: dismayed, eyes wide, brows up, mouth open, looking down at the burst rice ball.
+
+    A morning city street in front of a train station, soft bokeh of buildings behind. He holds a small cream city
+    car high above his head with ONE hand, as lightly as a tray, while his other hand, down at his side, has just
+    burst a rice ball: grains of rice fly out between his fingers. Nobody else is in the picture. The one premise
+    prop: the small cream city car held overhead in one hand, large and lit. If a readout is given (a small glowing
+    blank tag floating above his head), paint it as a blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: ''
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 14646030-f1b3-47d8-8f52-565bc1024e76
+  still: art/thumb_1.png
+  raw: art/raw/thumb_raw_1.png
+  note: as painted; no caption (it would cover the figure)
+- name: 'thumb 2: steel handle crushed, face close'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: shocked, eyes wide, brows up, mouth open, staring at his own fist.
+
+    A train platform at rush hour, soft bokeh of a train and warm lights behind. He is seen from the waist up, close
+    to the camera, holding up his fist: a thick steel door handle is crushed flat inside it like kitchen foil, with
+    small bright cracks of light around the fist. Nobody else is in the picture. The one premise prop: the thick
+    steel door handle crushed like foil in his raised fist, large and lit. If a readout is given (a small glowing
+    blank tag floating above his fist), paint it as a blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the left for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: TOO STRONG
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 3de40747-beee-4a28-8c7b-9aa07d1f868f
+  still: art/thumb_2.png
+  raw: art/raw/thumb_raw_2.png
+  note: mirrored so the fixed top-right number clears the face
+- name: 'thumb 3: an elephant''s weight on one finger, pavement cracking'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: delighted and amazed, eyes wide, brows up, a big open grin.
+
+    A morning city street, soft bokeh of buildings behind. He balances a small cream city car on ONE raised fingertip,
+    like spinning a ball, while the pavement under his sneakers is cracked and sunk in a small crater with glowing
+    cracks. Nobody else is in the picture. The one premise prop: the small cream city car balanced on one fingertip,
+    large and lit. If a readout is given (a small glowing blank tag floating beside the car), paint it as a blank
+    glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the left for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: ''
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 8b7885d5-9ec4-429a-9614-4af935dd5e37
+  still: art/thumb_3.png
+  raw: art/raw/thumb_raw_3.png
+  note: mirrored; no caption (it would cover the figure)
+- name: 'thumb 4: car bumper overhead, rice ball bursting beside his face'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: dismayed, eyes wide, brows up, mouth open, looking at the burst rice ball.
+
+    A morning city street, soft bokeh of buildings behind. With one raised hand he holds the front bumper of a small
+    cream city car that hangs above him at the top of the picture, as lightly as a tray, while his other hand, right
+    beside his face, has just burst a rice ball: grains of rice fly out between his fingers. He is framed from the
+    waist up, close to the camera, filling the left two thirds of the picture; the upper right corner is empty soft
+    bokeh. Nobody else is in the picture. The one premise prop: the rice ball bursting in his hand beside his face,
+    large and lit, with the cream car above. If a readout is given (none), paint it as a blank glowing in-world
+    label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: CAN'T HOLD THIS
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 6a54d88b-64b9-4102-9227-d54ede80daab
+  still: art/thumb_4.png
+  raw: art/raw/thumb_raw_4.png
+  note: 'round 2: waist-up framing, readout ''none'', figure left so the fixed top-right number is clear'
+- name: 'thumb 5: taking a rice ball from Gran''s hand with two fingertips'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: terrified and concentrating, eyes wide, brows up, teeth clenched, a drop of sweat
+    on his temple.
+
+    A warm train station concourse, soft bokeh of lights behind. He tries to take a rice ball with only two trembling
+    fingertips from a small, wrinkled open hand that reaches in from the right edge of the picture (only the hand
+    and a plum cardigan sleeve are visible, no face). On the floor in front of him lies a thick steel door handle
+    crushed like foil. He is framed from the waist up, close to the camera, filling the left two thirds of the picture;
+    the upper right corner is empty soft bokeh. The one premise prop: the rice ball on the small open hand, large
+    and lit. If a readout is given (none), paint it as a blank glowing in-world label with no text on it; if it
+    is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: DON'T SQUEEZE
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 96cf16fa-907b-4f3b-a329-64228be73219
+  still: art/thumb_5.png
+  raw: art/raw/thumb_raw_5.png
+  note: 'round 2: waist-up framing, readout ''none'', figure left so the fixed top-right number is clear'
+- name: 'thumb 6: egg in a careful pinch, steel pole crumpled in the other fist'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: terrified, eyes wide, brows up, mouth pressed shut, staring at the egg.
+
+    A train platform, soft bokeh of a train and warm lights behind. He holds a raw white egg in a very careful two-finger
+    pinch right in front of his face, while his other fist grips a thick steel pole that is bent and crumpled around
+    his fingers like soft clay. He is framed from the waist up, close to the camera, filling the left two thirds
+    of the picture; the upper right corner is empty soft bokeh. Nobody else is in the picture. The one premise prop:
+    the white egg held in a careful pinch in front of his face, large and lit. If a readout is given (none), paint
+    it as a blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: DON'T BREAK IT
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: de70011e-b636-4b9c-bba1-773cf39e480a
+  still: art/thumb_6.png
+  raw: art/raw/thumb_raw_6.png
+  note: 'round 2: waist-up framing, readout ''none'', figure left so the fixed top-right number is clear'
+- name: 'thumb 7: jam jar exploding in his grip'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: shocked, eyes wide, brows up, mouth open.
+
+    A small morning kitchen, soft bokeh of a window and counter behind. He was only trying to open a jam jar: the
+    glass jar has exploded in his grip, red jam and glass sparkles burst outward between his fingers, and the metal
+    lid is folded in half in his other hand. He is framed from the waist up, close to the camera, filling the left
+    two thirds of the picture; the upper right corner is empty soft bokeh. Nobody else is in the picture. The one
+    premise prop: the jam jar exploding in his grip, large and lit. If a readout is given (none), paint it as a
+    blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: JUST A JAR
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 192c4788-3da7-4a4d-a29d-ad496426c83f
+  still: art/thumb_7.png
+  raw: art/raw/thumb_raw_7.png
+  note: 'round 2: waist-up framing, readout ''none'', figure left so the fixed top-right number is clear'
+- name: 'thumb 8: the handshake he does not dare complete'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: panicking, eyes wide, brows up, an awkward clenched smile, sweat on his temple.
+
+    A train station concourse at rush hour, soft bokeh of lights behind. A friendly open hand in a grey-blue suit
+    sleeve reaches in from the right edge of the picture for a handshake (only the hand and sleeve are visible,
+    no face). He holds his own hand back, hovering a few centimetres away and trembling, not daring to touch it;
+    his other hand hides a crumpled steel door handle behind his coat. He is framed from the waist up, close to
+    the camera, filling the left two thirds of the picture; the upper right corner is empty soft bokeh. The one
+    premise prop: the offered open hand and his own trembling hand almost touching, large and lit. If a readout
+    is given (none), paint it as a blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: DON'T SHAKE
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 45e5b392-a8eb-4a26-8a14-ce098f94b928
+  still: art/thumb_8.png
+  raw: art/raw/thumb_raw_8.png
+  note: 'round 2: waist-up framing, readout ''none'', figure left so the fixed top-right number is clear'
+- name: 'thumb 9: phone crumpled like paper'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: dismayed, eyes wide, brows up, mouth open, staring at the phone.
+
+    A bedroom at dawn, soft bokeh of a window behind. He holds up his smartphone beside his face: it is crumpled
+    in his fist like a ball of paper, the cracked screen still glowing, small bright cracks of light around the
+    fist. He is framed from the waist up, close to the camera, filling the left two thirds of the picture; the upper
+    right corner is empty soft bokeh. Nobody else is in the picture. The one premise prop: the glowing smartphone
+    crumpled like paper in his fist, large and lit. If a readout is given (none), paint it as a blank glowing in-world
+    label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    One face readable at feed size, one premise prop, nothing else competing. A lit ground with depth under the
+    figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the right for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: GENTLY
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 372b1556-b6b3-4d07-900e-1f8502c21dc2
+  still: art/thumb_9.png
+  raw: art/raw/thumb_raw_9.png
+  note: 'round 2: waist-up framing, readout ''none'', figure left so the fixed top-right number is clear'
+- name: 'thumb 10: Gran offers her hand; he hides his behind his back, handprint crushed into a steel pillar'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: ashamed and scared, eyes wide, brows up and tilted, mouth small.
+
+    A warm train station concourse. On the right, his grandmother, a small round woman in her seventies with a grey
+    bun, round glasses, a plum cardigan over a floral blouse and a brown skirt, smiles up at him and holds out her
+    open hand for him to take. He leans away from her and hides both of his hands behind his back. Directly behind
+    him stands a thick steel pillar with a deep glowing handprint crushed into the metal at hand height. The one
+    premise prop: the steel pillar with the handprint crushed into it, large and lit. If a readout is given (none),
+    paint it as a blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the left for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: CAN'T HOLD HER HAND
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 410fcfd2-3e90-4450-9a89-b0181a9e2045
+  still: art/thumb_10.png
+  raw: art/raw/thumb_raw_10.png
+  note: 'round 3 (owner, 2026-11-28: the kit prompt gives one type of thumbnail): a situation with other people.
+    The fill replaces thumbnail.md''s ''one premise prop, nothing else competing'' sentence with a line that the
+    other people are different people and nobody else wears green; captions placed per image in thumb_compose.html,
+    not the kit''s Thumb still.'
+- name: 'thumb 11: high angle: the crowd backed into a circle around him, a train door peeled open at his feet'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: horrified, eyes wide, brows up, mouth open, looking down at his own hands.
+
+    Seen from a high angle, about 45 degrees above: a train platform at rush hour. A crowd of commuters in grey
+    and blue coats has backed away into a wide ring, leaving a big empty circle of floor around him; they stare
+    at him with open mouths. He stands alone in the middle of the circle. At his feet lies a train door, peeled
+    open and curled like the lid of a tin can, glowing at its torn edge. The one premise prop: the train door peeled
+    open like a tin lid at his feet, large and lit. If a readout is given (none), paint it as a blank glowing in-world
+    label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the top for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: WHAT DID I DO?
+  number: 100x
+  prompt: thumbnail.md
+  refs: &id002
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 9638fb29-ebb9-41d0-a751-47641e6a3d71
+  still: art/thumb_11.png
+  raw: art/raw/thumb_raw_11.png
+  note: 'round 3 (owner, 2026-11-28: the kit prompt gives one type of thumbnail): a situation with other people.
+    The fill replaces thumbnail.md''s ''one premise prop, nothing else competing'' sentence with a line that the
+    other people are different people and nobody else wears green; captions placed per image in thumb_compose.html,
+    not the kit''s Thumb still.'
+- name: 'thumb 12: arm-wrestling table snapped in half, a bodybuilder terrified of him'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: apologetic and embarrassed, eyes wide, brows up, a small sorry grimace, one hand
+    raised in apology.
+
+    A gym with warm lights. An arm-wrestling table is snapped clean in half between two people. On the right, a
+    huge bodybuilder with a shaved head, a thick neck, enormous arms and a red tank top stares at him in pure fear,
+    clutching his own wrist, leaning back off his stool. On the left, he is thin and small by comparison, his sleeve
+    rolled up over a skinny arm. The one premise prop: the arm-wrestling table snapped in half between them, large
+    and lit. If a readout is given (none), paint it as a blank glowing in-world label with no text on it; if it
+    is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the top for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: SORRY.
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 8b4d61c7-3199-4057-9cce-a0da1e7318f1
+  still: art/thumb_12.png
+  raw: art/raw/thumb_raw_12.png
+  note: 'round 3 (owner, 2026-11-28: the kit prompt gives one type of thumbnail): a situation with other people.
+    The fill replaces thumbnail.md''s ''one premise prop, nothing else competing'' sentence with a line that the
+    other people are different people and nobody else wears green; captions placed per image in thumb_compose.html,
+    not the kit''s Thumb still.'
+- name: 'thumb 13: practising a hug on a lamppost bent double while Gran waits with open arms'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: concentrating hard, eyes squeezed, brows down, tongue out at the corner of his mouth,
+    cheek pressed to the lamppost.
+
+    A quiet evening street. In the foreground he hugs a steel lamppost to practise, and the lamppost is bent double
+    around his arms like soft wire, its lamp still glowing near the ground. A few steps behind him, his grandmother,
+    a small round woman in her seventies with a grey bun, round glasses, a plum cardigan over a floral blouse and
+    a brown skirt, waits patiently with both arms wide open for a hug, smiling. The one premise prop: the steel
+    lamppost bent double in his hug, large and lit. If a readout is given (none), paint it as a blank glowing in-world
+    label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the top for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: ONE HUG = ?
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 6ebae63e-f022-4421-b5cf-9d0890892de2
+  still: art/thumb_13.png
+  raw: art/raw/thumb_raw_13.png
+  note: 'round 3 (owner, 2026-11-28: the kit prompt gives one type of thumbnail): a situation with other people.
+    The fill replaces thumbnail.md''s ''one premise prop, nothing else competing'' sentence with a line that the
+    other people are different people and nobody else wears green; captions placed per image in thumb_compose.html,
+    not the kit''s Thumb still.'
+- name: 'thumb 14: a doctor pointing at an X-ray of cracked arm bones'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: confused and worried, eyes wide, brows up, mouth small, holding up one thin bare
+    forearm and looking at it.
+
+    A small clinic room. A large glowing X-ray lightbox on the wall shows the bones of a forearm covered in bright
+    cracks. A doctor, a middle-aged woman with short brown hair, a white coat and a blue stethoscope, points at
+    the X-ray with one hand and stares at his thin arm in disbelief, her glasses pushed up on her forehead. He sits
+    on the exam bed in front of the lightbox with his coat sleeve rolled up. The one premise prop: the glowing X-ray
+    of cracked arm bones, large and lit. If a readout is given (none), paint it as a blank glowing in-world label
+    with no text on it; if it is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the top for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: SAME BONES.
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: 82b96980-45d5-4950-8f44-ab01e5e90bf3
+  still: art/thumb_14.png
+  raw: art/raw/thumb_raw_14.png
+  note: 'round 3 (owner, 2026-11-28: the kit prompt gives one type of thumbnail): a situation with other people.
+    The fill replaces thumbnail.md''s ''one premise prop, nothing else competing'' sentence with a line that the
+    other people are different people and nobody else wears green; captions placed per image in thumb_compose.html,
+    not the kit''s Thumb still.'
+- name: 'thumb 15: family dinner: fork tied in a knot, bowl in pieces, Gran offers a rice ball'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: mortified, eyes wide, brows up, lips pressed together, shoulders hunched.
+
+    A cosy family dinner table seen from across the table, warm lamp overhead. He sits in the middle. In front of
+    him his bowl lies in pieces and his steel fork is tied in a neat knot in his fist. On his left, his grandmother,
+    a small round woman in her seventies with a grey bun, round glasses, a plum cardigan over a floral blouse and
+    a brown skirt, kindly holds a rice ball out to him on her palm. On his right, a schoolboy with spiky black hair
+    and a navy school jacket with gold buttons stares at the knotted fork with his chopsticks frozen halfway to
+    his mouth. The one premise prop: the steel fork tied in a knot in his fist, large and lit. If a readout is given
+    (none), paint it as a blank glowing in-world label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the top for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: DON'T TOUCH ANYTHING
+  number: 100x
+  prompt: thumbnail.md
+  refs:
+  - 658b292d-2448-44a9-a3d9-6ab874837336
+  images: 1
+  credits: 2
+  job: a925c36a-ab80-4997-b6f2-e80d7ef4b025
+  still: art/thumb_15.png
+  raw: art/raw/thumb_raw_15.png
+  note: 'round 3 (owner, 2026-11-28: the kit prompt gives one type of thumbnail): a situation with other people.
+    The fill replaces thumbnail.md''s ''one premise prop, nothing else competing'' sentence with a line that the
+    other people are different people and nobody else wears green; captions placed per image in thumb_compose.html,
+    not the kit''s Thumb still.'
+- name: 'thumb 16: thumb 11 cropped tighter (free; same job)'
+  filled: 'Premium YouTube thumbnail art. Reference 1 is a character design sheet with several figures: use the
+    character
+
+    from Reference 1 exactly, the tall young man, the SECOND variation only, in FULL warm colour (not faded, not
+    grey),
+
+    for ONE character only, and ignore the other variations and figures on it: a tall,
+
+    lean young man with natural warm skin tone, messy black hair, big round eyes with whites and pupils, thick brows,
+    a
+
+    long dark charcoal coat, dark trousers, grey-white sneakers and a long bright green knitted scarf. His face
+    is large
+
+    and readable at small size: horrified, eyes wide, brows up, mouth open, looking down at his own hands.
+
+    Seen from a high angle, about 45 degrees above: a train platform at rush hour. A crowd of commuters in grey
+    and blue coats has backed away into a wide ring, leaving a big empty circle of floor around him; they stare
+    at him with open mouths. He stands alone in the middle of the circle. At his feet lies a train door, peeled
+    open and curled like the lid of a tin can, glowing at its torn edge. The one premise prop: the train door peeled
+    open like a tin lid at his feet, large and lit. If a readout is given (none), paint it as a blank glowing in-world
+    label with no text on it; if it is
+
+    "none", paint no label at all.
+
+    His face is the largest and most readable face in the picture at feed size. Every other person is clearly a
+    different person with their own face, hair and clothes, and nobody else wears a scarf or anything green. A lit
+    ground with depth under the figures,
+
+    soft bokeh behind them, a strong rim light on the character, high contrast. Empty area on the top for a
+
+    caption. No caption text: the caption is set in code.
+
+
+    Style A footer: soft painted storybook 2D illustration in the style of a premium YouTube animation, matching
+    the
+
+    reference images exactly: rounded chunky shapes, clean outlines, gentle shading with soft painterly gradients,
+    subtle
+
+    paper grain, warm key light with cool violet shadows, a warm rim light on the edges that face the light. No
+
+    photorealism, no 3D render. No text, no letters, no numbers, no labels, no logos, no watermark anywhere.'
+  caption: WHAT DID I DO?
+  number: 100x
+  prompt: thumbnail.md
+  refs: *id002
+  images: 0
+  credits: 0
+  job: 9638fb29-ebb9-41d0-a751-47641e6a3d71
+  still: art/thumb_16.png
+  raw: art/raw/thumb_raw_16.png
+  note: ffmpeg crop=2184:1228:420:42 of thumb_raw_11.png so the face reads at 170 px; caption top-right in thumb_compose.html
+picked_thumbnail: 'art/thumb_16.png, the tighter crop of thumb 11 (owner, 2026-11-28: ''11 according to me'', then
+  ''Tighter crop, 16''). Test & Compare candidates: thumb_12, thumb_14.'

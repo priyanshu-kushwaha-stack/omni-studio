@@ -1,0 +1,241 @@
+{
+  "version": "1.0",
+  "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+  "pipeline_type": "studio-suppose",
+  "stage": "proposal",
+  "status": "completed",
+  "timestamp": "2026-11-28T05:44:42.799483+00:00",
+  "checkpoint_policy": "manual_all",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "proposal_packet": {
+      "version": "1.0",
+      "concept_options": [
+        {
+          "id": "A",
+          "title": "What If Your Muscles Were 100x Stronger?",
+          "hook": "This morning you could not open a jam jar. Now a train door handle is foil in your fist.",
+          "narrative_structure": "story",
+          "visual_approach": "thumb_2: waist-up, a steel door handle crushed in his fist, shocked face; caption TOO STRONG, readout 100x",
+          "suggested_playbook": "say-suppose",
+          "target_platform": "youtube",
+          "target_duration_seconds": 420,
+          "why_this_works": "The only variant whose face reads at 170 px; the prop is the film's cold open and its climax"
+        },
+        {
+          "id": "B",
+          "title": "What If Your Muscles Were 100x Stronger?",
+          "hook": "You can hold a car over your head. You cannot hold a rice ball.",
+          "narrative_structure": "story",
+          "visual_approach": "thumb_1: a car overhead in one hand, a rice ball bursting in the other; readout 100x",
+          "suggested_playbook": "say-suppose",
+          "target_platform": "youtube",
+          "target_duration_seconds": 420,
+          "why_this_works": "The film's contradiction in one picture, but the full-body figure is too small at feed size"
+        },
+        {
+          "id": "C",
+          "title": "What If Your Muscles Were 100x Stronger?",
+          "hook": "One finger. Seven tonnes. And the pavement gives way first.",
+          "narrative_structure": "story",
+          "visual_approach": "thumb_3: a car on one fingertip, the pavement cracked under his sneakers; readout 100x",
+          "suggested_playbook": "say-suppose",
+          "target_platform": "youtube",
+          "target_duration_seconds": 420,
+          "why_this_works": "The power-fantasy read; the face is small at feed size and it hides the cost"
+        },
+        {
+          "id": "D",
+          "title": "What If Your Muscles Were 100x Stronger?",
+          "hook": "You can hold a car over your head. You cannot hold a rice ball.",
+          "narrative_structure": "story",
+          "visual_approach": "thumb_4: waist-up, a car bumper overhead in one hand, a rice ball bursting beside his dismayed face; caption CAN'T HOLD THIS, readout 100x",
+          "suggested_playbook": "say-suppose",
+          "target_platform": "youtube",
+          "target_duration_seconds": 420,
+          "why_this_works": "The film's contradiction in one picture, with the face readable at 170 px"
+        },
+        {
+          "id": "E",
+          "title": "What If Your Muscles Were 100x Stronger?",
+          "hook": "You beat the strongest man in the gym by accident, and you are the one saying sorry.",
+          "narrative_structure": "story",
+          "visual_approach": "thumb_12: an arm-wrestling table snapped in half, a huge bodybuilder terrified of skinny, apologetic Scarf; caption SORRY., readout 100x",
+          "suggested_playbook": "say-suppose",
+          "target_platform": "youtube",
+          "target_duration_seconds": 420,
+          "why_this_works": "A contradiction read at a glance, with both faces readable at 170 px"
+        },
+        {
+          "id": "F",
+          "title": "What If Your Muscles Were 100x Stronger?",
+          "hook": "A crowd backs away from you. A train door lies at your feet, peeled open like a tin. What did you do?",
+          "narrative_structure": "story",
+          "visual_approach": "thumb_16 (thumb 11 cropped tighter): high angle, the crowd in a circle around him, a train door peeled open at his feet; caption WHAT DID I DO?, readout 100x",
+          "suggested_playbook": "say-suppose",
+          "target_platform": "youtube",
+          "target_duration_seconds": 420,
+          "why_this_works": "Asks a question at a glance and is the film's cold open and climax"
+        }
+      ],
+      "selected_concept": {
+        "concept_id": "F",
+        "rationale": "The owner picked thumb 11 and then its tighter crop, thumb 16, in chat on 2026-11-28. This records the pick; it is not the G1 approval."
+      },
+      "production_plan": {
+        "pipeline": "studio-suppose",
+        "playbook": "say-suppose",
+        "render_runtime": "external",
+        "decision_log_ref": "/Users/priyanshu.kushwaha/Exploration/projects/omni-studio/.claude/worktrees/say-suppose-first-film-9fc03d/channels/say-suppose/videos/2026-11-28_what-if-your-muscles-were-100x-stronger/decision_log.json",
+        "stages": [
+          {
+            "stage": "proposal",
+            "tools": [],
+            "approach": "G1 packaging: title, thumbnails, outline.md, art.yaml with its 22-credit quote"
+          },
+          {
+            "stage": "story_script",
+            "tools": [],
+            "approach": "G2 story lock on a 720p first cut: script, claims, voice B narration and free local character voices; the art approved at G1 is made here"
+          },
+          {
+            "stage": "final_edit",
+            "tools": [],
+            "approach": "G3 picture lock: paid narration and score only after the owner's OK, 1080p; new art joins the library after G3"
+          },
+          {
+            "stage": "final_watch",
+            "tools": [],
+            "approach": "G4: the owner watches at 1x with cold viewers"
+          },
+          {
+            "stage": "publish_prep",
+            "tools": [],
+            "approach": "G5: publish.md and upload.yaml; private upload only when the owner asks"
+          }
+        ]
+      },
+      "cost_estimate": {
+        "total_estimated_usd": 0,
+        "budget_cap_usd": 5,
+        "budget_verdict": "within_budget",
+        "line_items": [
+          {
+            "tool": "higgsfield generate_image",
+            "operation": "fifteen thumbnails, GPT Image 2.6: 30 credits, spent 2026-11-28 in three rounds with the owner's OK",
+            "estimated_usd": 0
+          },
+          {
+            "tool": "higgsfield generate_image",
+            "operation": "art after G1, GPT Image 2.6: 22 credits for seven set plates and two new characters (art.yaml)",
+            "estimated_usd": 0
+          }
+        ]
+      },
+      "approval": {
+        "status": "pending"
+      },
+      "metadata": {
+        "credits_note": "Higgsfield bills plan credits with no dollar rate, so the USD figures are 0 and costs.md records credits.",
+        "five_lines": {
+          "situation": "You are the weakest person you know; your grandmother opens your jam jars and walks you through the station on her arm.",
+          "desire": "To be strong enough that nobody ever has to carry anything for you again.",
+          "conflict": "Overnight your muscles are 100x stronger, but your bones, tendons and nerves are not, so full power breaks you and a normal touch breaks everything you hold.",
+          "change": "You stop reaching for the people you love, and a doctor shows you the cracks in your own bones, until a train door takes Gran's cane strap and you have to be the strongest and the gentlest thing on Earth at once.",
+          "result": "You spend the strength once, on her, lose the arm, and can finally hold a rice ball."
+        },
+        "under": "> UNDER: If you could never hold back, who would still let you hold them?",
+        "outline": "outline.md",
+        "art": "art.yaml",
+        "thumbnails": [
+          "art/thumb_1.png",
+          "art/thumb_2.png",
+          "art/thumb_3.png",
+          "art/thumb_4.png",
+          "art/thumb_5.png",
+          "art/thumb_6.png",
+          "art/thumb_7.png",
+          "art/thumb_8.png",
+          "art/thumb_9.png",
+          "art/thumb_10.png",
+          "art/thumb_11.png",
+          "art/thumb_12.png",
+          "art/thumb_13.png",
+          "art/thumb_14.png",
+          "art/thumb_15.png",
+          "art/thumb_16.png"
+        ],
+        "picked_thumbnail": "art/thumb_16.png"
+      }
+    },
+    "decision_log": {
+      "version": "1.0",
+      "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+      "decisions": [
+        {
+          "decision_id": "d-001",
+          "stage": "proposal",
+          "category": "render_runtime_selection",
+          "subject": "Composition runtime",
+          "options_considered": [
+            {
+              "option_id": "external",
+              "label": "The Say Suppose film kit (core/engines/suppose/kit, filmRoot)",
+              "score": 0.9,
+              "reason": "Uses the library's painted sets and rigged cast, with shots timed to the narration's words; the look the pilot cleared the owner's bar with"
+            },
+            {
+              "option_id": "remotion",
+              "label": "Remotion through video_compose",
+              "score": 0.4,
+              "reason": "Same underlying library, good for templated explainers",
+              "rejected_because": "Its stock scene types cannot stage the library's rigged cast on set plates; the kit would have to be rebuilt inside remotion-composer"
+            },
+            {
+              "option_id": "hyperframes",
+              "label": "HyperFrames through video_compose",
+              "score": 0.3,
+              "reason": "HTML and GSAP scenes, strong for kinetic type",
+              "rejected_because": "No rig, no set.json staging, no shot sheet; the approved look would be rewritten from scratch"
+            },
+            {
+              "option_id": "ffmpeg",
+              "label": "FFmpeg only",
+              "score": 0.0,
+              "reason": "Cuts and stills only",
+              "rejected_because": "Cannot animate figures"
+            }
+          ],
+          "selected": "external",
+          "reason": "The pipeline's default (studio-suppose-proposal step 6); put to the owner at G1, who can ask for another runtime before approving"
+        },
+        {
+          "decision_id": "d-002",
+          "stage": "proposal",
+          "category": "provider_selection",
+          "subject": "Thumbnail image model",
+          "options_considered": [
+            {
+              "option_id": "higgsfield_gpt_image_2_6",
+              "label": "Higgsfield GPT Image 2.6, high, 2k, 16:9, Scarf design sheet 658b292d as reference",
+              "score": 1.0,
+              "reason": "The channel's only image model (owner, 2026-11-27, D5); 2 credits an image"
+            }
+          ],
+          "selected": "higgsfield_gpt_image_2_6",
+          "reason": "Owner approved 6, then 12, then 12 credits in chat on 2026-11-28 for three rounds of thumbnails; 30 credits spent"
+        }
+      ]
+    }
+  },
+  "style_playbook": "say-suppose",
+  "metadata": {
+    "approval": {
+      "by": "priyanshu.kushwaha",
+      "at": "2026-11-28T05:44:42.791950+00:00",
+      "via": "omni approve",
+      "proof": "c0b86d7ceae073ce157ceb7fd245c21db9e1a71b75fb686d1ff03a49f627405f"
+    }
+  }
+}

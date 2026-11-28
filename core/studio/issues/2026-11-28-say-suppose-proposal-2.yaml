@@ -1,0 +1,10 @@
+channel: say-suppose
+format: film
+stage: proposal
+severity: low
+example: 2026-11-28_what-if-your-muscles-were-100x-stronger
+recorded_at: '2026-11-27T22:25:17.902411+00:00'
+note: 'No props-only prompt in channels/say-suppose/prompts: a film that needs a new
+  prop but no new character has to fill parts-sheet.md with an existing character
+  (here gran, for a car and a jam jar) and throw her redrawn pieces away. Add a prop-sheet
+  prompt.'

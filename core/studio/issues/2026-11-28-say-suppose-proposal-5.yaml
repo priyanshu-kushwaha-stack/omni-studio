@@ -1,0 +1,14 @@
+channel: say-suppose
+format: film
+stage: proposal
+severity: high
+example: 2026-11-28_what-if-your-muscles-were-100x-stronger
+recorded_at: '2026-11-28T05:22:23.650787+00:00'
+note: 'Owner, 2026-11-28: ''the prompt which is creating these thumbnails is just
+  giving one same type of thumbnail all the time''; the pilot''s round 2 ideas were
+  ''much better ... pretty creative''. prompts/thumbnail.md locks ''ONE character
+  only ... one premise prop, nothing else competing'', so every fill is Scarf alone
+  holding a prop. It should ask for a situation (who else is there and how they react,
+  a camera angle, a caption that asks a question) and keep only the reference guard
+  against cloning Scarf; the Thumb still should take caption and number positions.
+  Round 3 of this film did both by hand (thumb_compose.html).'

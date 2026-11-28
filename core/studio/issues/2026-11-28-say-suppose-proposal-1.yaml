@@ -1,0 +1,10 @@
+channel: say-suppose
+format: film
+stage: proposal
+severity: low
+example: 2026-11-28_what-if-your-muscles-were-100x-stronger
+recorded_at: '2026-11-27T22:25:17.594875+00:00'
+note: review.py _feed globs art/thumb_*.png, which also matches the raw images the
+  thumbnails skill saves as art/thumb_raw_<k>.png, so the G1 feed mock would show
+  uncaptioned raws beside the captioned stills. Glob thumb_[0-9]*.png or save raws
+  elsewhere.

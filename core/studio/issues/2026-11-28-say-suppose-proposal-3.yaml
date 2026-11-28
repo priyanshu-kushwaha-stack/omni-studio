@@ -1,0 +1,10 @@
+channel: say-suppose
+format: film
+stage: proposal
+severity: low
+example: 2026-11-28_what-if-your-muscles-were-100x-stronger
+recorded_at: '2026-11-27T22:25:18.298631+00:00'
+note: A fresh worktree fails omni new-video with 'playbook say-suppose does not load
+  by name' until omni link is run; studio-suppose-proposal step 0 and RESTART.md's
+  fresh-worktree line do not mention omni link. Also the Skill tool loads say-suppose-topics
+  from the main checkout (old three-agent version) until PR 68 merges.
