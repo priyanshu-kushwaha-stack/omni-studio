@@ -15,8 +15,9 @@ export type Pose = {
 };
 export type Look = {
   coat: string; coatTrim?: string; trousers: string; shoes: string; h: number;
-  hair: 'messy' | 'bun' | 'short' | 'long' | 'cap'; hairColor: string;
+  hair: 'messy' | 'bun' | 'short' | 'long' | 'cap' | 'swoop' | 'curly' | 'beanie'; hairColor: string; hat?: string;
   scarf?: string; skirt?: string; glasses?: string; lashes?: boolean; blush?: boolean; buttons?: string; collar?: boolean; hood?: boolean; pockets?: boolean; socks?: string;
+  strings?: string; backpack?: string; sole?: string;
 };
 
 const R = 0.21;
@@ -109,6 +110,59 @@ const Hair: React.FC<{look: Look; m: THREE.Material}> = ({look, m}) => {
       </group>
     );
   }
+  if (look.hair === 'swoop') {
+    // a clean cap with one big side-swept fringe and a tuft at the crown
+    return (
+      <group>
+        {cap(0.36, 1.07, 0.02)}
+        <mesh position={[0.06, 0.12, 0.13]} rotation={[0.6, 0.25, -0.5]} scale={[1.9, 0.7, 1.0]} material={m} castShadow>
+          <sphereGeometry args={[0.105, 20, 14]} />
+        </mesh>
+        <mesh position={[-0.09, 0.16, 0.07]} rotation={[0.4, 0, 0.5]} scale={[1.2, 0.5, 0.9]} material={m} castShadow>
+          <sphereGeometry args={[0.08, 16, 12]} />
+        </mesh>
+        <mesh position={[0.02, 0.22, -0.04]} rotation={[-0.4, 0, -0.3]} scale={[0.7, 1.2, 0.7]} material={m} castShadow>
+          <coneGeometry args={[0.05, 0.12, 12]} />
+        </mesh>
+      </group>
+    );
+  }
+  if (look.hair === 'curly') {
+    const curls: number[][] = [];
+    for (let i = 0; i < 26; i++) {
+      const th = Math.acos(1 - (i + 0.5) / 26 * 1.15), ph = i * 2.399;
+      curls.push([Math.sin(th) * Math.cos(ph) * R * 1.02, Math.cos(th) * R * 1.02 + 0.01, Math.sin(th) * Math.sin(ph) * R * 1.02 - 0.01]);
+    }
+    return (
+      <group>
+        {cap(0.42, 1.04, 0.02)}
+        {curls.filter(([, , z], i) => z < R * 0.55 || i < 8).map(([x, y, z], i) => (
+          <mesh key={i} position={[x, y, z]} material={m} castShadow>
+            <sphereGeometry args={[0.048, 12, 10]} />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+  if (look.hair === 'beanie') {
+    const hat = std(look.hat ?? '#d9a03a', 0.95);
+    return (
+      <group>
+        <mesh position={[0, 0.03, -0.01]} scale={[1.1, 1.08, 1.1]} material={hat} castShadow>
+          <sphereGeometry args={[R, 36, 18, 0, Math.PI * 2, 0, Math.PI * 0.43]} />
+        </mesh>
+        <mesh position={[0, 0.075, -0.01]} rotation={[Math.PI / 2 + 0.12, 0, 0]} material={hat} castShadow>
+          <torusGeometry args={[R * 0.99, 0.035, 10, 36]} />
+        </mesh>
+        <mesh position={[0, 0.27, -0.03]} material={hat} castShadow>
+          <sphereGeometry args={[0.055, 14, 10]} />
+        </mesh>
+        <mesh position={[-0.15, 0.04, 0.1]} rotation={[0.3, 0, 0.6]} scale={[1, 0.5, 0.6]} material={m}>
+          <sphereGeometry args={[0.05, 12, 8]} />
+        </mesh>
+      </group>
+    );
+  }
   if (look.hair === 'cap') {
     return (
       <group>
@@ -153,7 +207,7 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
       trim: std(look.coatTrim ?? look.coat, 0.8),
       trousers: std(look.trousers, 0.85),
       shoes: std(look.shoes, 0.5),
-      sole: std('#efe8de', 0.6),
+      sole: std(look.sole ?? '#efe8de', 0.6),
       hair: std(look.hairColor, 0.65),
       scarf: std(look.scarf ?? '#000', 0.95),
       skirt: std(look.skirt ?? '#000', 0.85),
@@ -224,6 +278,24 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
             <torusGeometry args={[0.13, 0.05, 10, 24]} />
           </mesh>
         )}
+        {look.strings &&
+          [-1, 1].map((s) => (
+            <mesh key={s} position={[s * 0.045, neckY - 0.13, 0.17]} rotation={[0.12, 0, s * 0.05]} material={std(look.strings!, 0.6)}>
+              <cylinderGeometry args={[0.007, 0.007, 0.17, 6]} />
+            </mesh>
+          ))}
+        {look.backpack && (
+          <group position={[0, torsoY + 0.04, -0.2]}>
+            <mesh scale={[1, 1.15, 0.6]} material={std(look.backpack, 0.8)} castShadow>
+              <capsuleGeometry args={[0.13, 0.14, 6, 14]} />
+            </mesh>
+            {[-1, 1].map((s) => (
+              <mesh key={s} position={[s * 0.1, 0.06, 0.13]} rotation={[0.25, 0, 0]} material={std(look.backpack!, 0.8)}>
+                <boxGeometry args={[0.035, 0.36, 0.02]} />
+              </mesh>
+            ))}
+          </group>
+        )}
         {look.scarf && (
           <>
             <mesh position={[0, neckY - 0.025, 0]} rotation={[Math.PI / 2, 0, 0]} material={m.scarf} castShadow>
@@ -270,6 +342,14 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
       </group>
     </group>
   );
+};
+
+// Lead-character options (owner, 2026-11-28: "change the main character, make it look like one").
+export const LEADS: Record<string, Look> = {
+  hoodie: {coat: '#2f9e9a', coatTrim: '#258582', trousers: '#2d3550', shoes: '#f2ede4', sole: '#ffffff', h: 1.5, hair: 'swoop', hairColor: '#8a5a34', hood: true, strings: '#f2ede4', pockets: true},
+  scarfBright: {coat: '#e2a93a', coatTrim: '#c98f22', trousers: '#33363f', shoes: '#3a3438', sole: '#f2ede4', h: 1.5, hair: 'swoop', hairColor: '#6a4128', scarf: '#5fa23c', collar: true, pockets: true},
+  beanie: {coat: '#e2683a', coatTrim: '#c9552c', trousers: '#2f3a4a', shoes: '#e9e4da', sole: '#ffffff', h: 1.5, hair: 'beanie', hairColor: '#3a2618', hat: '#f2c34a', hood: true, strings: '#f2ede4', backpack: '#3e6b8f'},
+  curly: {coat: '#f4efe6', coatTrim: '#d8d0c2', trousers: '#4a5a8a', shoes: '#c94a3a', sole: '#ffffff', h: 1.5, hair: 'curly', hairColor: '#5a3622', scarf: '#d9534f', backpack: '#2f6a4a'},
 };
 
 export const LOOKS: Record<string, Look> = {
