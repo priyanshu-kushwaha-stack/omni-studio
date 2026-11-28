@@ -87,11 +87,8 @@ Awaken. To close that gap:
 - **Light.** First pass done on the platform (2026-11-28, `three/PlatformAtmos.tsx`): a low-resolution three.js
   `Reflector` just under a slightly see-through floor (opacity about 0.74) gives soft reflections of figures, train
   windows and sky; soft spotlights under each ceiling panel make warm pools; additive shaft planes and a radial haze
-  mark where the sun enters. Crisp rays come from the postprocessing `GodRays` effect (owner asked, 2026-11-28): a
-  bright sun disc (`makeSun`) placed where every shot sees it through a window or opening, with the shadow-casting
-  directional light aimed from the same direction so the floor gets matching light patches. Settings in `StyleF.tsx`:
-  samples 100, density 0.98, decay 0.97, weight 0.6, exposure 0.5, no blur. Rule for new sets: put the sun where the
-  key shots look toward it, or the rays are blocked and vanish.
+  mark where the sun enters. The shafts read as haze, not crisp rays, at these angles. Real volumetric light would need
+  a post effect.
 - **Kit work.** Moving the three.js layer into the kit (dependencies pinned in `core/lock.yaml`, the rig, sets and a
   shot list format) is studio code. It needs its own design and plan, not a film session.
 
