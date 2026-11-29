@@ -241,7 +241,7 @@ export const Kitchen: React.FC = () => {
       {/* round table with a cloth, a plate of rice balls, flowers; chairs */}
       <group position={[-0.2, 0, -0.35]}>
         <mesh position={[0, 0.52, 0]} material={m.wood} castShadow receiveShadow><cylinderGeometry args={[0.45, 0.45, 0.04, 40]} /></mesh>
-        <mesh position={[0, 0.535, 0]} material={m.cloth} receiveShadow><cylinderGeometry args={[0.38, 0.38, 0.01, 40]} /></mesh>
+        <mesh position={[0, 0.539, 0]} material={m.cloth} receiveShadow><cylinderGeometry args={[0.38, 0.38, 0.01, 40]} /></mesh>
         <mesh position={[0, 0.26, 0]} material={m.wood} castShadow><cylinderGeometry args={[0.05, 0.08, 0.5, 14]} /></mesh>
         <mesh position={[0, 0.02, 0]} material={m.wood}><cylinderGeometry args={[0.22, 0.24, 0.04, 24]} /></mesh>
         <mesh position={[0.12, 0.55, 0.05]} material={m.plate} castShadow><cylinderGeometry args={[0.12, 0.1, 0.02, 24]} /></mesh>
