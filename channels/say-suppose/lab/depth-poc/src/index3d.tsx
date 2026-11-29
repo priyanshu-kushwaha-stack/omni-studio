@@ -6,9 +6,11 @@ import {StyleE} from './StyleE';
 import {StyleF} from './StyleF';
 import {LeadLineup} from './LeadLineup';
 import {PoseCheck} from './PoseCheck';
+import {Pilot, PILOT_SECONDS} from './Pilot';
 
 const Root: React.FC = () => (
   <>
+    <Composition id="Pilot" component={Pilot} durationInFrames={PILOT_SECONDS * 30} fps={30} width={1280} height={720} />
     <Composition id="DepthB" component={DepthB} durationInFrames={12 * 30} fps={30} width={1280} height={720} />
     <Composition id="PoseCheck" component={PoseCheck} durationInFrames={3} fps={30} width={1280} height={720} />
     <Composition id="LeadLineup" component={LeadLineup} durationInFrames={5} fps={30} width={1280} height={720} />
