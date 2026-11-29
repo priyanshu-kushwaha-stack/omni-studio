@@ -77,7 +77,7 @@ export const ArmModel: React.FC<{focus: ArmFocus; pull: number; t: number}> = ({
     <>
       <color attach="background" args={['#120e22']} />
       <mesh position={[0, 0, -4]} material={m.back}>
-        <planeGeometry args={[26, 14.6]} />
+        <planeGeometry args={[16, 9]} />
       </mesh>
       <hemisphereLight args={['#c8b8ff', '#2a1830', 0.6]} />
       <directionalLight position={[1, 3, 2]} intensity={2.4} color="#ffd8b8" />
