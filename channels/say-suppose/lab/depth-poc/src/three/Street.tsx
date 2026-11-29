@@ -71,9 +71,11 @@ const signTex = (text: string, bg: string) =>
 const skyTex = () =>
   canvasTex(512, 256, (g) => {
     const s = g.createLinearGradient(0, 0, 0, 256);
-    s.addColorStop(0, '#7aa6ec');
-    s.addColorStop(0.7, '#ffd0a8');
-    s.addColorStop(1, '#ffe6c0');
+    s.addColorStop(0, '#5a86dc');
+    s.addColorStop(0.38, '#8ab2ee');
+    s.addColorStop(0.5, '#ffd0a8');
+    s.addColorStop(0.56, '#ffe6c0');
+    s.addColorStop(1, '#e8c8a8');
     g.fillStyle = s;
     g.fillRect(0, 0, 512, 256);
   });
@@ -117,10 +119,11 @@ export const Street: React.FC = () => {
       lampHead: std('#fff2d0', 0.4, {emissive: '#ffe0a0', emissiveIntensity: 0.6}),
       trunk: std('#7a4a2a', 0.8),
       leaves: std('#4ac46a', 0.7, {emissive: '#2a8a4a', emissiveIntensity: 0.08}),
-      sky: new THREE.MeshBasicMaterial({map: skyTex(), toneMapped: false}),
+      sky: new THREE.MeshBasicMaterial({map: skyTex(), toneMapped: false, side: THREE.BackSide, fog: false}),
       bin: std('#3ac46a', 0.6),
       bench: std('#c8783e', 0.6),
       far: std('#b88aa8', 0.9, {emissive: '#ffb0a0', emissiveIntensity: 0.15}),
+      ground: std('#c8b4a4', 0.95),
     };
     SHOPS.forEach((s, i) => {
       out[`f${i}`] = std('#ffffff', 0.85, {map: facadeTex(s.base, s.trim, i + 5)});
@@ -132,11 +135,13 @@ export const Street: React.FC = () => {
   return (
     <>
       <color attach="background" args={['#ffd8b0']} />
-      <mesh position={[0, 3, -9]} material={m.sky}><planeGeometry args={[60, 14]} /></mesh>
+      {/* a sky dome, so shots that look up (the jump, the throw) still have sky */}
+      <mesh material={m.sky}><sphereGeometry args={[90, 32, 16]} /></mesh>
       {/* far skyline in haze at both ends of the street */}
       {[-14, -11, 11, 14].map((x, i) => <B key={x} p={[x, 2.5, -1 + i * 0.3]} s={[2.5, 5 + (i % 2), 4]} m={m.far} cast={false} />)}
       {/* road, lane lines, kerb and pavement */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 1.2]} material={m.road} receiveShadow><planeGeometry args={[30, 3.6]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} material={m.ground} receiveShadow><circleGeometry args={[85, 48]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 2.7]} material={m.road} receiveShadow><planeGeometry args={[30, 6.6]} /></mesh>
       {Array.from({length: 14}, (_, i) => (
         <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-13 + i * 2, 0.003, 1.2]} material={m.line}><planeGeometry args={[1.0, 0.08]} /></mesh>
       ))}
@@ -145,8 +150,8 @@ export const Street: React.FC = () => {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, PAVE_Y, -1.5]} material={m.pave} receiveShadow><planeGeometry args={[30, 1.8]} /></mesh>
       <B p={[0, PAVE_Y / 2 - 0.01, -1.5]} s={[30, PAVE_Y - 0.02, 1.8]} m={m.kerb} cast={false} />
       {/* the far side of the road: a low wall and hedge so wide shots looking back have something */}
-      <B p={[0, 0.3, 3.2]} s={[30, 0.6, 0.3]} m={m.kerb} />
-      <R p={[0, 0.75, 3.25]} s={[30, 0.5, 0.4]} m={m.leaves} rad={0.15} />
+      <B p={[0, 0.3, 6.2]} s={[30, 0.6, 0.3]} m={m.kerb} />
+      <R p={[0, 0.75, 6.25]} s={[30, 0.5, 0.4]} m={m.leaves} rad={0.15} />
       {/* shopfronts */}
       {SHOPS.map((s, i) => (
         <group key={i} position={[s.x, 0, -2.6]}>

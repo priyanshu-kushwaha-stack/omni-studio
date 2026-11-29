@@ -20,7 +20,7 @@ export type Pose = {
   handL?: Hand; handR?: Hand; holdL?: Prop; holdR?: Prop;
 };
 export type Hand = 'open' | 'fist' | 'point' | 'thumb';
-export type Prop = 'phone' | 'cup' | 'ticket' | 'jar' | 'rice';
+export type Prop = 'phone' | 'cup' | 'ticket' | 'jar' | 'rice' | 'ball';
 
 // A walk cycle at a given time: about 1.7 steps a second and 0.8 m/s for these figures, so move the figure 0.8 m per
 // second along the way it faces. Arms swing against the legs, the body bobs at each step and leans in a little.
@@ -206,6 +206,7 @@ const PROP = {
   sleeve: std('#c98a4a', 0.8),
   lid: std('#5a3a2a', 0.5),
   ticket: std('#ffd23a', 0.6, {emissive: '#ffd23a', emissiveIntensity: 0.2}),
+  ball: std('#ff4a3a', 0.4, {emissive: '#ff3020', emissiveIntensity: 0.3}),
 };
 
 // What a hand holds, placed in the hand's frame: -y runs out past the knuckles, +z is "up" when the forearm is
@@ -213,6 +214,7 @@ const PROP = {
 const Held: React.FC<{prop: Prop}> = ({prop}) => {
   if (prop === 'jar') return <Jar p={[0, -0.05, 0.05]} r={[Math.PI / 2, 0, 0]} s={1.15} />;
   if (prop === 'rice') return <RiceBall p={[0, -0.04, 0.045]} r={[-0.3, 0, 0]} s={1.1} />;
+  if (prop === 'ball') return <mesh position={[0, -0.05, 0.03]} material={PROP.ball} castShadow><sphereGeometry args={[0.045, 16, 12]} /></mesh>;
   if (prop === 'phone')
     return (
       <group position={[0, -0.025, 0.03]}>
