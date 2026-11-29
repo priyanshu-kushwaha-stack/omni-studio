@@ -234,9 +234,9 @@ const Bench: React.FC<{p: V3; ry?: number; wood: THREE.Material; metal: THREE.Ma
   </group>
 );
 
-const TrainCar: React.FC<{z: number; m: Record<string, THREE.Material>}> = ({z, m}) => {
+const TrainCar: React.FC<{z: number; m: Record<string, THREE.Material>; skip?: number}> = ({z, m, skip}) => {
   const L = 14;
-  const wins = [-5.4, -3.6, 3.6, 5.4], doors = [-1.6, 1.6];
+  const wins = [-5.4, -3.6, 3.6, 5.4], doors = [-1.6, 1.6].filter((d) => d !== skip);
   return (
     <group position={[2.65, 0.3, z]}>
       <R p={[0, 1.15, 0]} s={[2.2, 2.3, L]} m={m.body} rad={0.1} />
@@ -278,7 +278,9 @@ const TrainCar: React.FC<{z: number; m: Record<string, THREE.Material>}> = ({z, 
   );
 };
 
-export const PlatformSunset: React.FC = () => {
+// trainZ slides the whole train along z (chapter 6: it rolls); hideDoor drops the leading door of the first car (world
+// z 0.4 + trainZ) so a scene can draw its own door there
+export const PlatformSunset: React.FC<{trainZ?: number; hideDoor?: boolean}> = ({trainZ = 0, hideDoor = false}) => {
   const m = useMemo(() => {
     const tiles = tileTex();
     return {
@@ -412,7 +414,7 @@ export const PlatformSunset: React.FC = () => {
       <PlatformDetail />
       <PlatformAtmos />
       {/* train */}
-      {[2, -12.4, -26.8, -41.2].map((z) => <TrainCar key={z} z={z} m={m.train} />)}
+      {[2, -12.4, -26.8, -41.2].map((z) => <TrainCar key={z} z={z + trainZ} m={m.train} skip={hideDoor && z === 2 ? -1.6 : undefined} />)}
     </>
   );
 };

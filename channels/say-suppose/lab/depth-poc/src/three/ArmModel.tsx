@@ -44,7 +44,8 @@ const bellyGeo = (L: number, r: number) => {
   return g;
 };
 
-export const ArmModel: React.FC<{focus: ArmFocus; pull: number; t: number}> = ({focus, pull, t}) => {
+// `tear` (0..1): the front tendon at the wrist end lets go of the bone and springs back toward the muscle, red
+export const ArmModel: React.FC<{focus: ArmFocus; pull: number; t: number; tear?: number}> = ({focus, pull, t, tear = 0}) => {
   const m = useMemo(
     () => ({
       bone: new THREE.MeshStandardMaterial({color: '#f6ecda', roughness: 0.35, emissive: '#fff4e0', emissiveIntensity: 0.1, transparent: true}),
@@ -52,6 +53,7 @@ export const ArmModel: React.FC<{focus: ArmFocus; pull: number; t: number}> = ({
       muscle: new THREE.MeshStandardMaterial({color: '#ffffff', map: muscleTex(), roughness: 0.4, emissive: '#ff2a40', emissiveIntensity: 0.2, transparent: true}),
       skin: new THREE.MeshStandardMaterial({color: '#ffc8a8', roughness: 0.3, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide}),
       nerve: new THREE.MeshStandardMaterial({color: '#ffe06a', emissive: '#ffd040', emissiveIntensity: 0.6, transparent: true}),
+      torn: new THREE.MeshStandardMaterial({color: '#ff4a5a', roughness: 0.3, emissive: '#ff2030', emissiveIntensity: 1.4}),
       back: new THREE.MeshBasicMaterial({map: backTex(), toneMapped: false}),
       belly: bellyGeo(0.95, 0.19),
       nerveGeo: new THREE.TubeGeometry(
@@ -101,11 +103,15 @@ export const ArmModel: React.FC<{focus: ArmFocus; pull: number; t: number}> = ({
         {/* tendons from the muscle ends to the bone ends */}
         {[-1, 1].map((s) =>
           [-0.03, 0.04].map((z) => {
-            const x0 = s * 0.47 * sx - 0.03, x1 = s * 0.74, len = Math.abs(x1 - x0);
+            const torn = tear > 0 && s > 0 && z > 0;
+            const x0 = s * 0.47 * sx - 0.03, x1 = torn ? 0.74 - 0.2 * tear : s * 0.74, len = Math.abs(x1 - x0);
             return (
-              <mesh key={`${s}${z}`} material={m.tendon} position={[(x0 + x1) / 2, 0.035, z]} rotation={[0, 0, Math.PI / 2]}>
-                <cylinderGeometry args={[0.022, 0.03, len, 10]} />
-              </mesh>
+              <group key={`${s}${z}`}>
+                <mesh material={torn ? m.torn : m.tendon} position={[(x0 + x1) / 2, 0.035 + (torn ? 0.04 * tear : 0), z + (torn ? 0.03 * tear : 0)]} rotation={[0, 0, Math.PI / 2 + (torn ? 0.15 * tear : 0)]}>
+                  <cylinderGeometry args={[0.022, 0.03, len, 10]} />
+                </mesh>
+                {torn && <mesh material={m.torn} position={[x1, 0.035 + 0.06 * tear, z + 0.03 * tear]} scale={[1.2, 0.8, 1.2]}><sphereGeometry args={[0.03, 10, 8]} /></mesh>}
+              </group>
             );
           }),
         )}
