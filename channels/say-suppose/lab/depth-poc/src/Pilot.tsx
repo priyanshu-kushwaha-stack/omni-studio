@@ -40,7 +40,7 @@ const SHOTS: Shot[] = [
   // "Peeled open, like the lid of a tin": top-down on the door, slowly turning
   {from: 10.8, to: 13.8, set: 'platform', pos: [[0.2, 2.5, 1.35], [0.75, 2.3, 1.15]], look: [[0.45, 0.0, 0.45], [0.5, 0.0, 0.45]], fov: 48, focus: [0.5, 0.05, 0.5], bokeh: 0.6},
   // "your hands are shaking": close on the hands, the door soft below
-  {from: 13.8, to: 15.4, set: 'platform', pos: [[-0.85, 1.62, 0.82], [-0.82, 1.58, 0.8]], look: [[-0.25, 0.7, 0.5], [-0.25, 0.7, 0.5]], fov: 44, focus: [-0.32, 0.85, 0.55], bokeh: 2.5},
+  {from: 13.8, to: 15.4, set: 'platform', pos: [[0.55, 1.02, 1.3], [0.45, 1.04, 1.2]], look: [[-0.5, 1.02, 0.5], [-0.5, 1.04, 0.5]], fov: 38, focus: [-0.45, 1.0, 0.5], bokeh: 3},
   // "What did I do?": the lead's face, close
   {from: 15.4, to: 16.9, set: 'platform', pos: [[0.3, 1.28, 0.72], [0.22, 1.29, 0.68]], look: [[-0.6, 1.32, 0.45], [-0.6, 1.32, 0.45]], fov: 36, focus: [-0.55, 1.33, 0.48], bokeh: 4},
   // "Nobody answers.": the crowd's faces, a slow lateral dolly
@@ -74,7 +74,7 @@ const SHOTS: Shot[] = [
   // "Remember that.": pull back, every label
   {from: 51.6, to: 52.7, set: 'arm', arm: 'all', pos: [[0.0, 0.35, 1.8], [0.0, 0.42, 2.45]], look: [[0, 0.04, 0], [0, 0.04, 0]], fov: 42, focus: [0, 0.1, 0], bokeh: 0.4},
   // "So what if your muscles were a hundred times stronger?": back on the platform, low push in, then the title
-  {from: 52.7, to: 58.0, set: 'platform', pos: [[0.95, 0.42, 1.55], [0.35, 0.55, 1.05]], look: [[-0.55, 1.0, 0.45], [-0.6, 1.05, 0.45]], fov: 56, focus: [-0.55, 1.05, 0.45], bokeh: 1.8},
+  {from: 52.7, to: 58.0, set: 'platform', pos: [[1.35, 0.8, 2.0], [0.85, 0.88, 1.5]], look: [[-0.55, 1.25, 0.45], [-0.6, 1.3, 0.45]], fov: 54, focus: [-0.55, 1.05, 0.45], bokeh: 1.8},
 ];
 
 const CamRig: React.FC<{pos: V3; look: V3; fov: number}> = ({pos, look, fov}) => {
@@ -138,8 +138,8 @@ const leadPlatformPose = (t: number): Pose => {
     tilt: Math.sin(t * 1.1) * 0.04 + tremble(t, 0.01),
     look: t < 13.6 ? [0.3, -0.75] : t < 15.4 ? [0.1, -0.6] : t < 17 ? [0.25, 0.1] : t > 53.4 ? [0.1, -0.5] : [-0.3, 0],
     armL: 0.06 - 0.06 * handsUp + tr, armR: 0.06 - 0.06 * handsUp - tr,
-    foreL: -0.15 - 1.3 * handsUp + tr * 2, foreR: -0.15 - 1.3 * handsUp - tr * 2,
-    swingL: -0.45 * handsUp, swingR: -0.45 * handsUp,
+    foreL: -0.15 - 1.55 * handsUp + tr * 2, foreR: -0.15 - 1.55 * handsUp - tr * 2,
+    swingL: -0.6 * handsUp, swingR: -0.6 * handsUp,
     handL: 'open', handR: 'open',
     breathe: Math.sin(t * 3.2),
     lean: 0.02,
