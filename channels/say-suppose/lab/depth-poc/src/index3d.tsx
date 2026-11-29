@@ -9,9 +9,11 @@ import {PoseCheck} from './PoseCheck';
 import {Pilot, PILOT_SECONDS} from './Pilot';
 import {Ch2, CH2_SECONDS} from './Ch2';
 import {Ch3, CH3_SECONDS} from './Ch3';
+import {Ch4, CH4_SECONDS} from './Ch4';
 
 const Root: React.FC = () => (
   <>
+    <Composition id="Ch4" component={Ch4} durationInFrames={Math.round(CH4_SECONDS * 30)} fps={30} width={1280} height={720} />
     <Composition id="Ch3" component={Ch3} durationInFrames={Math.round(CH3_SECONDS * 30)} fps={30} width={1280} height={720} />
     <Composition id="Ch2" component={Ch2} durationInFrames={Math.round(CH2_SECONDS * 30)} fps={30} width={1280} height={720} />
     <Composition id="Pilot" component={Pilot} durationInFrames={PILOT_SECONDS * 30} fps={30} width={1280} height={720} />
