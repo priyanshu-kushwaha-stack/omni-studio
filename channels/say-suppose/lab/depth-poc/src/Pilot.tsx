@@ -20,7 +20,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (t: number, a: number, b: number, from = 0, to = 1) => interpolate(t, [a, b], [from, to], {...clamp, easing: ease});
 const lerp3 = (a: V3, b: V3, p: number): V3 => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p];
 
-type Set = 'platform' | 'kitchen' | 'insertJar' | 'insertRice' | 'arm';
+type Set = 'platform' | 'kitchen' | 'insertJar' | 'insertRice' | 'insertSqueeze' | 'arm';
 type Shot = {from: number; to: number; set: Set; pos: [V3, V3]; look: [V3, V3]; fov: number; focus: V3; bokeh: number; arm?: ArmFocus};
 
 // platform staging: the lead in the middle of the ring, the door on the floor toward the train
@@ -60,7 +60,9 @@ const SHOTS: Shot[] = [
   // "She tucks a rice ball into your hand.": insert on the hands
   {from: 32.6, to: 34.9, set: 'insertRice', pos: [[0.08, 1.0, 1.45], [0.05, 0.98, 1.4]], look: [[-0.04, 0.83, 0.95], [-0.04, 0.83, 0.95]], fov: 36, focus: [-0.02, 0.83, 0.95], bokeh: 5},
   // "Eat something, love?": Gran close, warm
-  {from: 34.9, to: 37.2, set: 'kitchen', pos: [[-0.55, 1.1, 1.05], [-0.5, 1.12, 0.98]], look: [[0.08, 1.1, 0.3], [0.08, 1.12, 0.3]], fov: 38, focus: [0.08, 1.18, 0.3], bokeh: 3.5},
+  {from: 34.9, to: 36.5, set: 'kitchen', pos: [[-0.55, 1.1, 1.05], [-0.51, 1.115, 0.99]], look: [[0.08, 1.1, 0.3], [0.08, 1.115, 0.3]], fov: 38, focus: [0.08, 1.18, 0.3], bokeh: 3.5},
+  // the silence after her line: the lead's hand closes on the rice ball, and the hand dissolves into the arm (match)
+  {from: 36.5, to: 37.2, set: 'insertSqueeze', pos: [[0.02, 0.96, 1.3], [-0.01, 0.94, 1.2]], look: [[-0.05, 0.84, 0.95], [-0.05, 0.84, 0.95]], fov: 34, focus: [-0.05, 0.84, 0.95], bokeh: 5},
   // "Overnight, every muscle in your body starts pulling a hundred times harder.": the arm, a slow orbit
   {from: 37.2, to: 41.8, set: 'arm', arm: 'muscle', pos: [[0.7, 0.45, 2.3], [-0.35, 0.38, 2.0]], look: [[0, 0.02, 0], [0, 0.04, 0]], fov: 40, focus: [0, 0.1, 0], bokeh: 0.6},
   // "Only the muscle.": close on the muscle
@@ -210,14 +212,48 @@ const Sparks: React.FC<{at: V3; k: number}> = ({at, k}) => {
   );
 };
 
-const Scene: React.FC<{shot: Shot; t: number; p: number}> = ({shot, t, p}) => {
+// Whip pans on the two biggest jumps inside the platform scene: the last frames of the outgoing shot swing on in its
+// direction of travel and the incoming shot lands from the same swing, under a directional blur. `dir` is the swing in
+// screen terms: 'down' continues the tilt to the door, 'left' the turn from the crowd to the wide.
+const WHIPS: {at: number; dir: 'down' | 'left'}[] = [
+  {at: 10.8, dir: 'down'},
+  {at: 18.6, dir: 'left'},
+];
+const WHIP_LEN = 0.17;
+// signed whip amount at t: rises to 1 into the cut, then falls from -1 back to 0 after it
+export const whipAt = (t: number) => {
+  for (const w of WHIPS) {
+    if (t > w.at - WHIP_LEN && t < w.at) return {w, k: Math.pow((t - (w.at - WHIP_LEN)) / WHIP_LEN, 2)};
+    if (t >= w.at && t < w.at + WHIP_LEN) return {w, k: -Math.pow(1 - (t - w.at) / WHIP_LEN, 2)};
+  }
+  return null;
+};
+
+const camFor = (shot: Shot, t: number, p: number) => {
   const sh = shot.set === 'platform' && t < 37 ? 0.006 : 0;
   const pos = lerp3(shot.pos[0], shot.pos[1], p);
   const jit: V3 = [pos[0] + Math.sin(t * 1.3) * sh, pos[1] + Math.sin(t * 1.7 + 1) * sh, pos[2]];
+  const look = new THREE.Vector3(...lerp3(shot.look[0], shot.look[1], p));
+  const wh = whipAt(t);
+  if (wh) {
+    // swing the aim along the camera's own down or left axis, about 25 degrees at the cut
+    const fwd = look.clone().sub(new THREE.Vector3(...jit));
+    const dist = fwd.length();
+    fwd.normalize();
+    const right = fwd.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+    const up = right.clone().cross(fwd).normalize();
+    const axis = wh.w.dir === 'down' ? up.multiplyScalar(-1) : right.multiplyScalar(-1);
+    look.add(axis.multiplyScalar(Math.tan(0.44) * dist * wh.k));
+  }
+  return {pos: jit, look: look.toArray() as V3};
+};
+
+const Scene: React.FC<{shot: Shot; t: number; p: number; zoom?: number}> = ({shot, t, p, zoom = 1}) => {
+  const cam = camFor(shot, t, p);
   const popK = ramp(t, 31.72, 31.95);
   return (
     <>
-      <CamRig pos={jit} look={lerp3(shot.look[0], shot.look[1], p)} fov={shot.fov} />
+      <CamRig pos={cam.pos} look={cam.look} fov={shot.fov / zoom} />
       {shot.set === 'platform' && (
         <>
           <PlatformLights />
@@ -241,7 +277,7 @@ const Scene: React.FC<{shot: Shot; t: number; p: number}> = ({shot, t, p}) => {
           })()}
         </>
       )}
-      {(shot.set === 'insertJar' || shot.set === 'insertRice') && (
+      {(shot.set === 'insertJar' || shot.set === 'insertRice' || shot.set === 'insertSqueeze') && (
         <>
           <KitchenLights />
           <Kitchen />
@@ -272,6 +308,12 @@ const Scene: React.FC<{shot: Shot; t: number; p: number}> = ({shot, t, p}) => {
           );
         })()
       )}
+      {shot.set === 'insertSqueeze' && (
+        <>
+          <LooseHand p={[INS[0] - 0.06, INS[1] - 0.04, INS[2]]} r={[0, Math.PI / 2, 0.15]} coat={LEADS.hoodie.coat} close={ramp(t, 36.55, 37.0, 0.45, 0.95)} s={1.3} />
+          <RiceBall p={[INS[0] - 0.04, INS[1] + 0.03, INS[2] + 0.01]} s={1.3 * ramp(t, 36.55, 37.0, 1, 0.94)} r={[0, 0.25, 0]} />
+        </>
+      )}
       {shot.set === 'arm' && <ArmModel focus={shot.arm ?? 'all'} pull={armPull(t)} t={t} />}
       <EffectComposer multisampling={4}>
         <DepthOfField target={shot.focus} focalLength={0.02} bokehScale={shot.bokeh} />
@@ -288,7 +330,8 @@ const armPull = (t: number) => {
     const a = ramp(t, 37.5, 41.2, 0.1, 1);
     return a * (0.65 + 0.35 * Math.sin(t * (6 + 6 * a)));
   }
-  return 0.55 + 0.25 * Math.sin(t * 5);
+  const flare = ramp(t, 52.2, 52.68, 0, 1.3);
+  return 0.55 + 0.25 * Math.sin(t * 5) * (1 - flare) + flare;
 };
 
 // screen position of an arm-model anchor for a given camera, for the labels
@@ -380,28 +423,120 @@ const Grain: React.FC<{frame: number}> = ({frame}) => {
 
 export const PILOT_SECONDS = 58;
 
+const isMemory = (set: Set) => set === 'kitchen' || set === 'insertJar' || set === 'insertRice' || set === 'insertSqueeze';
+const shotAt = (t: number) => SHOTS.find((s) => t >= s.from && t < s.to) ?? SHOTS[SHOTS.length - 1];
+const progress = (shot: Shot, t: number) => interpolate(t, [shot.from, shot.to], [0, 1], {...clamp, easing: ease});
+
+// The three scene changes (owner, 2026-11-29: "improve on the transitions"; the owner-references rules: crossfade at
+// the big cuts, sound crosses first, a musical hit as glue):
+// - into the memory: the push on the lead's face carries on into a warm blur and light leak, the kitchen surfaces;
+// - out of the memory: the lead's closed hand dissolves into the arm as the frame cools to night;
+// - back to the platform: the muscle flares at its hardest pull and the cut lands on the flare's peak.
+type Xf = {at: number; a: number; b: number; kind: 'memory' | 'match'};
+const XFADES: Xf[] = [
+  {at: 22.9, a: 22.4, b: 23.4, kind: 'memory'},
+  {at: 37.2, a: 36.95, b: 37.6, kind: 'match'},
+];
+const smooth = (x: number) => {
+  const c = Math.min(1, Math.max(0, x));
+  return c * c * (3 - 2 * c);
+};
+
+// one rendered shot, with the memory grade when it is a kitchen shot
+// `zoom` pushes in by narrowing the lens (a CSS transform on the WebGL canvas came out blank in renders)
+const Layer: React.FC<{shot: Shot; t: number; style?: React.CSSProperties; filter?: string; zoom?: number}> = ({shot, t, style, filter, zoom}) => {
+  const memory = isMemory(shot.set);
+  const grade = [memory ? 'sepia(0.16) saturate(1.08) brightness(1.03)' : '', filter ?? ''].join(' ').trim();
+  return (
+    <AbsoluteFill style={{...style, filter: grade || undefined}}>
+      <ThreeCanvas width={W} height={H} dpr={1} shadows gl={{antialias: true, preserveDrawingBuffer: true}}>
+        <Scene shot={shot} t={t} p={progress(shot, t)} zoom={zoom} />
+      </ThreeCanvas>
+      {memory && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(255,240,220,0) 55%, rgba(255,236,210,.28) 100%)'}} />}
+    </AbsoluteFill>
+  );
+};
+
+const Shots: React.FC<{t: number}> = ({t}) => {
+  const xf = XFADES.find((x) => t >= x.a && t < x.b);
+  if (!xf) {
+    const wh = whipAt(t);
+    const blur = wh ? 26 * Math.abs(wh.k) : 0;
+    return (
+      <>
+        {wh && (
+          <svg width={0} height={0} style={{position: 'absolute'}}>
+            <filter id="whip" x="-5%" y="-5%" width="110%" height="110%">
+              <feGaussianBlur stdDeviation={wh.w.dir === 'down' ? `0 ${blur}` : `${blur} 0`} />
+            </filter>
+          </svg>
+        )}
+        <Layer shot={shotAt(t)} t={t} filter={wh ? 'url(#whip)' : undefined} />
+      </>
+    );
+  }
+  const out = shotAt(xf.at - 0.001), inn = shotAt(xf.at);
+  const k = smooth((t - xf.a) / (xf.b - xf.a));
+  if (xf.kind === 'memory') {
+    // the outgoing face keeps pushing in and warms and softens; the kitchen surfaces through the haze
+    return (
+      <>
+        <Layer shot={out} t={t} zoom={1 + 0.3 * k} filter={`blur(${10 * k}px) brightness(${1 + 0.45 * k}) saturate(${1 + 0.3 * k})`} />
+        <Layer shot={inn} t={t} style={{opacity: k}} zoom={1.06 - 0.06 * k} filter={`blur(${9 * (1 - k)}px) brightness(${1.35 - 0.35 * k})`} />
+      </>
+    );
+  }
+  // match: the closed hand sits where the muscle will be; the hand pushes in and cools while the arm resolves over it
+  return (
+    <>
+      <Layer shot={inn} t={t} filter={`blur(${6 * (1 - k)}px)`} />
+      <Layer shot={out} t={t} style={{opacity: 1 - k}} zoom={1 + 0.25 * k} filter={`saturate(${1 - 0.6 * k}) brightness(${1 - 0.45 * k}) hue-rotate(${-25 * k}deg)`} />
+    </>
+  );
+};
+
+// warm light leak over the dive into the memory, and the muscle's flare over the cut back to the platform
+const Glows: React.FC<{t: number}> = ({t}) => {
+  const leak = Math.max(0, 1 - Math.abs(t - 22.9) / 0.5);
+  const flare = t < 52.7 ? Math.pow(ramp(t, 52.3, 52.7), 2) : ramp(t, 52.7, 53.05, 1, 0);
+  return (
+    <>
+      {leak > 0 && (
+        <AbsoluteFill
+          style={{
+            mixBlendMode: 'screen',
+            opacity: smooth(leak),
+            background: `radial-gradient(ellipse 70% 90% at ${30 + 30 * ramp(t, 22.4, 23.4)}% 40%, rgba(255,190,120,.9) 0%, rgba(255,140,110,.45) 40%, rgba(255,120,140,0) 75%)`,
+          }}
+        />
+      )}
+      {flare > 0 && (
+        <AbsoluteFill
+          style={{
+            opacity: flare,
+            background: 'radial-gradient(circle at 50% 50%, rgba(255,252,240,1) 0%, rgba(255,226,214,.95) 28%, rgba(255,90,100,.55) 60%, rgba(120,20,60,0) 100%)',
+          }}
+        />
+      )}
+    </>
+  );
+};
+
 export const Pilot: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
-  const shot = SHOTS.find((s) => t >= s.from && t < s.to) ?? SHOTS[SHOTS.length - 1];
-  const p = interpolate(t, [shot.from, shot.to], [0, 1], {...clamp, easing: ease});
-  const flash = Math.max(0, 1 - Math.abs(t - 22.9) / 0.22) + Math.max(0, 1 - Math.abs(t - 52.7) / 0.22);
-  const dip = Math.max(0, 1 - Math.abs(t - 37.2) / 0.3) + ramp(t, 57.4, 58.0) + ramp(t, 0, 0.5, 1, 0);
-  const memory = shot.set === 'kitchen' || shot.set === 'insertJar' || shot.set === 'insertRice';
+  const shot = shotAt(t);
+  const p = progress(shot, t);
+  const dip = ramp(t, 57.4, 58.0) + ramp(t, 0, 0.5, 1, 0);
   return (
     <AbsoluteFill style={{background: '#120e18'}}>
-      <Audio src={staticFile('pilot.wav')} />
-      <AbsoluteFill style={{filter: memory ? 'sepia(0.16) saturate(1.08) brightness(1.03)' : undefined}}>
-        <ThreeCanvas width={W} height={H} dpr={1} shadows gl={{antialias: true}}>
-          <Scene shot={shot} t={t} p={p} />
-        </ThreeCanvas>
-      </AbsoluteFill>
-      {memory && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(255,240,220,0) 55%, rgba(255,236,210,.28) 100%)'}} />}
+      <Audio src={staticFile('pilot_mix.wav')} />
+      <Shots t={t} />
       <Labels shot={shot} t={t} p={p} />
+      <Glows t={t} />
       <Title t={t} />
       <Grain frame={f} />
-      <AbsoluteFill style={{background: '#fffaf0', opacity: Math.min(1, flash)}} />
       <AbsoluteFill style={{background: '#000', opacity: Math.min(1, dip)}} />
     </AbsoluteFill>
   );
