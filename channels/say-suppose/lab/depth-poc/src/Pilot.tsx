@@ -12,7 +12,7 @@ import {Figure, LEADS, LOOKS, walkCycle, type Look, type Pose, type V3} from './
 import {PlatformSunset, PlatformLights} from './three/PlatformSunset';
 import {Kitchen, KitchenLights} from './three/Kitchen';
 import {ArmModel, ARM_ANCHORS, ARM_TILT, type ArmFocus} from './three/ArmModel';
-import {PeeledDoor, DoorHole, Jar, RiceBall, LooseHand} from './three/PilotProps';
+import {PeeledDoor, DoorHole} from './three/PilotProps';
 
 const W = 1280, H = 720;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
@@ -20,7 +20,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (t: number, a: number, b: number, from = 0, to = 1) => interpolate(t, [a, b], [from, to], {...clamp, easing: ease});
 const lerp3 = (a: V3, b: V3, p: number): V3 => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p];
 
-type Set = 'platform' | 'kitchen' | 'insertJar' | 'insertRice' | 'insertSqueeze' | 'arm';
+type Set = 'platform' | 'kitchen' | 'arm';
 type Shot = {from: number; to: number; set: Set; pos: [V3, V3]; look: [V3, V3]; fov: number; focus: V3; bokeh: number; arm?: ArmFocus};
 
 // platform staging: the lead in the middle of the ring, the door on the floor toward the train
@@ -28,55 +28,59 @@ const LEAD_AT: V3 = [-0.6, 0, 0.45], LEAD_RY = 1.23;
 const RING_C: V3 = [0.05, 0, 0.45];
 // kitchen staging
 const K_LEAD: V3 = [-0.72, 0, 0.32], K_GRAN: V3 = [0.08, 0, 0.3];
-const INS: V3 = [0.0, 0.84, 0.95]; // where the close inserts are staged, in front of the table
+
+// one lens for the whole film: a 0.5x ultrawide (about 13 mm full-frame, 74° vertical). Subjects sit in their
+// surroundings at a normal size; nothing is zoomed in (owner, 2026-11-29). Wide lenses hold deep focus, so blur is halved.
+const LENS = 74;
+const BOKEH = 0.5;
 
 const SHOTS: Shot[] = [
   // "A morning platform, a crowd has backed away into a perfect circle": high and wide, craning down
-  {from: 0, to: 5.6, set: 'platform', pos: [[-0.4, 3.35, 4.6], [-0.3, 2.3, 3.7]], look: [[0.05, 0.2, 0.3], [0.0, 0.45, 0.35]], fov: 56, focus: [-0.3, 0.6, 0.45], bokeh: 0.6},
+  {from: 0, to: 5.6, set: 'platform', pos: [[-0.4, 3.35, 4.6], [-0.3, 2.3, 3.7]], look: [[0.05, 0.2, 0.3], [0.0, 0.45, 0.35]], fov: LENS, focus: [-0.3, 0.6, 0.45], bokeh: 0.6},
   // "and you're standing alone in the middle of it": low, inside the ring (clear of every figure), pushing in on the lead
-  {from: 5.6, to: 8.1, set: 'platform', pos: [[0.12, 0.55, 1.9], [-0.02, 0.6, 1.55]], look: [[-0.6, 1.0, 0.45], [-0.6, 1.05, 0.45]], fov: 58, focus: [-0.6, 1.1, 0.45], bokeh: 2.2},
+  {from: 5.6, to: 8.1, set: 'platform', pos: [[0.12, 0.55, 1.9], [-0.02, 0.6, 1.55]], look: [[-0.6, 1.0, 0.45], [-0.6, 1.05, 0.45]], fov: LENS, focus: [-0.6, 1.1, 0.45], bokeh: 2.2},
   // "At your feet lies a train door": over the lead's shoulder, tilting down to the door
-  {from: 8.1, to: 10.8, set: 'platform', pos: [[-1.45, 1.55, 1.25], [-1.35, 1.6, 1.15]], look: [[-0.5, 1.15, 0.45], [0.45, 0.1, 0.5]], fov: 52, focus: [0.3, 0.15, 0.5], bokeh: 1.4},
+  {from: 8.1, to: 10.8, set: 'platform', pos: [[-1.45, 1.55, 1.25], [-1.35, 1.6, 1.15]], look: [[-0.5, 1.15, 0.45], [0.45, 0.1, 0.5]], fov: LENS, focus: [0.3, 0.15, 0.5], bokeh: 1.4},
   // "Peeled open, like the lid of a tin": top-down on the door, slowly turning
-  {from: 10.8, to: 13.8, set: 'platform', pos: [[0.2, 2.5, 1.35], [0.75, 2.3, 1.15]], look: [[0.45, 0.0, 0.45], [0.5, 0.0, 0.45]], fov: 48, focus: [0.5, 0.05, 0.5], bokeh: 0.6},
+  {from: 10.8, to: 13.8, set: 'platform', pos: [[0.2, 2.5, 1.35], [0.75, 2.3, 1.15]], look: [[0.45, 0.0, 0.45], [0.5, 0.0, 0.45]], fov: LENS, focus: [0.5, 0.05, 0.5], bokeh: 0.6},
   // "your hands are shaking": close on the hands, the door soft below
-  {from: 13.8, to: 15.4, set: 'platform', pos: [[0.55, 1.02, 1.3], [0.45, 1.04, 1.2]], look: [[-0.5, 1.02, 0.5], [-0.5, 1.04, 0.5]], fov: 38, focus: [-0.45, 1.0, 0.5], bokeh: 3},
+  {from: 13.8, to: 15.4, set: 'platform', pos: [[0.55, 1.02, 1.3], [0.45, 1.04, 1.2]], look: [[-0.5, 1.02, 0.5], [-0.5, 1.04, 0.5]], fov: LENS, focus: [-0.45, 1.0, 0.5], bokeh: 3},
   // "What did I do?": the lead's face, close
-  {from: 15.4, to: 16.9, set: 'platform', pos: [[0.3, 1.28, 0.72], [0.22, 1.29, 0.68]], look: [[-0.6, 1.32, 0.45], [-0.6, 1.32, 0.45]], fov: 36, focus: [-0.55, 1.33, 0.48], bokeh: 4},
+  {from: 15.4, to: 16.9, set: 'platform', pos: [[0.66, 1.27, 0.83], [0.58, 1.28, 0.79]], look: [[-0.6, 1.32, 0.45], [-0.6, 1.32, 0.45]], fov: LENS, focus: [-0.55, 1.33, 0.48], bokeh: 4},
   // "Nobody answers.": the crowd's faces, a slow lateral dolly
-  {from: 16.9, to: 18.6, set: 'platform', pos: [[-0.2, 1.2, 0.9], [-0.45, 1.2, 0.95]], look: [[-1.2, 1.2, -0.9], [-1.5, 1.2, -0.6]], fov: 46, focus: [-1.2, 1.25, -0.85], bokeh: 2.5},
+  {from: 16.9, to: 18.6, set: 'platform', pos: [[-0.2, 1.2, 0.9], [-0.45, 1.2, 0.95]], look: [[-1.2, 1.2, -0.9], [-1.5, 1.2, -0.6]], fov: LENS, focus: [-1.2, 1.25, -0.85], bokeh: 2.5},
   // "Nobody moves.": wide from behind the crowd, the lead small in the middle
-  {from: 18.6, to: 20.0, set: 'platform', pos: [[-2.45, 1.0, 2.5], [-2.4, 1.02, 2.4]], look: [[-0.2, 0.75, 0.4], [-0.2, 0.75, 0.4]], fov: 54, focus: [-0.6, 0.9, 0.45], bokeh: 1.5},
+  {from: 18.6, to: 20.0, set: 'platform', pos: [[-2.45, 1.0, 2.5], [-2.4, 1.02, 2.4]], look: [[-0.2, 0.75, 0.4], [-0.2, 0.75, 0.4]], fov: LENS, focus: [-0.6, 0.9, 0.45], bokeh: 1.5},
   // "This morning you couldn't open a jam jar.": slow push on the lead's face
-  {from: 20.0, to: 22.9, set: 'platform', pos: [[0.6, 1.12, 1.45], [0.22, 1.2, 1.0]], look: [[-0.6, 1.25, 0.45], [-0.6, 1.28, 0.45]], fov: 44, focus: [-0.55, 1.3, 0.48], bokeh: 3},
+  {from: 20.0, to: 22.9, set: 'platform', pos: [[0.6, 1.12, 1.45], [0.22, 1.2, 1.0]], look: [[-0.6, 1.25, 0.45], [-0.6, 1.28, 0.45]], fov: LENS, focus: [-0.55, 1.3, 0.48], bokeh: 3},
   // FLASHBACK. "Yesterday, you skinny...": the kitchen, wide; the lead fights the jar, Gran at the stove
-  {from: 22.9, to: 25.2, set: 'kitchen', pos: [[1.35, 1.15, 2.6], [1.2, 1.12, 2.4]], look: [[-0.35, 0.85, -0.1], [-0.38, 0.85, -0.1]], fov: 54, focus: [-0.7, 0.95, 0.3], bokeh: 1.2},
+  {from: 22.9, to: 25.2, set: 'kitchen', pos: [[1.35, 1.15, 2.6], [1.2, 1.12, 2.4]], look: [[-0.35, 0.85, -0.1], [-0.38, 0.85, -0.1]], fov: LENS, focus: [-0.7, 0.95, 0.3], bokeh: 1.2},
   // "red in the face, losing to the jam jar": medium on the lead
-  {from: 25.2, to: 28.2, set: 'kitchen', pos: [[0.15, 1.02, 1.45], [0.05, 1.04, 1.32]], look: [[-0.7, 1.05, 0.3], [-0.7, 1.07, 0.3]], fov: 42, focus: [-0.68, 1.1, 0.32], bokeh: 2.6},
+  {from: 25.2, to: 28.2, set: 'kitchen', pos: [[0.15, 1.02, 1.45], [0.05, 1.04, 1.32]], look: [[-0.7, 1.05, 0.3], [-0.7, 1.07, 0.3]], fov: LENS, focus: [-0.68, 1.1, 0.32], bokeh: 2.6},
   // "Gran takes it from you.": two-shot, she comes in from the right and takes the jar
-  {from: 28.2, to: 30.1, set: 'kitchen', pos: [[-0.2, 0.95, 2.0], [-0.25, 0.97, 1.85]], look: [[-0.3, 0.9, 0.3], [-0.3, 0.9, 0.3]], fov: 50, focus: [-0.3, 1.0, 0.3], bokeh: 1.6},
+  {from: 28.2, to: 30.1, set: 'kitchen', pos: [[-0.2, 0.95, 2.0], [-0.25, 0.97, 1.85]], look: [[-0.3, 0.9, 0.3], [-0.3, 0.9, 0.3]], fov: LENS, focus: [-0.3, 1.0, 0.3], bokeh: 1.6},
   // "One twist. Pop.": insert on the jar in Gran's hands
-  {from: 30.1, to: 32.6, set: 'insertJar', pos: [[0.22, 0.97, 1.32], [0.18, 0.95, 1.26]], look: [[0.0, 0.86, 0.95], [0.0, 0.87, 0.95]], fov: 34, focus: [0.0, 0.88, 0.95], bokeh: 5},
+  {from: 30.1, to: 32.6, set: 'kitchen', pos: [[-0.02, 1.15, 1.5], [0.0, 1.13, 1.4]], look: [[0.12, 1.0, 0.3], [0.12, 1.0, 0.3]], fov: LENS, focus: [0.0, 1.0, 0.4], bokeh: 2},
   // "She tucks a rice ball into your hand.": insert on the hands
-  {from: 32.6, to: 34.9, set: 'insertRice', pos: [[0.08, 1.0, 1.45], [0.05, 0.98, 1.4]], look: [[-0.04, 0.83, 0.95], [-0.04, 0.83, 0.95]], fov: 36, focus: [-0.02, 0.83, 0.95], bokeh: 5},
+  {from: 32.6, to: 34.9, set: 'kitchen', pos: [[-0.28, 1.04, 1.45], [-0.3, 1.02, 1.36]], look: [[-0.3, 0.95, 0.35], [-0.3, 0.95, 0.35]], fov: LENS, focus: [-0.3, 0.95, 0.4], bokeh: 2},
   // "Eat something, love?": Gran close, warm
-  {from: 34.9, to: 36.5, set: 'kitchen', pos: [[-0.55, 1.1, 1.05], [-0.51, 1.115, 0.99]], look: [[0.08, 1.1, 0.3], [0.08, 1.115, 0.3]], fov: 38, focus: [0.08, 1.18, 0.3], bokeh: 3.5},
+  {from: 34.9, to: 36.5, set: 'kitchen', pos: [[-0.32, 1.16, 1.4], [-0.29, 1.17, 1.32]], look: [[0.08, 1.1, 0.3], [0.08, 1.115, 0.3]], fov: LENS, focus: [0.08, 1.18, 0.3], bokeh: 3.5},
   // the silence after her line: the lead's hand closes on the rice ball, and the hand dissolves into the arm (match)
-  {from: 36.5, to: 37.2, set: 'insertSqueeze', pos: [[0.02, 0.96, 1.3], [-0.01, 0.94, 1.2]], look: [[-0.05, 0.84, 0.95], [-0.05, 0.84, 0.95]], fov: 34, focus: [-0.05, 0.84, 0.95], bokeh: 5},
+  {from: 36.5, to: 37.2, set: 'kitchen', pos: [[-0.3, 1.06, 1.3], [-0.32, 1.04, 1.2]], look: [[-0.45, 1.1, 0.45], [-0.45, 1.1, 0.45]], fov: LENS, focus: [-0.45, 1.1, 0.45], bokeh: 2},
   // "Overnight, every muscle in your body starts pulling a hundred times harder.": the arm, a slow orbit
-  {from: 37.2, to: 41.8, set: 'arm', arm: 'muscle', pos: [[0.7, 0.45, 2.3], [-0.35, 0.38, 2.0]], look: [[0, 0.02, 0], [0, 0.04, 0]], fov: 40, focus: [0, 0.1, 0], bokeh: 0.6},
+  {from: 37.2, to: 41.8, set: 'arm', arm: 'muscle', pos: [[0.7, 0.45, 2.3], [-0.35, 0.38, 2.0]], look: [[0, 0.02, 0], [0, 0.04, 0]], fov: LENS, focus: [0, 0.1, 0], bokeh: 0.6},
   // "Only the muscle.": close on the muscle
-  {from: 41.8, to: 43.5, set: 'arm', arm: 'muscle', pos: [[0.2, 0.32, 1.05], [0.08, 0.3, 0.95]], look: [[-0.05, 0.08, 0], [-0.05, 0.08, 0]], fov: 40, focus: [-0.05, 0.12, 0.1], bokeh: 1.5},
+  {from: 41.8, to: 43.5, set: 'arm', arm: 'muscle', pos: [[0.2, 0.32, 1.05], [0.08, 0.3, 0.95]], look: [[-0.05, 0.08, 0], [-0.05, 0.08, 0]], fov: LENS, focus: [-0.05, 0.12, 0.1], bokeh: 1.5},
   // "Your bones, same bones.": the bone shows through
-  {from: 43.5, to: 46.2, set: 'arm', arm: 'bone', pos: [[1.05, 0.3, 1.2], [0.95, 0.26, 1.1]], look: [[0.45, 0.0, 0], [0.48, 0.0, 0]], fov: 40, focus: [0.6, 0.03, 0], bokeh: 1.5},
+  {from: 43.5, to: 46.2, set: 'arm', arm: 'bone', pos: [[1.05, 0.3, 1.2], [0.95, 0.26, 1.1]], look: [[0.45, 0.0, 0], [0.48, 0.0, 0]], fov: LENS, focus: [0.6, 0.03, 0], bokeh: 1.5},
   // "Your tendons, same.": the tendons
-  {from: 46.2, to: 48.5, set: 'arm', arm: 'tendon', pos: [[1.0, 0.18, 0.85], [0.92, 0.16, 0.8]], look: [[0.58, 0.03, 0], [0.6, 0.03, 0]], fov: 38, focus: [0.6, 0.04, 0.03], bokeh: 1.5},
+  {from: 46.2, to: 48.5, set: 'arm', arm: 'tendon', pos: [[1.0, 0.18, 0.85], [0.92, 0.16, 0.8]], look: [[0.58, 0.03, 0], [0.6, 0.03, 0]], fov: LENS, focus: [0.6, 0.04, 0.03], bokeh: 1.5},
   // "Your skin, your nerves, exactly the same.": skin and nerve
-  {from: 48.5, to: 51.6, set: 'arm', arm: 'skin', pos: [[-0.7, 0.55, 1.5], [-0.45, 0.48, 1.35]], look: [[-0.1, 0.1, 0], [-0.1, 0.12, 0]], fov: 42, focus: [-0.2, 0.2, 0.1], bokeh: 1.2},
+  {from: 48.5, to: 51.6, set: 'arm', arm: 'skin', pos: [[-0.7, 0.55, 1.5], [-0.45, 0.48, 1.35]], look: [[-0.1, 0.1, 0], [-0.1, 0.12, 0]], fov: LENS, focus: [-0.2, 0.2, 0.1], bokeh: 1.2},
   // "Remember that.": pull back, every label
-  {from: 51.6, to: 52.7, set: 'arm', arm: 'all', pos: [[0.0, 0.35, 1.8], [0.0, 0.42, 2.45]], look: [[0, 0.04, 0], [0, 0.04, 0]], fov: 42, focus: [0, 0.1, 0], bokeh: 0.4},
+  {from: 51.6, to: 52.7, set: 'arm', arm: 'all', pos: [[0.0, 0.3, 1.3], [0.0, 0.36, 1.75]], look: [[0, 0.04, 0], [0, 0.04, 0]], fov: LENS, focus: [0, 0.1, 0], bokeh: 0.4},
   // "So what if your muscles were a hundred times stronger?": back on the platform, low push in, then the title
-  {from: 52.7, to: 58.0, set: 'platform', pos: [[1.35, 0.8, 2.0], [0.85, 0.88, 1.5]], look: [[-0.55, 1.25, 0.45], [-0.6, 1.3, 0.45]], fov: 54, focus: [-0.55, 1.05, 0.45], bokeh: 1.8},
+  {from: 52.7, to: 58.0, set: 'platform', pos: [[1.35, 0.8, 2.0], [0.85, 0.88, 1.5]], look: [[-0.55, 1.25, 0.45], [-0.6, 1.3, 0.45]], fov: LENS, focus: [-0.55, 1.05, 0.45], bokeh: 1.8},
 ];
 
 const CamRig: React.FC<{pos: V3; look: V3; fov: number}> = ({pos, look, fov}) => {
@@ -148,6 +152,17 @@ const leadPlatformPose = (t: number): Pose => {
   };
 };
 
+// the rice-ball handoff: the lead reaches out, takes it at 33.7 and draws it in to the chest
+const riceLead = (t: number): Partial<Pose> => {
+  if (t < 32.6) return {};
+  const reach = ramp(t, 32.9, 33.5) * (1 - ramp(t, 33.8, 34.5)), hold = ramp(t, 33.8, 34.5);
+  return {
+    swingR: -1.0 * reach - 0.35 * hold, foreR: -0.15 - 0.35 * reach - 1.45 * hold, armR: 0.06,
+    holdR: t >= 33.7 ? 'rice' : undefined, eyes: t >= 33.7 ? 'happy' : 'wide',
+    look: t >= 36.4 ? [0.1, -0.45] : [0.6, 0.05], tilt: t >= 36.4 ? 0.12 : 0.06,
+  };
+};
+
 const leadKitchenPose = (t: number): Pose => {
   const fighting = t < 29.3;
   const tr = fighting ? tremble(t, 0.07) : 0;
@@ -166,8 +181,15 @@ const leadKitchenPose = (t: number): Pose => {
     swingL: fighting ? -0.3 : -0.3 * (1 - drop),
     handL: fighting ? 'fist' : 'open',
     holdR: fighting ? 'jar' : undefined,
+    ...riceLead(t),
     breathe: Math.sin(t * (fighting ? 5 : 2)),
   };
+};
+
+const riceGran = (t: number): Partial<Pose> => {
+  if (t > 34.9) return {foreL: -1.2, swingL: -0.2};
+  const reach = ramp(t, 32.7, 33.4) * (1 - ramp(t, 33.8, 34.4));
+  return {swingL: -1.1 * reach, foreL: -0.2 - 0.3 * reach, holdL: t >= 32.6 && t < 33.7 ? 'rice' : undefined};
 };
 
 const granKitchen = (t: number): {pose: Pose; p: V3; ry: number} => {
@@ -185,8 +207,8 @@ const granKitchen = (t: number): {pose: Pose; p: V3; ry: number} => {
       eyes: t < 34.9 ? 'open' : 'happy', blink: blinkAt(t, 0.3), tilt: t > 34.9 ? 0.14 + Math.sin(t * 1.5) * 0.05 : 0.05,
       look: [-0.6, 0.0],
       armR: 0.05 + 0.05 * take, foreR: -0.2 - 1.35 * take, swingR: -0.25 * take,
-      holdR: t >= 29.3 ? 'jar' : undefined,
-      armL: 0.05, foreL: t > 34.9 ? -1.2 : -0.2, swingL: t > 34.9 ? -0.2 : 0,
+      holdR: t >= 29.3 ? 'jar' : undefined, jarTwist: ramp(t, 30.4, 31.1, 0, 1.4), jarPop: ramp(t, 31.72, 31.95),
+      armL: 0.05, ...riceGran(t),
       breathe: Math.sin(t * 1.6),
     },
     p,
@@ -195,23 +217,6 @@ const granKitchen = (t: number): {pose: Pose; p: V3; ry: number} => {
 };
 
 // a short burst of white sparks where the lid pops
-const Sparks: React.FC<{at: V3; k: number}> = ({at, k}) => {
-  if (k <= 0 || k >= 1) return null;
-  return (
-    <group position={at}>
-      {Array.from({length: 10}, (_, i) => {
-        const a = (i / 10) * Math.PI * 2, r = 0.02 + 0.12 * k;
-        return (
-          <mesh key={i} position={[Math.cos(a) * r, 0.02 + Math.sin(a) * r * 0.7, 0]} scale={1 - k}>
-            <sphereGeometry args={[0.006, 6, 4]} />
-            <meshBasicMaterial color="#fff6e0" toneMapped={false} />
-          </mesh>
-        );
-      })}
-    </group>
-  );
-};
-
 // Whip pans on the two biggest jumps inside the platform scene: the last frames of the outgoing shot swing on in its
 // direction of travel and the incoming shot lands from the same swing, under a directional blur. `dir` is the swing in
 // screen terms: 'down' continues the tilt to the door, 'left' the turn from the crowd to the wide.
@@ -250,7 +255,6 @@ const camFor = (shot: Shot, t: number, p: number) => {
 
 const Scene: React.FC<{shot: Shot; t: number; p: number; zoom?: number}> = ({shot, t, p, zoom = 1}) => {
   const cam = camFor(shot, t, p);
-  const popK = ramp(t, 31.72, 31.95);
   return (
     <>
       <CamRig pos={cam.pos} look={cam.look} fov={shot.fov / zoom} />
@@ -277,46 +281,9 @@ const Scene: React.FC<{shot: Shot; t: number; p: number; zoom?: number}> = ({sho
           })()}
         </>
       )}
-      {(shot.set === 'insertJar' || shot.set === 'insertRice' || shot.set === 'insertSqueeze') && (
-        <>
-          <KitchenLights />
-          <Kitchen />
-        </>
-      )}
-      {shot.set === 'insertJar' && (
-        <>
-          {/* Gran's left hand round the jar, her right on the lid, turning with it */}
-          <Jar p={INS} s={1.6} twist={ramp(t, 30.4, 31.1, 0, 1.4)} pop={popK} />
-          <LooseHand p={[INS[0] - 0.1, INS[1] - 0.01, INS[2] + 0.01]} r={[0, Math.PI / 2, 0.3]} coat={LOOKS.gran.coat} side={-1} close={0.8} s={1.3} />
-          <group position={[INS[0], INS[1] + 0.12 + 0.06 * popK, INS[2]]} rotation={[0, ramp(t, 30.4, 31.1, 0, 1.0), 0]}>
-            <LooseHand p={[0.02, 0.02, -0.01]} r={[0.2, -Math.PI / 2 - 0.5, -0.15]} coat={LOOKS.gran.coat} close={0.4} s={1.3} />
-          </group>
-          <Sparks at={[INS[0], INS[1] + 0.12, INS[2] + 0.02]} k={ramp(t, 31.74, 32.1)} />
-        </>
-      )}
-      {shot.set === 'insertRice' && (
-        (() => {
-          const down = ramp(t, 32.9, 33.6), away = ramp(t, 33.9, 34.6);
-          const gh: V3 = [INS[0] + 0.1 + 0.25 * away, INS[1] + 0.13 - 0.07 * down + 0.05 * away, INS[2] - 0.01];
-          const resting = t >= 33.6;
-          return (
-            <>
-              <LooseHand p={[INS[0] - 0.06, INS[1] - 0.04, INS[2]]} r={[0, Math.PI / 2, 0.15]} coat={LEADS.hoodie.coat} close={ramp(t, 33.95, 34.4, 0, 0.45)} s={1.3} />
-              <LooseHand p={gh} r={[0, -Math.PI / 2, -0.1]} coat={LOOKS.gran.coat} side={-1} close={resting ? 0.2 : 0.6} s={1.3} />
-              <RiceBall p={resting ? [INS[0] - 0.04, INS[1] + 0.03, INS[2] + 0.01] : [gh[0] - 0.05, gh[1] - 0.03, gh[2] + 0.01]} s={1.3} r={[0, 0.25, 0]} />
-            </>
-          );
-        })()
-      )}
-      {shot.set === 'insertSqueeze' && (
-        <>
-          <LooseHand p={[INS[0] - 0.06, INS[1] - 0.04, INS[2]]} r={[0, Math.PI / 2, 0.15]} coat={LEADS.hoodie.coat} close={ramp(t, 36.55, 37.0, 0.45, 0.95)} s={1.3} />
-          <RiceBall p={[INS[0] - 0.04, INS[1] + 0.03, INS[2] + 0.01]} s={1.3 * ramp(t, 36.55, 37.0, 1, 0.94)} r={[0, 0.25, 0]} />
-        </>
-      )}
       {shot.set === 'arm' && <ArmModel focus={shot.arm ?? 'all'} pull={armPull(t)} t={t} />}
       <EffectComposer multisampling={4}>
-        <DepthOfField target={shot.focus} focalLength={0.02} bokehScale={shot.bokeh} />
+        <DepthOfField target={shot.focus} focalLength={0.02} bokehScale={shot.bokeh * BOKEH} />
         <Bloom intensity={shot.set === 'arm' ? 1.1 : 0.75} luminanceThreshold={shot.set === 'arm' ? 0.6 : 0.78} luminanceSmoothing={0.25} mipmapBlur />
         <Vignette offset={0.3} darkness={shot.set === 'arm' ? 0.6 : 0.45} />
       </EffectComposer>
@@ -366,7 +333,7 @@ const Labels: React.FC<{shot: Shot; t: number; p: number}> = ({shot, t, p}) => {
         const a = project(ARM_ANCHORS[l.key], pos, look, shot.fov);
         const k = shot.arm === 'all' ? ramp(t, 51.6, 51.9) : ramp(t, l.from, l.from + 0.25);
         const s = 0.85 + 0.15 * k;
-        const dx = shot.arm === 'all' ? l.dx * 0.6 : l.dx, dy = shot.arm === 'all' ? l.dy * 0.6 : l.dy;
+        const dx = shot.arm === 'all' ? l.dx * 1.9 : l.dx, dy = shot.arm === 'all' ? l.dy * 1.25 : l.dy;
         return (
           <React.Fragment key={l.key}>
             <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: k}}>
@@ -423,7 +390,7 @@ const Grain: React.FC<{frame: number}> = ({frame}) => {
 
 export const PILOT_SECONDS = 58;
 
-const isMemory = (set: Set) => set === 'kitchen' || set === 'insertJar' || set === 'insertRice' || set === 'insertSqueeze';
+const isMemory = (set: Set) => set === 'kitchen';
 const shotAt = (t: number) => SHOTS.find((s) => t >= s.from && t < s.to) ?? SHOTS[SHOTS.length - 1];
 const progress = (shot: Shot, t: number) => interpolate(t, [shot.from, shot.to], [0, 1], {...clamp, easing: ease});
 

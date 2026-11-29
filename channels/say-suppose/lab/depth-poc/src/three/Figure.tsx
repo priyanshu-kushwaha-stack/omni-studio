@@ -18,6 +18,8 @@ export type Pose = {
   hipL?: number; hipR?: number; kneeL?: number; kneeR?: number; bob?: number; seat?: number;
   // hands: a shape per hand, and what each hand holds (a held prop closes the hand around it)
   handL?: Hand; handR?: Hand; holdL?: Prop; holdR?: Prop;
+  // a held jar's lid: twist (radians) and pop (0..1)
+  jarTwist?: number; jarPop?: number;
 };
 export type Hand = 'open' | 'fist' | 'point' | 'thumb';
 export type Prop = 'phone' | 'cup' | 'ticket' | 'jar' | 'rice';
@@ -210,8 +212,8 @@ const PROP = {
 
 // What a hand holds, placed in the hand's frame: -y runs out past the knuckles, +z is "up" when the forearm is
 // raised level in front of the body.
-const Held: React.FC<{prop: Prop}> = ({prop}) => {
-  if (prop === 'jar') return <Jar p={[0, -0.05, 0.05]} r={[Math.PI / 2, 0, 0]} s={1.15} />;
+const Held: React.FC<{prop: Prop; jar?: [number, number]}> = ({prop, jar = [0, 0]}) => {
+  if (prop === 'jar') return <Jar p={[0, -0.05, 0.05]} r={[Math.PI / 2, 0, 0]} s={1.15} twist={jar[0]} pop={jar[1]} />;
   if (prop === 'rice') return <RiceBall p={[0, -0.04, 0.045]} r={[-0.3, 0, 0]} s={1.1} />;
   if (prop === 'phone')
     return (
@@ -247,7 +249,7 @@ const Held: React.FC<{prop: Prop}> = ({prop}) => {
 
 // Mitten hand with a thumb. 'fist' curls it smaller; 'point' adds a straight index finger; 'thumb' raises the thumb;
 // holding a prop closes the hand around it.
-const HandShape: React.FC<{side: -1 | 1; shape: Hand; hold?: Prop}> = ({side, shape, hold}) => {
+const HandShape: React.FC<{side: -1 | 1; shape: Hand; hold?: Prop; jar?: [number, number]}> = ({side, shape, hold, jar}) => {
   const closed = shape !== 'open' || !!hold;
   return (
     <group position={[0, -0.23, 0.005]}>
@@ -268,12 +270,12 @@ const HandShape: React.FC<{side: -1 | 1; shape: Hand; hold?: Prop}> = ({side, sh
           <capsuleGeometry args={[0.021, 0.095, 4, 8]} />
         </mesh>
       )}
-      {hold && <Held prop={hold} />}
+      {hold && <Held prop={hold} jar={jar} />}
     </group>
   );
 };
 
-const Arm: React.FC<{side: -1 | 1; a: number; fore: number; swing: number; coat: THREE.Material; trim: THREE.Material; y: number; hand?: Hand; hold?: Prop}> = ({side, a, fore, swing, coat, trim, y, hand = 'open', hold}) => (
+const Arm: React.FC<{side: -1 | 1; a: number; fore: number; swing: number; coat: THREE.Material; trim: THREE.Material; y: number; hand?: Hand; hold?: Prop; jar?: [number, number]}> = ({side, a, fore, swing, coat, trim, y, hand = 'open', hold, jar}) => (
   <group position={[side * 0.2, y, 0]} rotation={[swing, 0, side * (0.1 + a)]}>
     <mesh position={[0, -0.12, 0]} material={coat} castShadow>
       <capsuleGeometry args={[0.055, 0.17, 4, 12]} />
@@ -285,7 +287,7 @@ const Arm: React.FC<{side: -1 | 1; a: number; fore: number; swing: number; coat:
       <mesh position={[0, -0.18, 0]} rotation={[Math.PI / 2, 0, 0]} material={trim}>
         <torusGeometry args={[0.045, 0.014, 8, 16]} />
       </mesh>
-      <HandShape side={side} shape={hand} hold={hold} />
+      <HandShape side={side} shape={hand} hold={hold} jar={jar} />
     </group>
   </group>
 );
@@ -420,8 +422,8 @@ export const Figure: React.FC<{look: Look; pose: Pose; p: V3; ry: number}> = ({l
             </mesh>
           </>
         )}
-        <Arm side={-1} a={pose.armL ?? 0} fore={pose.foreL ?? 0} swing={pose.swingL ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.19} hand={pose.handL} hold={pose.holdL} />
-        <Arm side={1} a={pose.armR ?? 0} fore={pose.foreR ?? 0} swing={pose.swingR ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.19} hand={pose.handR} hold={pose.holdR} />
+        <Arm side={-1} a={pose.armL ?? 0} fore={pose.foreL ?? 0} swing={pose.swingL ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.19} hand={pose.handL} hold={pose.holdL} jar={[pose.jarTwist ?? 0, pose.jarPop ?? 0]} />
+        <Arm side={1} a={pose.armR ?? 0} fore={pose.foreR ?? 0} swing={pose.swingR ?? 0} coat={m.coat} trim={m.trim} y={torsoY + 0.19} hand={pose.handR} hold={pose.holdR} jar={[pose.jarTwist ?? 0, pose.jarPop ?? 0]} />
         <group position={[0, headY, 0]} rotation={[pose.nod ?? 0, pose.turn ?? 0, pose.tilt ?? 0]}>
           <mesh material={SHARED.head} castShadow>
             <sphereGeometry args={[R, 48, 32]} />
