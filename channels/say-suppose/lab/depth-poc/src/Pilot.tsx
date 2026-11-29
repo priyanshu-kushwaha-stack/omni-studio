@@ -33,8 +33,8 @@ const INS: V3 = [0.0, 0.84, 0.95]; // where the close inserts are staged, in fro
 const SHOTS: Shot[] = [
   // "A morning platform, a crowd has backed away into a perfect circle": high and wide, craning down
   {from: 0, to: 5.6, set: 'platform', pos: [[-0.4, 3.35, 4.6], [-0.3, 2.3, 3.7]], look: [[0.05, 0.2, 0.3], [0.0, 0.45, 0.35]], fov: 56, focus: [-0.3, 0.6, 0.45], bokeh: 0.6},
-  // "and you're standing alone in the middle of it": low, between the crowd, pushing in on the lead
-  {from: 5.6, to: 8.1, set: 'platform', pos: [[-0.15, 0.55, 2.55], [-0.25, 0.6, 2.05]], look: [[-0.6, 1.0, 0.45], [-0.6, 1.05, 0.45]], fov: 58, focus: [-0.6, 1.1, 0.45], bokeh: 2.2},
+  // "and you're standing alone in the middle of it": low, inside the ring (clear of every figure), pushing in on the lead
+  {from: 5.6, to: 8.1, set: 'platform', pos: [[0.12, 0.55, 1.9], [-0.02, 0.6, 1.55]], look: [[-0.6, 1.0, 0.45], [-0.6, 1.05, 0.45]], fov: 58, focus: [-0.6, 1.1, 0.45], bokeh: 2.2},
   // "At your feet lies a train door": over the lead's shoulder, tilting down to the door
   {from: 8.1, to: 10.8, set: 'platform', pos: [[-1.45, 1.55, 1.25], [-1.35, 1.6, 1.15]], look: [[-0.5, 1.15, 0.45], [0.45, 0.1, 0.5]], fov: 52, focus: [0.3, 0.15, 0.5], bokeh: 1.4},
   // "Peeled open, like the lid of a tin": top-down on the door, slowly turning
