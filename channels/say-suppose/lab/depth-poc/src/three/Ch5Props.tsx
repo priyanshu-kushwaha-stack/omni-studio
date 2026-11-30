@@ -135,13 +135,25 @@ export const FoldingLamppost: React.FC<{p: V3; fold: number; t: number}> = ({p, 
   );
 };
 
-// a loose cane (for the gate close-up), hook at the top, standing on its tip at p
-export const Cane: React.FC<{p: V3; r?: V3}> = ({p, r}) => {
+// a loose cane (for the gate close-up), hook at the top, standing on its tip at p. `crush` 0..1 crumples the hook
+// into a kinked knot (chapter 7: Gran's grip)
+export const Cane: React.FC<{p: V3; r?: V3; crush?: number}> = ({p, r, crush = 0}) => {
   const m = useMemo(() => std('#8a4a2a', 0.45), []);
+  const c = crush;
   return (
     <group position={p} rotation={r}>
-      <mesh position={[0, 0.42, 0]} material={m} castShadow><cylinderGeometry args={[0.011, 0.011, 0.84, 8]} /></mesh>
-      <mesh position={[0.035, 0.84, 0]} material={m}><torusGeometry args={[0.035, 0.011, 8, 12, Math.PI]} /></mesh>
+      <mesh position={[0, 0.42 - 0.02 * c, 0]} material={m} castShadow><cylinderGeometry args={[0.011, 0.011, 0.84 - 0.04 * c, 8]} /></mesh>
+      {c <= 0 ? (
+        <mesh position={[0.035, 0.84, 0]} material={m}><torusGeometry args={[0.035, 0.011, 8, 12, Math.PI]} /></mesh>
+      ) : (
+        <group position={[0.01, 0.8, 0]}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <mesh key={i} position={[0.012 * Math.sin(i * 2.3) * (1 + c), 0.012 * i * (1 - 0.45 * c), 0.01 * Math.cos(i * 1.7) * c]} rotation={[c * Math.sin(i * 1.9), c * 0.8 * i, c * Math.cos(i * 2.7)]} material={m}>
+              <torusGeometry args={[0.035 * (1 - 0.55 * c), 0.012, 6, 10, Math.PI * (1 - 0.3 * c)]} />
+            </mesh>
+          ))}
+        </group>
+      )}
     </group>
   );
 };

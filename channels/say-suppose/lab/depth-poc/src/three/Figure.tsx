@@ -20,7 +20,7 @@ export type Pose = {
   handL?: Hand; handR?: Hand; holdL?: Prop; holdR?: Prop;
 };
 export type Hand = 'open' | 'fist' | 'point' | 'thumb';
-export type Prop = 'phone' | 'cup' | 'ticket' | 'jar' | 'rice' | 'ball' | 'cane';
+export type Prop = 'phone' | 'cup' | 'ticket' | 'jar' | 'rice' | 'ball' | 'cane' | 'dumbbell';
 
 // A walk cycle at a given time: about 1.7 steps a second and 0.8 m/s for these figures, so move the figure 0.8 m per
 // second along the way it faces. Arms swing against the legs, the body bobs at each step and leans in a little.
@@ -208,6 +208,7 @@ const PROP = {
   ticket: std('#ffd23a', 0.6, {emissive: '#ffd23a', emissiveIntensity: 0.2}),
   ball: std('#ff4a3a', 0.4, {emissive: '#ff3020', emissiveIntensity: 0.3}),
   cane: std('#8a4a2a', 0.45),
+  bell: std('#3a3a44', 0.35, {metalness: 0.5}),
 };
 
 // What a hand holds, placed in the hand's frame: -y runs out past the knuckles, +z is "up" when the forearm is
@@ -220,6 +221,13 @@ const Held: React.FC<{prop: Prop}> = ({prop}) => {
       <group position={[0, -0.03, 0.02]}>
         <mesh position={[0, -0.42, 0]} material={PROP.cane} castShadow><cylinderGeometry args={[0.011, 0.011, 0.84, 8]} /></mesh>
         <mesh position={[0, 0.0, 0.035]} rotation={[0, Math.PI / 2, 0]} material={PROP.cane}><torusGeometry args={[0.035, 0.011, 8, 12, Math.PI]} /></mesh>
+      </group>
+    );
+  if (prop === 'dumbbell')
+    return (
+      <group position={[0, -0.04, 0.0]} rotation={[0, 0, Math.PI / 2]}>
+        <mesh material={PROP.bell} castShadow><cylinderGeometry args={[0.011, 0.011, 0.17, 8]} /></mesh>
+        {[-0.075, 0.075].map((y) => <mesh key={y} position={[0, y, 0]} material={PROP.bell} castShadow><cylinderGeometry args={[0.032, 0.032, 0.035, 14]} /></mesh>)}
       </group>
     );
   if (prop === 'ball') return <mesh position={[0, -0.05, 0.03]} material={PROP.ball} castShadow><sphereGeometry args={[0.045, 16, 12]} /></mesh>;

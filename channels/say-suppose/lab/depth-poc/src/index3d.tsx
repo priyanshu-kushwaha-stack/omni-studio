@@ -11,10 +11,12 @@ import {Ch2, CH2_SECONDS} from './Ch2';
 import {Ch3, CH3_SECONDS} from './Ch3';
 import {Ch4, CH4_SECONDS} from './Ch4';
 import {Ch5, CH5_SECONDS} from './Ch5';
+import {Ch7, CH7_SECONDS} from './Ch7';
 import {Ch6, CH6_SECONDS} from './Ch6';
 
 const Root: React.FC = () => (
   <>
+    <Composition id="Ch7" component={Ch7} durationInFrames={Math.round(CH7_SECONDS * 30)} fps={30} width={1280} height={720} />
     <Composition id="Ch6" component={Ch6} durationInFrames={Math.round(CH6_SECONDS * 30)} fps={30} width={1280} height={720} />
     <Composition id="Ch5" component={Ch5} durationInFrames={Math.round(CH5_SECONDS * 30)} fps={30} width={1280} height={720} />
     <Composition id="Ch4" component={Ch4} durationInFrames={Math.round(CH4_SECONDS * 30)} fps={30} width={1280} height={720} />
