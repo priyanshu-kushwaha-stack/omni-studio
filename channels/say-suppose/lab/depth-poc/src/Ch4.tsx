@@ -3,7 +3,7 @@
 // a chip of bone pulled off a hip, the tendon sensors that brake the muscle (now a hundred times too weak), tremble
 // that grows with force, and a shirt that can't be buttoned. Film time 190.45-240.3 s. Lab code: not the kit.
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, getInputProps} from 'remotion';
 import {Figure, LEADS, SIT, type Look, type Pose, type V3} from './three/Figure';
 import {LooseHand} from './three/PilotProps';
 import {Bedroom, BedroomLights, BED_SEAT} from './three/Bedroom';
@@ -239,7 +239,8 @@ export const Ch4: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = CH4_FROM + f / fps;
-  const dip = ramp(t, CH4_FROM, CH4_FROM + 0.4, 1, 0) + ramp(t, CH4_TO - 0.35, CH4_TO);
+  // the full film splices chapters together: renders with {noDip: true} leave out the fade to and from black
+  const dip = getInputProps().noDip ? 0 : ramp(t, CH4_FROM, CH4_FROM + 0.4, 1, 0) + ramp(t, CH4_TO - 0.35, CH4_TO);
   return (
     <AbsoluteFill style={{background: '#120e18'}}>
       <Audio src={staticFile('ch4_mix.wav')} />

@@ -3,7 +3,7 @@
 // jet), a hundred million views by lunch, then the gym: the handshake, the arm wrestle, the snapped table, 510 kg ×14,
 // banned from every sport. Film time 121.6-190.45 s; `t` is film time. Lab code: not the kit.
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, getInputProps} from 'remotion';
 import {Figure, LEADS, type Look, type Pose, type V3} from './three/Figure';
 import {LooseHand} from './three/PilotProps';
 import {Street, StreetLights, Cracks} from './three/Street';
@@ -345,7 +345,8 @@ export const Ch3: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = CH3_FROM + f / fps;
-  const dip = ramp(t, CH3_FROM, CH3_FROM + 0.4, 1, 0) + ramp(t, CH3_TO - 0.35, CH3_TO);
+  // the full film splices chapters together: renders with {noDip: true} leave out the fade to and from black
+  const dip = getInputProps().noDip ? 0 : ramp(t, CH3_FROM, CH3_FROM + 0.4, 1, 0) + ramp(t, CH3_TO - 0.35, CH3_TO);
   return (
     <AbsoluteFill style={{background: '#120e18'}}>
       <Audio src={staticFile('ch3_mix.wav')} />

@@ -4,7 +4,7 @@
 // as a rice ball. 41 burst, none held. They choose her: the door peels like paper, the tendon goes, and for the first
 // time nothing bursts. Film time 277.55-333.95 s. Lab code: not the kit.
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, getInputProps} from 'remotion';
 import {Figure, LEADS, LOOKS, walkCycle, type Look, type Pose, type V3} from './three/Figure';
 import {LooseHand, RiceBall} from './three/PilotProps';
 import {PlatformSunset, PlatformLights} from './three/PlatformSunset';
@@ -264,7 +264,8 @@ export const Ch6: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = CH6_FROM + f / fps;
-  const dip = ramp(t, CH6_FROM, CH6_FROM + 0.4, 1, 0) + ramp(t, CH6_TO - 0.35, CH6_TO);
+  // the full film splices chapters together: renders with {noDip: true} leave out the fade to and from black
+  const dip = getInputProps().noDip ? 0 : ramp(t, CH6_FROM, CH6_FROM + 0.4, 1, 0) + ramp(t, CH6_TO - 0.35, CH6_TO);
   return (
     <AbsoluteFill style={{background: '#120e18'}}>
       <Audio src={staticFile('ch6_mix.wav')} />

@@ -5,7 +5,7 @@
 // crumples in her fingers. Uh-oh. Film time 333.95-411.65 s. Lab code: not the kit.
 import React from 'react';
 import * as THREE from 'three';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, getInputProps} from 'remotion';
 import {Figure, LEADS, LOOKS, walkCycle, type Look, type Pose, type V3} from './three/Figure';
 import {LooseHand, RiceBall, PeeledDoor} from './three/PilotProps';
 import {PlatformSunset, PlatformLights} from './three/PlatformSunset';
@@ -385,7 +385,8 @@ export const Ch7: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = CH7_FROM + f / fps;
-  const dip = ramp(t, CH7_FROM, CH7_FROM + 0.4, 1, 0) + ramp(t, CH7_TO - 1.2, CH7_TO);
+  // the full film splices chapters together: renders with {noDip: true} leave out the fade to and from black
+  const dip = getInputProps().noDip ? 0 : ramp(t, CH7_FROM, CH7_FROM + 0.4, 1, 0) + ramp(t, CH7_TO - 1.2, CH7_TO);
   return (
     <AbsoluteFill style={{background: '#120e18'}}>
       <Audio src={staticFile('ch7_mix.wav')} />
