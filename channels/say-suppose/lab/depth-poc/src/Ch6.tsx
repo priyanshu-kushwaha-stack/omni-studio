@@ -128,13 +128,13 @@ const SHOTS: Shot<Set>[] = [
   // "On the strap of Gran's cane,": insert, the strap pinched in the seam
   {from: 286.6, to: 289.2, set: 'strap', pos: [[1.05, 1.08, 3.45], [1.08, 1.06, 3.5]], look: [[1.45, 0.93, 3.98], [1.45, 0.93, 3.98]], fov: 36, focus: [1.45, 0.93, 3.95], bokeh: 3.5},
   // "the train starts to roll and it pulls her down the platform": the crowd watching, Gran pulled away
-  {from: 289.2, to: 292.3, set: 'platform', pos: [[-0.4, 1.4, 6.2], [-0.3, 1.35, 5.4]], look: [[1.1, 0.95, 4.2], [1.1, 0.95, 3.3]], fov: WIDE, focus: [1.15, 0.95, 3.6], bokeh: 0.6},
+  {from: 289.2, to: 292.3, set: 'platform', pos: [[-0.4, 1.4, 6.2], [-0.3, 1.35, 5.4]], look: [[1.1, 0.95, 4.2], [1.1, 0.95, 3.3]], fov: WIDE, focus: [1.15, 0.95, 3.6], bokeh: 0.6, shake: 0.004},
   // "toward the end wall.": low behind her, the end wall ahead
-  {from: 292.3, to: 295.2, set: 'platform', pos: [[1.08, 0.7, 5.2], [1.08, 0.75, 4.2]], look: [[0.6, 1.1, -5.2], [0.6, 1.1, -5.2]], fov: 50, focus: [1.2, 0.8, 3.0], bokeh: 1.0},
+  {from: 292.3, to: 295.2, set: 'platform', pos: [[1.08, 0.7, 5.2], [1.08, 0.75, 4.2]], look: [[0.6, 1.1, -5.2], [0.6, 1.1, -5.2]], fov: 50, focus: [1.2, 0.8, 3.0], bokeh: 1.0, shake: 0.004},
   // "Her feet can't keep up.": low on her feet
-  {from: 295.2, to: 297.1, set: 'platform', pos: [at(295.2, 0.55, 0.28, -0.65), at(297.1, 0.55, 0.28, -0.6)], look: [at(295.2, 1.18, 0.18, 0.3), at(297.1, 1.18, 0.18, 0.3)], fov: 40, focus: at(296, 1.18, 0.2, 0.3), bokeh: 2.2},
+  {from: 295.2, to: 297.1, set: 'platform', pos: [at(295.2, 0.55, 0.28, -0.65), at(297.1, 0.55, 0.28, -0.6)], look: [at(295.2, 1.18, 0.18, 0.3), at(297.1, 1.18, 0.18, 0.3)], fov: 40, focus: at(296, 1.18, 0.2, 0.3), bokeh: 2.2, shake: 0.004},
   // "You can tear that door open,": the lead, running, eyes on the door
-  {from: 297.1, to: 298.9, set: 'platform', pos: [at(297.1, 0.3, 1.35, -0.35), at(298.9, 0.32, 1.35, -0.28)], look: [at(297.1, 0.45, 1.28, 0.9), at(298.9, 0.45, 1.28, 0.9)], fov: 38, focus: at(298, 0.6, 1.3, 0.9), bokeh: 3},
+  {from: 297.1, to: 298.9, set: 'platform', pos: [at(297.1, 0.3, 1.35, -0.35), at(298.9, 0.32, 1.35, -0.28)], look: [at(297.1, 0.45, 1.28, 0.9), at(298.9, 0.45, 1.28, 0.9)], fov: 38, focus: at(298, 0.6, 1.3, 0.9), bokeh: 3, shake: 0.004},
   // "but a full-power pull will rip your own arm apart, tendon from bone. For good,": the arm; the tendon lets go
   {from: 298.9, to: 304.65, set: 'arm', pos: [[0.95, 0.4, 1.6], [0.85, 0.32, 1.35]], look: [[0.35, 0.03, 0], [0.45, 0.03, 0]], fov: 40, focus: [0.62, 0.04, 0.03], bokeh: 1.3, ...NIGHT},
   // "and the other hand, the one that catches her,": the lead's open hand reaching for her wrist
@@ -146,19 +146,19 @@ const SHOTS: Shot<Set>[] = [
   // "How fast can you be gentle?": the lead, close, slow push
   {from: 313.7, to: 316.0, set: 'platform', pos: [at(313.7, 0.32, 1.34, -0.25), at(316.0, 0.36, 1.33, -0.05)], look: [at(313.7, 0.45, 1.3, 0.9), at(316.0, 0.45, 1.3, 0.9)], fov: 36, focus: at(315, 0.6, 1.32, 0.9), bokeh: 4, shake: 0.002},
   // "Your arm": the door, the lead's left hand over it
-  {from: 316.0, to: 317.05, set: 'door', pos: [at(316.0, 1.08, 1.22, -0.65), at(317.05, 1.1, 1.22, -0.6)], look: [at(316.0, 1.45, 1.12, 0.3), at(317.05, 1.45, 1.12, 0.3)], fov: 38, focus: at(316.5, 1.42, 1.12, 0.3), bokeh: 2.5},
+  {from: 316.0, to: 317.05, set: 'door', pos: [at(316.0, 1.08, 1.22, -0.65), at(317.05, 1.1, 1.22, -0.6)], look: [at(316.0, 1.45, 1.12, 0.3), at(317.05, 1.45, 1.12, 0.3)], fov: 38, focus: at(316.5, 1.42, 1.12, 0.3), bokeh: 2.5, shake: 0.004},
   // "or your gran.": Gran, afraid, being pulled
-  {from: 317.05, to: 318.25, set: 'platform', pos: [at(317.05, 0.95, 1.12, -0.45), at(318.25, 0.97, 1.12, -0.4)], look: [at(317.05, 1.2, 1.08, 0.3), at(318.25, 1.2, 1.08, 0.3)], fov: 36, focus: at(317.6, 1.2, 1.1, 0.3), bokeh: 3},
+  {from: 317.05, to: 318.25, set: 'platform', pos: [at(317.05, 0.95, 1.12, -0.45), at(318.25, 0.97, 1.12, -0.4)], look: [at(317.05, 1.2, 1.08, 0.3), at(318.25, 1.2, 1.08, 0.3)], fov: 36, focus: at(317.6, 1.2, 1.1, 0.3), bokeh: 3, shake: 0.004},
   // "You choose her.": the lead's eyes narrow; low and close
   {from: 318.25, to: 319.9, set: 'platform', pos: [at(318.25, 0.3, 1.18, -0.1), at(319.9, 0.32, 1.2, 0.0)], look: [at(318.25, 0.45, 1.32, 0.9), at(319.9, 0.47, 1.32, 0.88)], fov: 34, focus: at(319, 0.6, 1.32, 0.9), bokeh: 4},
   // "Left hand on the door.": the hand grips the edge of the leaf
-  {from: 319.9, to: 321.7, set: 'door', pos: [at(319.9, 1.1, 1.2, -0.55), at(321.7, 1.12, 1.18, -0.5)], look: [at(319.9, 1.46, 1.08, 0.12), at(321.7, 1.46, 1.08, 0.12)], fov: 36, focus: at(320.8, 1.46, 1.08, 0.1), bokeh: 3},
+  {from: 319.9, to: 321.7, set: 'door', pos: [at(319.9, 1.1, 1.2, -0.55), at(321.7, 1.12, 1.18, -0.5)], look: [at(319.9, 1.46, 1.08, 0.12), at(321.7, 1.46, 1.08, 0.12)], fov: 36, focus: at(320.8, 1.46, 1.08, 0.1), bokeh: 3, shake: 0.004},
   // "Full power, steel peels like paper": the door tears open, the lead in the foreground
   {from: 321.7, to: 325.2, set: 'platform', pos: [[-0.35, 1.4, 2.6], [-0.2, 1.35, 2.2]], look: [[1.4, 1.15, 0.95], [1.4, 1.1, 0.6]], fov: 46, focus: [1.3, 1.1, 0.8], bokeh: 1.4, shake: 0.006},
   // "and the tendon in your arm lets go with it.": the arm, the tendon snaps
   {from: 325.2, to: 327.75, set: 'arm', pos: [[0.95, 0.12, 0.85], [0.88, 0.1, 0.78]], look: [[0.58, 0.03, 0], [0.6, 0.03, 0]], fov: 38, focus: [0.6, 0.05, 0.03], bokeh: 1.4, shake: 0.003, ...NIGHT},
   // "Right hand around her wrist, held like it's asleep": the hand closes, gently
-  {from: 327.75, to: 331.0, set: 'catch', pos: [[0.8, 1.14, 0.3], [0.84, 1.12, 0.36]], look: [[1.22, 0.95, 0.7], [1.22, 0.95, 0.7]], fov: 36, focus: [1.22, 0.95, 0.68], bokeh: 4},
+  {from: 327.75, to: 331.0, set: 'catch', pos: [[0.82, 1.36, 0.98], [0.86, 1.33, 0.94]], look: [[1.24, 0.95, 0.78], [1.24, 0.95, 0.78]], fov: 36, focus: [1.24, 0.95, 0.8], bokeh: 4},
   // "and for the first time, nothing bursts.": the two of them by the torn door, slow pull back
   {from: 331.0, to: 333.95, set: 'platform', pos: [[0.25, 1.22, -0.75], [0.05, 1.3, -1.05]], look: [[1.05, 1.0, 0.9], [1.05, 1.0, 0.9]], fov: 44, focus: [1.05, 1.0, 0.9], bokeh: 1.6},
 ];
@@ -182,7 +182,7 @@ const Hands: React.FC<{t: number; reach: number; grip: number}> = ({t, reach, gr
   return (
     <>
       <LooseHand p={wrist} r={[0, Math.PI, 0.1]} coat={LOOKS.gran.coat} side={-1} close={0.5} s={0.85} />
-      <LooseHand p={[wrist[0] - 0.22 * (1 - reach), wrist[1] + 0.03, wrist[2] + 0.1 + 0.15 * (1 - reach)]} r={[0, 2.36, 0]} coat={LEADS.hoodie.coat} close={grip} s={1.0} />
+      <LooseHand p={[wrist[0] - 0.22 * (1 - reach), wrist[1] + 0.03, wrist[2] + 0.17 + 0.15 * (1 - reach)]} r={[0, 2.36, 0]} coat={LEADS.hoodie.coat} close={grip} s={1.0} />
     </>
   );
 };

@@ -210,13 +210,13 @@ const SHOTS: Shot<Set>[] = [
   // "Then Gran walks into the circle": high over the ring, Gran coming round the door
   {from: 341.3, to: 343.5, set: 'ring', pos: [[-1.6, 2.3, 2.5], [-1.5, 2.2, 2.3]], look: [[0.4, 0.8, 0.8], [0.1, 0.8, 0.75]], fov: 50, focus: [0.2, 0.9, 0.8], bokeh: 0.8},
   // "and takes your good hand.": insert, her hand closing over theirs
-  {from: 343.5, to: 344.75, set: 'hands', pos: [[-0.55, 1.32, 0.9], [-0.52, 1.28, 0.86]], look: [HANDS_AT, HANDS_AT], fov: 34, focus: HANDS_AT, bokeh: 4},
+  {from: 343.5, to: 345.5, set: 'hands', pos: [[-0.55, 1.32, 0.9], [-0.52, 1.28, 0.86]], look: [HANDS_AT, HANDS_AT], fov: 34, focus: HANDS_AT, bokeh: 4},
   // "You held me, love. You held me.": Gran, over the lead's shoulder
-  {from: 344.75, to: 347.1, set: 'ring', pos: [[-0.34, 1.2, -0.12], [-0.32, 1.2, -0.06]], look: [[-0.1, 1.12, 0.8], [-0.1, 1.12, 0.8]], fov: 40, focus: [-0.1, 1.17, 0.78], bokeh: 3},
+  {from: 345.5, to: 347.1, set: 'ring', pos: [[-0.34, 1.2, -0.12], [-0.32, 1.2, -0.06]], look: [[-0.1, 1.12, 0.8], [-0.1, 1.12, 0.8]], fov: 40, focus: [-0.1, 1.17, 0.78], bokeh: 3},
   // (the second "You held me."): the lead, over Gran's shoulder, softening
   {from: 347.1, to: 348.8, set: 'ring', pos: [[0.4, 1.3, 0.35], [0.35, 1.3, 0.36]], look: [[-0.6, 1.28, 0.45], [-0.6, 1.28, 0.45]], fov: 38, focus: [-0.58, 1.32, 0.47], bokeh: 3},
-  // "The strength is still in that arm.": the arm, the muscle still pulsing
-  {from: 348.8, to: 351.0, set: 'arm', pos: [[0.95, 0.4, 1.6], [0.85, 0.32, 1.35]], look: [[0.0, 0.03, 0], [0.1, 0.03, 0]], fov: 40, focus: [0.1, 0.06, 0], bokeh: 1.0, ...NIGHT},
+  // "The strength is still in that arm.": low on the limp left arm, still in the ring (cinematic review: stay in the world)
+  {from: 348.8, to: 351.0, set: 'ring', pos: [[-1.05, 0.88, 1.2], [-1.0, 0.84, 1.08]], look: [[-0.72, 0.68, 0.63], [-0.72, 0.68, 0.63]], fov: 40, focus: [-0.72, 0.68, 0.63], bokeh: 3},
   // "Nothing ties it to the bone anymore.": the torn tendon end
   {from: 351.0, to: 353.5, set: 'arm', pos: [[0.95, 0.12, 0.85], [0.9, 0.11, 0.8]], look: [[0.58, 0.03, 0], [0.6, 0.03, 0]], fov: 38, focus: [0.6, 0.05, 0.03], bokeh: 1.4, ...NIGHT},
   // "You spent it once on her.": the two of them, craning up to the ring
@@ -255,7 +255,7 @@ const SHOTS: Shot<Set>[] = [
 
 const WHIPS: Whip[] = [{at: 400.3, dir: 'right'}];
 const XFADES: Xf[] = [
-  {at: 348.8, a: 348.55, b: 349.05, kind: 'push'},
+  {at: 348.8, a: 348.4, b: 349.2, kind: 'soft'},
   {at: 353.5, a: 353.25, b: 353.75, kind: 'push'},
   {at: 356.1, a: 355.8, b: 356.4, kind: 'soft'},
   {at: 360.7, a: 360.45, b: 360.95, kind: 'soft'},
@@ -391,12 +391,12 @@ export const Ch7: React.FC = () => {
     <AbsoluteFill style={{background: '#120e18'}}>
       <Audio src={staticFile('ch7_mix.wav')} />
       <Shots t={t} shots={SHOTS} whips={WHIPS} xfades={XFADES} scene={scene} />
-      <DataCard t={t} at={357.94} until={360.5} x={400} y={150} title="100× STRONGER" value="not real" hot />
-      <DataCard t={t} at={359.62} until={360.5} x={900} y={150} title="THE PIECES" value="real" />
+      <DataCard t={t} at={357.94} until={359.6} x={640} y={150} title="100× STRONGER" value="not real" hot />
+      <DataCard t={t} at={359.62} until={360.5} x={640} y={150} title="THE PIECES" value="real" />
       <DataCard t={t} at={361.0} until={364.1} x={1000} y={140} title="BERLIN" value="2004" />
       <DataCard t={t} at={365.4} until={367.0} x={360} y={150} title="MYOSTATIN GENE" value="missing" note="the brake on muscle growth" />
-      <DataCard t={t} at={367.6} until={372.0} x={860} y={150} title="AGE" value="4½" />
-      <DataCard t={t} at={369.3} until={372.0} x={1090} y={150} title="EACH HAND" value="3 kg" />
+      <DataCard t={t} at={367.6} until={369.3} x={860} y={150} title="AGE" value="4½" />
+      <DataCard t={t} at={369.3} until={372.0} x={860} y={150} title="EACH HAND" value="3 kg" note="age 4½" />
       <DataCard t={t} at={374.4} until={379.0} x={360} y={150} title="TENDON SENSORS" value="on right now" />
       <DataCard t={t} at={402.64} until={404.7} x={640} y={130} title="TELL US" value="the first thing you'd lift" />
       <DataCard t={t} at={404.88} until={407.8} x={640} y={130} title="WHAT NEXT?" value="which body part" />

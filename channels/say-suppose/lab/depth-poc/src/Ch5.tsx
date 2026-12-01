@@ -43,17 +43,17 @@ const SHOTS: Shot<Set>[] = [
   // "and she presses a rice ball into your palm.": the hands
   {from: 247.53, to: 250.42, set: 'palm', pos: [[-0.6, 1.12, 2.08], [-0.62, 1.1, 2.02]], look: [[-0.76, 0.96, 1.55], [-0.76, 0.96, 1.55]], fov: 36, focus: [-0.76, 0.97, 1.55], bokeh: 4},
   // "Hold it like it's asleep.": Gran
-  {from: 250.42, to: 253.6, set: 'platform', pos: [[-0.28, 1.18, 0.82], [-0.34, 1.17, 0.9]], look: [[-1.05, 1.08, 1.6], [-1.05, 1.08, 1.6]], fov: 40, focus: [-1.05, 1.08, 1.6], bokeh: 2.4},
+  {from: 250.42, to: 253.6, set: 'platform', pos: [[-0.28, 1.18, 0.82], [-0.34, 1.17, 0.9]], look: [[-1.05, 1.08, 1.6], [-1.05, 1.08, 1.6]], fov: 30, focus: [-1.05, 1.08, 1.6], bokeh: 2.4},
   // "Today it bursts between your fingers.": the hand closes too hard
   {from: 253.6, to: 256.33, set: 'burst', pos: [[-0.6, 1.12, 2.06], [-0.63, 1.1, 2.0]], look: [[-0.76, 0.96, 1.55], [-0.76, 0.96, 1.55]], fov: 36, focus: [-0.76, 0.97, 1.55], bokeh: 4},
   // "She holds out her hand.": side on to the two of them
   {from: 256.33, to: 258.1, set: 'platform', pos: [[-0.75, 1.15, -0.25], [-0.75, 1.13, -0.1]], look: [[-0.75, 0.95, 1.5], [-0.75, 0.95, 1.5]], fov: 44, focus: [-0.75, 1.0, 1.5], bokeh: 1.6},
   // "You hide yours behind your back.": the lead, from Gran's side
-  {from: 258.1, to: 260.19, set: 'platform', pos: [[0.55, 1.05, 0.8], [0.47, 1.02, 0.88]], look: [[-0.45, 0.9, 1.42], [-0.5, 0.9, 1.45]], fov: 48, focus: [-0.45, 0.85, 1.42], bokeh: 2.2},
+  {from: 258.1, to: 260.19, set: 'platform', pos: [[0.55, 1.05, 0.8], [0.47, 1.02, 0.88]], look: [[-0.45, 0.9, 1.42], [-0.5, 0.9, 1.45]], fov: 38, focus: [-0.45, 0.85, 1.42], bokeh: 2.2},
   // "The steel pillar you leaned on has your handprint in it.": push in on the pillar
   {from: 260.19, to: 263.8, set: 'print', pos: [[-0.55, 1.2, 1.85], [-0.4, 1.17, 1.6]], look: [[0.0, 1.15, 1.38], [0.0, 1.15, 1.38]], fov: 36, focus: [0.0, 1.15, 1.38], bokeh: 2.0},
   // "Did I do something wrong, love?": Gran, close
-  {from: 263.8, to: 266.34, set: 'platform', pos: [[-0.42, 1.16, 0.98], [-0.47, 1.16, 1.03]], look: [[-1.05, 1.1, 1.6], [-1.05, 1.1, 1.6]], fov: 36, focus: [-1.05, 1.12, 1.6], bokeh: 3},
+  {from: 263.8, to: 266.34, set: 'platform', pos: [[-0.42, 1.16, 0.98], [-0.47, 1.16, 1.03]], look: [[-1.05, 1.1, 1.6], [-1.05, 1.1, 1.6]], fov: 28, focus: [-1.05, 1.12, 1.6], bokeh: 3},
   // "So every night you practise.": the kitchen at night, the lead alone at the table
   {from: 266.34, to: 268.91, set: 'night', pos: [[1.3, 1.35, 1.9], [1.15, 1.3, 1.7]], look: [[-0.5, 0.72, -0.45], [-0.5, 0.72, -0.45]], fov: 50, focus: [-0.6, 0.8, -0.4], bokeh: 1.2},
   // "An egg in two fingers,": insert

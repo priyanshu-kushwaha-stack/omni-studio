@@ -45,7 +45,7 @@ def beds(bus: np.ndarray, rng: np.random.Generator) -> None:
     fb = lambda pts: pm.fade_bed(n, [(at(a), g) for a, g in pts])  # noqa: E731
     # the station murmur, thinning to a hush once the crowd stops to watch; out under the arm and the night table
     bus += 0.035 * sfx.murmur(rng, n / SR, []) * fb(
-        [(277.55, 0), (277.95, 1), (286.0, 1), (288.0, 0.35), (298.7, 0.35), (299.2, 0), (313.7, 0), (314.2, 0.3), (324.9, 0.3), (325.3, 0), (327.6, 0), (328.0, 0.25), (333.95, 0.25)]
+        [(277.55, 0), (277.95, 1), (286.0, 1), (288.0, 0.35), (298.7, 0.35), (299.2, 0), (313.7, 0), (314.2, 0.3), (315.6, 0.3), (316.4, 0), (325.3, 0), (327.6, 0), (328.0, 0.25), (333.95, 0.25)]
     )
     bus += 0.05 * rumble(rng, n) * fb([(289.4, 0), (290.2, 1), (298.7, 1), (299.1, 0), (304.5, 0), (304.9, 0.6), (310.8, 0.6), (311.1, 0), (313.6, 0), (314.0, 0.6), (324.9, 0.6), (325.3, 0), (327.6, 0), (328.0, 0.3), (330.5, 0)])
     # the night space for the arm, the kitchen for the tally
@@ -87,7 +87,8 @@ def spots(bus: np.ndarray, rng: np.random.Generator) -> None:
     # the hand closes gently, and nothing bursts: a warm chord
     sfx.place(bus, pm.swell(1.0, rng, 1500, 6000), at(330.6), 0.03)
     sfx.place(bus, pm.bell([D4, FS4, A4, D5], 3.0, 1.2), at(331.2), 0.07)
-    for t, f in ((280.44, A4), (282.72, FS4), (297.18, D5), (304.78, A4), (313.84, D4), (318.3, D5)):
+    # cinematic review: no plucks from 313.7 on, the crowd hush drops out before the choice
+    for t, f in ((280.44, A4), (282.72, FS4), (297.18, D5), (304.78, A4)):
         sfx.place(bus, c2.pluck(f), at(t), 0.03)
 
 

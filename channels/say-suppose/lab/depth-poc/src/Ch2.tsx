@@ -298,13 +298,10 @@ const Forces: React.FC<{t: number}> = ({t}) => {
 
 const Cards: React.FC<{t: number}> = ({t}) => (
   <>
-    <DataCard t={t} at={60.45} until={65.05} x={300} y={150} title="AN ADULT'S GRIP" value="≈ 40 kg" />
-    <DataCard t={t} at={64.16} until={65.05} x={980} y={150} title="YOURS" value="4,000 kg" hot />
-    <DataCard t={t} at={77.47} until={83.0} x={320} y={140} title="A HUMAN BITE" value="≈ 700 N" note="about one grown man" />
+    <DataCard t={t} at={64.16} until={65.05} x={980} y={150} title="YOUR GRIP" value="4,000 kg" note="an adult's: about 40" hot />
+    <DataCard t={t} at={77.47} until={83.0} x={320} y={140} title="A HUMAN BITE" value="≈ 700 N" />
     <DataCard t={t} at={84.7} until={87.0} x={960} y={140} title="YOUR BITE" value="70,000 N" note="about a truck" hot />
-    <DataCard t={t} at={90.23} until={97.1} x={300} y={140} title="A BEGINNER'S DEADLIFT" value="≈ 70 kg" />
-    <DataCard t={t} at={93.98} until={97.1} x={980} y={140} title="YOURS" value="7,000 kg" hot />
-    <DataCard t={t} at={96.44} until={97.1} x={980} y={290} title="A BULL ELEPHANT" value="≈ 6,000 kg" />
+    <DataCard t={t} at={93.98} until={97.1} x={980} y={140} title="YOUR DEADLIFT" value="7,000 kg" note="a bull elephant: about 6,000" hot />
     <DataCard t={t} at={103.58} until={105.7} x={960} y={160} title="ALL ON TWO SHOES" value="7,000 kg" hot />
   </>
 );

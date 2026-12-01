@@ -276,9 +276,7 @@ const Dimension: React.FC<{t: number}> = ({t}) => {
         <line x1={g.x - 14} y1={g.y} x2={g.x + 14} y2={g.y} stroke="#fff6e8" strokeWidth={4} />
         <line x1={top.x - 14} y1={yTop} x2={top.x + 14} y2={yTop} stroke="#fff6e8" strokeWidth={4} opacity={k} />
       </svg>
-      <DataCard t={t} at={129.86} x={g.x + 170} y={g.y - 60} title="A NORMAL HOP" value="40 cm" />
-      <DataCard t={t} at={131.42} x={top.x + 170} y={Math.max(90, yTop + 40)} title="YOUR HOP" value="40 m" hot />
-      <DataCard t={t} at={132.83} x={top.x + 170} y={Math.max(90, yTop + 40) + 130} title="ABOUT" value="13 storeys" />
+      <DataCard t={t} at={131.42} x={top.x + 170} y={Math.max(90, yTop + 40)} title="YOUR HOP" value="40 m" note="about 13 storeys" hot />
     </>
   );
 };
@@ -330,14 +328,12 @@ const Banned: React.FC<{t: number}> = ({t}) => {
 const Cards: React.FC<{t: number}> = ({t}) => (
   <>
     <DataCard t={t} at={140.66} until={142.4} x={980} y={150} title="LANDING SPEED" value="≈ 100 km/h" hot />
-    <DataCard t={t} at={144.76} until={147.8} x={320} y={150} title="ENERGY" value="×100" hot />
-    <DataCard t={t} at={146.28} until={147.8} x={320} y={310} title="SPEED" value="×10" note="speed only grows with the square root" />
-    <DataCard t={t} at={148.5} until={151.5} x={300} y={140} title="A LAZY TOSS" value="80 km/h" />
-    <DataCard t={t} at={150.76} until={151.5} x={980} y={140} title="LEAVES YOUR HAND AT" value="800 km/h" hot />
+    <DataCard t={t} at={144.76} until={147.8} x={320} y={150} title="ENERGY" value="×100" note="speed only ×10" hot />
+    <DataCard t={t} at={150.76} until={152.1} x={980} y={140} title="LEAVES YOUR HAND AT" value="800 km/h" hot />
     <DataCard t={t} at={152.14} until={153.3} x={980} y={140} title="A PASSENGER JET" value="≈ 800 km/h" />
     <DataCard t={t} at={155.8} until={157.1} x={300} y={150} title="FASTEST PITCH EVER" value="170 km/h" />
-    <DataCard t={t} at={180.36} until={184.4} x={980} y={150} title="HEAVIEST DEADLIFT EVER" value="510 kg" />
-    <DataCard t={t} at={183.02} until={184.4} x={980} y={300} title="YOU" value="×14" hot />
+    <DataCard t={t} at={180.36} until={183.0} x={980} y={150} title="HEAVIEST DEADLIFT EVER" value="510 kg" />
+    <DataCard t={t} at={183.02} until={184.4} x={980} y={150} title="YOU" value="×14" note="the record: 510 kg" hot />
   </>
 );
 

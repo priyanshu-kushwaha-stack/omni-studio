@@ -33,7 +33,7 @@ const SHOTS: Shot<Set>[] = [
   // "So you see a doctor.": the clinic, wide
   {from: 193.37, to: 195.22, set: 'clinic', pos: [[1.65, 1.5, 2.2], [1.5, 1.45, 2.0]], look: [[-0.2, 1.0, -0.9], [-0.2, 1.0, -0.9]], fov: 48, focus: [-0.3, 1.0, -0.8], bokeh: 1.2},
   // "She clips your X-ray to the lightbox.": the film slides in
-  {from: 195.22, to: 197.79, set: 'clinic', pos: [[-0.05, 1.45, 0.35], [0.0, 1.45, 0.22]], look: [[0.45, 1.35, -1.5], [0.48, 1.38, -1.5]], fov: 42, focus: [0.5, 1.4, -1.5], bokeh: 1.6},
+  {from: 195.22, to: 197.79, set: 'clinic', pos: [[1.15, 1.5, 0.15], [1.08, 1.5, 0.02]], look: [[0.48, 1.38, -1.5], [0.5, 1.38, -1.5]], fov: 42, focus: [0.5, 1.4, -1.5], bokeh: 1.6},
   // "Hairline cracks, all the way down your forearm.": the film, the cracks drawing on
   {from: 197.79, to: 200.68, set: 'clinic', pos: [[0.55, 1.45, -0.92], [0.55, 1.45, -1.02]], look: [[0.55, 1.45, -1.6], [0.55, 1.45, -1.6]], fov: 40, focus: [0.55, 1.45, -1.59], bokeh: 1.5},
   // "From one arm wrestle.": the lead, looking at it

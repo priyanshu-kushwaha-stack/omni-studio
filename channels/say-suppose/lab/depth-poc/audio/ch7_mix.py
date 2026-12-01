@@ -40,7 +40,7 @@ def beds(bus: np.ndarray, rng: np.random.Generator) -> None:
     fb = lambda pts: pm.fade_bed(n, [(at(a), g) for a, g in pts])  # noqa: E731
     # the station: hushed round the ring, out for the arm and the science, back full at the gate weeks later
     bus += 0.035 * sfx.murmur(rng, n / SR, []) * fb(
-        [(333.95, 0.25), (335.6, 0.25), (336.2, 0.45), (338.2, 0.2), (348.6, 0.2), (349.0, 0), (353.4, 0), (353.8, 0.25), (355.9, 0.25), (356.4, 0), (384.0, 0), (385.0, 1), (401.0, 1), (402.0, 0.55), (411.65, 0.55)]
+        [(333.95, 0.25), (335.6, 0.25), (336.2, 0.45), (338.2, 0.2), (343.0, 0.2), (343.8, 0), (349.0, 0), (353.4, 0), (353.8, 0.25), (355.9, 0.25), (356.4, 0), (384.0, 0), (385.0, 1), (401.0, 1), (402.0, 0.55), (411.65, 0.55)]
     )
     # the arm space and the science, the clinic's hum under the Berlin boy
     bus += 0.04 * pm.night_drone(n) * fb([(348.6, 0), (349.1, 1), (353.4, 1), (353.8, 0), (355.9, 0), (356.6, 0.7), (360.5, 0.7), (360.9, 0), (364.1, 0), (364.5, 0.7), (367.0, 0.7), (367.4, 0), (372.1, 0), (372.6, 1), (382.0, 1), (382.4, 0)])
@@ -98,7 +98,7 @@ def spots(bus: np.ndarray, rng: np.random.Generator) -> None:
     sfx.place(bus, c2.pluck(A4, 0.5), at(400.4), 0.04)
     sfx.place(bus, c2.pluck(D4, 0.8), at(400.62), 0.04)
     outro(bus)
-    for t, f in ((341.4, A4), (347.26, FS4), (353.6, D4), (360.82, A4), (372.38, FS4), (379.42, D5), (384.42, A4), (398.04, FS4)):
+    for t, f in ((341.4, A4), (353.6, D4), (360.82, A4), (372.38, FS4), (379.42, D5), (384.42, A4), (398.04, FS4)):
         sfx.place(bus, c2.pluck(f), at(t), 0.03)
 
 
