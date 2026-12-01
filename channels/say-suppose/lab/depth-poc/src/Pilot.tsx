@@ -396,18 +396,25 @@ const Labels: React.FC<{shot: Shot; t: number; p: number}> = ({shot, t, p}) => {
   );
 };
 
+// The title (owner, 2026-12-01: "title card can be made a little better"): word-synced to the narrator's question
+// and centred over a dark scrim. "WHAT IF YOUR MUSCLES WERE" tracks in, "100×" punches in on "hundred", "STRONGER?"
+// lands on its word with a red bar wiping under it, and it all clears just before the cut to chapter 2 at 55.3 s.
 const Title: React.FC<{t: number}> = ({t}) => {
-  if (t < 53.0) return null;
-  const k1 = ramp(t, 53.05, 53.55), k2 = ramp(t, 53.75, 54.3);
-  const out = ramp(t, 57.3, 58.0, 1, 0);
-  const line = (k: number) => ({opacity: k * out, transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`});
+  if (t < 52.9) return null;
+  const k1 = ramp(t, 53.05, 53.6), k2 = ramp(t, 54.1, 54.28), k3 = ramp(t, 54.66, 54.86), bar = ramp(t, 54.8, 55.05);
+  const out = ramp(t, 55.12, 55.28, 1, 0);
+  const punch = k2 < 1 ? 1.35 - 0.35 * k2 : 1 + 0.03 * Math.exp(-(t - 54.28) * 9) * Math.sin((t - 54.28) * 40);
+  const scrim = ramp(t, 52.9, 53.5) * out;
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', fontFamily: '"Avenir Next", "Helvetica Neue", sans-serif', fontWeight: 800, color: '#fffaf0', textAlign: 'center', textShadow: '0 4px 24px rgba(40,10,40,.6), 0 2px 4px rgba(0,0,0,.4)'}}>
-      <div style={{marginTop: -470}}>
-        <div style={{fontSize: 58, letterSpacing: 2, ...line(k1)}}>WHAT IF YOUR MUSCLES</div>
-        <div style={{fontSize: 74, letterSpacing: 2, marginTop: 4, ...line(k2)}}>
-          WERE <span style={{color: '#ffd23a'}}>100×</span> STRONGER?
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', fontFamily: '"Avenir Next", "Helvetica Neue", sans-serif', fontWeight: 800, color: '#fffaf0', textAlign: 'center'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 48% at 50% 50%, rgba(20,6,24,.72), rgba(20,6,24,.18) 70%, rgba(20,6,24,0))', opacity: scrim}} />
+      <div style={{position: 'relative', opacity: out}}>
+        <div style={{fontSize: 34, letterSpacing: 4 + 10 * (1 - k1), opacity: k1, transform: `translateY(${(1 - k1) * 10}px)`, textShadow: '0 2px 12px rgba(0,0,0,.6)'}}>WHAT IF YOUR MUSCLES WERE</div>
+        <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 22, marginTop: 6}}>
+          <span style={{fontSize: 168, lineHeight: 1, color: '#ffd23a', opacity: k2, transform: `scale(${punch})`, display: 'inline-block', textShadow: '0 0 36px rgba(255,90,60,.55), 0 6px 22px rgba(0,0,0,.55)'}}>100×</span>
+          <span style={{fontSize: 92, lineHeight: 1, letterSpacing: 3, opacity: k3, transform: `translateX(${(1 - k3) * 30}px)`, display: 'inline-block', textShadow: '0 4px 20px rgba(0,0,0,.6)'}}>STRONGER?</span>
         </div>
+        <div style={{height: 8, marginTop: 14, background: 'linear-gradient(90deg, #e2384d, #ff7a4a)', borderRadius: 4, transformOrigin: 'left', transform: `scaleX(${bar})`, boxShadow: '0 0 18px rgba(226,56,77,.6)'}} />
       </div>
     </AbsoluteFill>
   );

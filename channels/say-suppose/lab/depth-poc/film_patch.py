@@ -3,7 +3,7 @@ render. Originals are kept once as Ch_v1.mp4 and patches always apply to those."
 import os, subprocess, sys
 from collections import defaultdict
 O, rf = sys.argv[1], sys.argv[2]
-ends = {'Ch2': 1989, 'Ch3': 2066, 'Ch4': 1496, 'Ch5': 1118, 'Ch6': 1692, 'Ch7': 2331}
+ends = {'Pilot': 1740, 'Ch2': 1989, 'Ch3': 2066, 'Ch4': 1496, 'Ch5': 1118, 'Ch6': 1692, 'Ch7': 2331}
 rs = defaultdict(list)
 for line in open(rf):
     c, r = line.split(); a, b = map(int, r.split('-')); rs[c].append((a, b, r))

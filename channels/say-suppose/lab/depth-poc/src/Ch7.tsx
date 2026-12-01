@@ -398,11 +398,42 @@ export const Ch7: React.FC = () => {
       <DataCard t={t} at={367.6} until={369.3} x={860} y={150} title="AGE" value="4½" />
       <DataCard t={t} at={369.3} until={372.0} x={860} y={150} title="EACH HAND" value="3 kg" note="age 4½" />
       <DataCard t={t} at={374.4} until={379.0} x={360} y={150} title="TENDON SENSORS" value="on right now" />
-      <DataCard t={t} at={402.64} until={404.7} x={640} y={130} title="TELL US" value="the first thing you'd lift" />
-      <DataCard t={t} at={404.88} until={407.8} x={640} y={130} title="WHAT NEXT?" value="which body part" />
-      <DataCard t={t} at={407.98} until={411.0} x={640} y={130} title="LIKE + SUBSCRIBE" value="more What Ifs" />
+      <EndCard t={t} />
       <Grain frame={f} />
       <AbsoluteFill style={{background: '#000', opacity: smooth(Math.min(1, dip))}} />
+    </AbsoluteFill>
+  );
+};
+
+// The ending (owner, 2026-12-01: "improve the end video a little"): no cards over the crowd. The first question sits
+// low under the two of them laughing; then, as the camera cranes away, the frame darkens from below into an end card
+// in the title's type: the question, then like + subscribe, then the fade.
+const EndCard: React.FC<{t: number}> = ({t}) => {
+  if (t < 402.4) return null;
+  const font = '"Avenir Next", "Helvetica Neue", sans-serif';
+  const q1 = ramp(t, 402.5, 402.9) * ramp(t, 404.6, 404.95, 1, 0);
+  const scrim = ramp(t, 405.0, 406.2);
+  const q2 = ramp(t, 404.9, 405.4), sub = ramp(t, 407.9, 408.3), bar = ramp(t, 408.1, 408.6);
+  const shadow = '0 4px 18px rgba(0,0,0,.65)';
+  return (
+    <AbsoluteFill style={{fontFamily: font, fontWeight: 800, color: '#fffaf0', textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 64, opacity: q1, transform: `translateY(${(1 - q1) * 12}px)`}}>
+        <div style={{fontSize: 22, letterSpacing: 6, color: '#ffd23a', textShadow: shadow}}>TELL US</div>
+        <div style={{fontSize: 44, marginTop: 4, textShadow: shadow}}>What's the first thing you'd lift?</div>
+      </div>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 60% at 50% 52%, rgba(18,8,24,.82) 0%, rgba(18,8,24,.72) 55%, rgba(18,8,24,.6) 100%)', opacity: scrim}} />
+      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: scrim}}>
+        <div style={{fontSize: 22, letterSpacing: 8, opacity: q2, textShadow: shadow}}>WHAT IF YOUR</div>
+        <div style={{fontSize: 96, lineHeight: 1.05, marginTop: 6, opacity: q2, transform: `scale(${0.94 + 0.06 * q2})`, textShadow: shadow}}>
+          <span style={{display: 'inline-block', width: 230, height: 9, borderRadius: 4, background: '#ffd23a', marginRight: 26, verticalAlign: '0.04em', boxShadow: '0 0 18px rgba(255,210,58,.45)'}} />WERE 100×?
+        </div>
+        <div style={{fontSize: 30, marginTop: 14, opacity: q2, color: '#e9dcef', textShadow: shadow}}>Which body part should we supercharge next?</div>
+        <div style={{marginTop: 46, opacity: sub, transform: `translateY(${(1 - sub) * 14}px)`}}>
+          <div style={{fontSize: 30, letterSpacing: 5}}>LIKE + SUBSCRIBE</div>
+          <div style={{height: 6, width: 300, margin: '10px auto 0', background: 'linear-gradient(90deg, #e2384d, #ff7a4a)', borderRadius: 3, transformOrigin: 'left', transform: `scaleX(${bar})`}} />
+          <div style={{fontSize: 20, letterSpacing: 6, marginTop: 14, color: '#cdbfd6'}}>MORE WHAT IFS ON SAY SUPPOSE</div>
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
