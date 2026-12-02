@@ -3,11 +3,11 @@
   "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
   "pipeline_type": "studio-suppose",
   "stage": "final_watch",
-  "status": "awaiting_human",
-  "timestamp": "2026-12-02T15:35:23.240347+00:00",
+  "status": "completed",
+  "timestamp": "2026-12-02T15:54:10.183011+00:00",
   "checkpoint_policy": "manual_all",
   "human_approval_required": true,
-  "human_approved": false,
+  "human_approved": true,
   "artifacts": {
     "g4_files": {
       "watch": "renders/muscles-1080p.mp4",
@@ -20,6 +20,19 @@
     "notes": [
       "G4 awaits the owner: watch renders/muscles-1080p.mp4 at 1x with one or two cold viewers; only the owner approves.",
       "omni qc final_watch passes: loudness, clicks, similarity, opening."
-    ]
+    ],
+    "approval": {
+      "by": "priyanshu.kushwaha",
+      "at": "2026-12-02T15:54:10.146449+00:00",
+      "via": "omni approve",
+      "proof": "e0a1f7e0088307412f016265cc5d98583c9db9aecc72bc6b0d62fdf0c00b26e5",
+      "media": {
+        "media": "channels/say-suppose/videos/2026-11-28_what-if-your-muscles-were-100x-stronger/renders/muscles-1080p.mp4",
+        "sha256": "df9581fdf7bb55271667f7b10a5b4e5ab959dd8f7842b30d3ad387225f608e14",
+        "at": "2026-12-02T15:54:10.146449+00:00",
+        "proof": "9a04259f2cbb463667a512023631e54ad00e9d4a620f4d387e30b3dff24f295f"
+      },
+      "note": "Owner in chat 2026-12-02: 'approve.', after the G4 watch request on renders/muscles-1080p.mp4"
+    }
   }
 }
