@@ -41,3 +41,12 @@ film is the owner's call, and it goes through every gate the same way.
 
 Agents never run `omni approve`, never upload without the owner asking for that exact upload, and never make a video
 public.
+
+## Music (2026-12-02)
+
+Four ElevenLabs Music cues (`eleven_music_v2_5`, instrumental), take B of each picked by the owner: opening 0:00-0:55,
+Gran's burst (ch5), the doors (ch6), ending 6:17-6:52. Placement is `lab/depth-poc/audio/music_cues.json`, mixed by
+`audio/music_mix.py` (each cue at -16 LUFS, then -9 dB, ducking 9 dB under the voice; film stays at -16 LUFS). Made on
+the owner's **free** ElevenLabs account (5,130 credits, prompts kept in flow `v3SO3UFC5q1ccBtIjvZx`). Free-plan music
+is not licensed for commercial use: before a monetised publish, regenerate the four picks on the Creator account
+(about 2,600 credits, owner's approval first) and re-run the mix.
