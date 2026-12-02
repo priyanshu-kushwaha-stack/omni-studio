@@ -3,22 +3,21 @@
   "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
   "pipeline_type": "studio-suppose",
   "stage": "story_script",
-  "status": "awaiting_human",
-  "timestamp": "2026-11-28T07:03:33.098436+00:00",
+  "status": "completed",
+  "timestamp": "2026-12-02T15:32:44.996046+00:00",
   "checkpoint_policy": "manual_all",
   "human_approval_required": true,
-  "human_approved": false,
+  "human_approved": true,
   "artifacts": {
     "g2_files": {
       "script_md": "script.md",
       "cast_pass": "cast-pass.yaml",
       "claims_md": "claims.md",
-      "voices": "voices.yaml",
-      "shots": "shots.yaml",
-      "custom_shots": "custom/Shots.tsx",
-      "cut": "render/cut-720p.mp4",
-      "review_page": "review/story_script.html",
-      "review_artifact": "https://claude.ai/code/artifact/0ef4ef4f-6cf2-4de2-bb66-3fb81d12fd3d",
+      "cut": "renders/muscles-1080p.mp4",
+      "words": "narration/words.json",
+      "lab_source": "channels/say-suppose/lab/depth-poc (Remotion + three.js), branch claude/practical-greider-e78090",
+      "costs": "costs.md",
+      "decisions": "decision_log.json (d-003)",
       "qc": "qc/story_script.json"
     }
   },
@@ -30,7 +29,21 @@
       "Art: the 22 credits G1 approved, spent exactly (balance 1701.64 -> 1679.64); jobs in art.yaml, spend in costs.md.",
       "Character voice seeds were picked from pitch measurements, not by ear; sweeps are in audio/sweep/.",
       "No score: the channel library has no scores yet.",
-      "The owner did not get the script read and listen before animation; it comes with the cut."
-    ]
+      "The owner did not get the script read and listen before animation; it comes with the cut.",
+      "2026-12-02: the 3D lab film (1080p, Luc narration) replaces the v1 2D cut-720p this checkpoint first named (decision_log d-003); the owner reviews the story on that film. omni qc story_script passes on it."
+    ],
+    "approval": {
+      "by": "priyanshu.kushwaha",
+      "at": "2026-12-02T15:32:44.961274+00:00",
+      "via": "omni approve",
+      "proof": "ee2fe3f52c4cbe05133682e1e31204eabb3b6515dfede7a1ff7c71c67a3c8d70",
+      "media": {
+        "media": "channels/say-suppose/videos/2026-11-28_what-if-your-muscles-were-100x-stronger/renders/muscles-1080p.mp4",
+        "sha256": "df9581fdf7bb55271667f7b10a5b4e5ab959dd8f7842b30d3ad387225f608e14",
+        "at": "2026-12-02T15:32:44.961274+00:00",
+        "proof": "7d139d6ca2839b5fe2ef057bc5b273c5025822c2e7f67c28afa71ab39bbe51e3"
+      },
+      "note": "Owner in chat 2026-12-02: 'approve and proceed', on the 1080p 3D film"
+    }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+  "pipeline_type": "studio-suppose",
+  "stage": "final_watch",
+  "status": "awaiting_human",
+  "timestamp": "2026-12-02T15:35:23.240347+00:00",
+  "checkpoint_policy": "manual_all",
+  "human_approval_required": true,
+  "human_approved": false,
+  "artifacts": {
+    "g4_files": {
+      "watch": "renders/muscles-1080p.mp4",
+      "qc": "qc/final_watch.json",
+      "captions": "subtitles/en.srt"
+    }
+  },
+  "style_playbook": "say-suppose",
+  "metadata": {
+    "notes": [
+      "G4 awaits the owner: watch renders/muscles-1080p.mp4 at 1x with one or two cold viewers; only the owner approves.",
+      "omni qc final_watch passes: loudness, clicks, similarity, opening."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+  "pipeline_type": "studio-suppose",
+  "stage": "final_edit",
+  "status": "completed",
+  "timestamp": "2026-12-02T15:33:12.578055+00:00",
+  "checkpoint_policy": "manual_all",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "g3_files": {
+      "cut": "renders/muscles-1080p.mp4",
+      "words": "narration/words.json",
+      "lab_source": "channels/say-suppose/lab/depth-poc (Remotion + three.js), branch claude/practical-greider-e78090",
+      "costs": "costs.md",
+      "decisions": "decision_log.json (d-003)",
+      "qc": "qc/final_edit.json",
+      "music": "channels/say-suppose/lab/depth-poc/audio/music_cues.json (take B, free plan)"
+    }
+  },
+  "style_playbook": "say-suppose",
+  "metadata": {
+    "notes": [
+      "G3 picture lock on renders/muscles-1080p.mp4: Luc narration, title, end card, take B music, ambience -10 dB.",
+      "omni qc final_edit passes: loudness -16.1 LUFS / -3.5 dBTP, clicks, similarity, opening."
+    ],
+    "approval": {
+      "by": "priyanshu.kushwaha",
+      "at": "2026-12-02T15:33:12.543229+00:00",
+      "via": "omni approve",
+      "proof": "d22499de00f476abcdf608cb6985821158a1d93a84cd6915bab1442f9b512139",
+      "media": {
+        "media": "channels/say-suppose/videos/2026-11-28_what-if-your-muscles-were-100x-stronger/renders/muscles-1080p.mp4",
+        "sha256": "df9581fdf7bb55271667f7b10a5b4e5ab959dd8f7842b30d3ad387225f608e14",
+        "at": "2026-12-02T15:33:12.543229+00:00",
+        "proof": "edbbd897ec2f29db875e66f93f9e4780e78165101158e5c3227ab94f2e3dd2bb"
+      },
+      "note": "Owner in chat 2026-12-02: 'approve and proceed', on renders/muscles-1080p.mp4"
+    }
+  }
+}

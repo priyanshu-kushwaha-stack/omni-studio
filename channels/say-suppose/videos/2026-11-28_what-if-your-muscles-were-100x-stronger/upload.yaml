@@ -1,0 +1,43 @@
+# Private upload request for `omni upload` (G5). Agents never upload; the owner runs --run and makes it public by hand.
+file: renders/muscles-1080p.mp4   # the 1080p 3D lab film G3 signed (git-ignored, like every render)
+thumbnail: renders/packaging/thumb_16.png   # the owner's G1 pick, 2026-11-28: thumb 16, the crowd circle and the peeled door
+captions:   # the script's own words, timed to the film's narration by local Whisper (narration/words.json)
+  en: subtitles/en.srt
+title: What If Your Muscles Were 100x Stronger?
+description: |-
+  This morning you couldn't open a jam jar. Tonight a train door lies peeled open at your feet. Every muscle in your body now pulls a hundred times harder, and nothing else changed: the same bones, the same tendons, the same nerves.
+
+  What is the first thing you would lift? Tell us in the comments. The best what-ifs become videos.
+
+  Chapters
+  0:00 The platform
+  0:55 The morning after
+  2:01 The jump, the throw, the gym
+  3:10 The cost
+  4:00 Gran
+  4:37 The doors
+  5:34 Is any of this real?
+
+  The strength is made up. The numbers are real:
+  - Adult grip strength norms: Mathiowetz et al. (1985), as tabulated at https://pabau.com/templates/grip-strength-norms/
+  - Human bite force, up to about 700 newtons: https://biologyinsights.com/how-much-bite-power-does-a-human-have/
+  - A bull African elephant weighs up to 6 tonnes: WWF https://www.wwf.org.uk/learn/wildlife/african-elephants
+  - Vertical jump norms: https://www.topendsports.com/testing/norms/vertical-jump.htm
+  - Falling objects and kinetic energy: OpenStax College Physics 2e, 2.7 and 7.2
+    https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects
+    https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem
+  - Fastest baseball pitch, 170 km/h: Guinness World Records https://www.guinnessworldrecords.com/world-records/fastest-baseball-pitch-male
+  - Heaviest deadlift, 510 kg: Guinness World Records https://www.guinnessworldrecords.com/world-records/heaviest-deadlift
+  - The Achilles tendon carries up to about 12 times body weight in running: Komi (1990), J Biomech, PMID 2081741
+  - Pelvic avulsion fractures in young athletes: Rossi and Dragoni (2001), Skeletal Radiology, PMID 11357449
+  - Tendon sensors that make a muscle ease off (the Golgi tendon reflex): https://en.wikipedia.org/wiki/Golgi_tendon_reflex
+  - The harder a muscle pulls, the noisier its force: Harris and Wolpert (1998), Nature, PMID 9723616
+  - Tendon rupture under a single heavy load: StatPearls https://www.ncbi.nlm.nih.gov/sites/books/NBK513235/
+  - The boy in Berlin born without working myostatin: Schuelke et al. (2004), NEJM 350:2682-8; reported at https://www.nbcnews.com/id/wbna5278028
+
+  Narrated with an AI voice. Animated in 3D, in code.
+tags: [what if, super strength, muscles, myostatin, human body, science, animated story, say suppose]
+made_for_kids: false
+# Altered or synthetic content: false, the owner's answer on 2026-12-02 ("No"). The disclosure is for realistic content a viewer
+# could mistake for real people, places or events; this is stylised 3D animation with a fictional narrator.
+contains_synthetic_media: false

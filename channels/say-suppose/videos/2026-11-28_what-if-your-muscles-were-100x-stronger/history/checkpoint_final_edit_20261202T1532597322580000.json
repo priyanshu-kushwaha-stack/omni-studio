@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+  "pipeline_type": "studio-suppose",
+  "stage": "final_edit",
+  "status": "awaiting_human",
+  "timestamp": "2026-12-02T15:32:59.732258+00:00",
+  "checkpoint_policy": "manual_all",
+  "human_approval_required": true,
+  "human_approved": false,
+  "artifacts": {
+    "g3_files": {
+      "cut": "renders/muscles-1080p.mp4",
+      "words": "narration/words.json",
+      "lab_source": "channels/say-suppose/lab/depth-poc (Remotion + three.js), branch claude/practical-greider-e78090",
+      "costs": "costs.md",
+      "decisions": "decision_log.json (d-003)",
+      "qc": "qc/final_edit.json",
+      "music": "channels/say-suppose/lab/depth-poc/audio/music_cues.json (take B, free plan)"
+    }
+  },
+  "style_playbook": "say-suppose",
+  "metadata": {
+    "notes": [
+      "G3 picture lock on renders/muscles-1080p.mp4: Luc narration, title, end card, take B music, ambience -10 dB.",
+      "omni qc final_edit passes: loudness -16.1 LUFS / -3.5 dBTP, clicks, similarity, opening."
+    ]
+  }
+}

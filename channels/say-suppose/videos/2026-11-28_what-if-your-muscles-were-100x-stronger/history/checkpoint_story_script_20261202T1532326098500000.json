@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "project_id": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+  "pipeline_type": "studio-suppose",
+  "stage": "story_script",
+  "status": "awaiting_human",
+  "timestamp": "2026-12-02T15:32:32.609850+00:00",
+  "checkpoint_policy": "manual_all",
+  "human_approval_required": true,
+  "human_approved": false,
+  "artifacts": {
+    "g2_files": {
+      "script_md": "script.md",
+      "cast_pass": "cast-pass.yaml",
+      "claims_md": "claims.md",
+      "cut": "renders/muscles-1080p.mp4",
+      "words": "narration/words.json",
+      "lab_source": "channels/say-suppose/lab/depth-poc (Remotion + three.js), branch claude/practical-greider-e78090",
+      "costs": "costs.md",
+      "decisions": "decision_log.json (d-003)",
+      "qc": "qc/story_script.json"
+    }
+  },
+  "style_playbook": "say-suppose",
+  "metadata": {
+    "notes": [
+      "G2 story lock awaits the owner: watch render/cut-720p.mp4 and read the review page; only the owner runs omni approve.",
+      "omni qc story_script: claims, cast_claims and clicks pass.",
+      "Art: the 22 credits G1 approved, spent exactly (balance 1701.64 -> 1679.64); jobs in art.yaml, spend in costs.md.",
+      "Character voice seeds were picked from pitch measurements, not by ear; sweeps are in audio/sweep/.",
+      "No score: the channel library has no scores yet.",
+      "The owner did not get the script read and listen before animation; it comes with the cut.",
+      "2026-12-02: the 3D lab film (1080p, Luc narration) replaces the v1 2D cut-720p this checkpoint first named (decision_log d-003); the owner reviews the story on that film. omni qc story_script passes on it."
+    ]
+  }
+}
