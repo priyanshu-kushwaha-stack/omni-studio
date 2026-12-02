@@ -48,5 +48,5 @@ f04b781e. Caption and readout added locally; files are not in git.
 |---|---|---|---|
 | What If AI Predicted Every Choice You Make? | D1Zr-AkkwFc | B (936c53fc) | yes, saved and reloaded |
 | What If You Saw Who Wants You to Fail? | 9XdddTnb0H0 | B (c2011cbe) | yes, saved and reloaded |
-| What If AI Rented Your Brain While You Slept? | Rw9Mb1morvA | B (c0a56f0b) | no: an A/B thumbnail test is running (3 variants); left for the owner |
-| What If You Could Pause Time for 10 Seconds a Day? | -si5nCzgQl8 | B (f04b781e) | no: its thumbnail carries a "Test" label (A/B test); left for the owner |
+| What If AI Rented Your Brain While You Slept? | Rw9Mb1morvA | B (c0a56f0b) | yes, saved and reloaded: owner said "Yes, end the tests"; test stopped with THAT'S ME? as the winner, then the experiment deleted for the upload |
+| What If You Could Pause Time for 10 Seconds a Day? | -si5nCzgQl8 | B (f04b781e) | yes, saved and reloaded: A/B experiment deleted for the upload (owner, "Yes, end the tests") |
