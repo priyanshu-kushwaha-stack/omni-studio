@@ -4,7 +4,7 @@
   "pipeline_type": "studio-suppose",
   "stage": "publish_prep",
   "status": "awaiting_human",
-  "timestamp": "2026-12-02T15:54:50.604996+00:00",
+  "timestamp": "2026-12-02T16:19:52.680701+00:00",
   "checkpoint_policy": "manual_all",
   "human_approval_required": true,
   "human_approved": false,
@@ -12,7 +12,7 @@
     "g5_files": {
       "upload": "upload.yaml",
       "file": "renders/muscles-1080p.mp4",
-      "thumbnail": "renders/packaging/thumb_16.png",
+      "thumbnail": "renders/packaging/thumb3d_1.jpg",
       "captions": "subtitles/en.srt",
       "qc": "qc/publish_prep.json"
     }
@@ -21,7 +21,8 @@
   "metadata": {
     "notes": [
       "G5 awaits the owner: read upload.yaml (title, description, tags, kids and AI answers); approval signs the file and that metadata. Upload stays private and only on the owner's exact request.",
-      "omni qc publish_prep passes: claims, cast_claims, loudness, clicks, similarity, upload_request, opening, deliverable."
+      "omni qc publish_prep passes: claims, cast_claims, loudness, clicks, similarity, upload_request, opening, deliverable.",
+      "2026-12-02: thumbnail changed to thumb3d_1.jpg (owner's pick, 3D look); omni qc publish_prep re-run, all pass."
     ]
   }
 }

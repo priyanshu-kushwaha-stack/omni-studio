@@ -1,6 +1,6 @@
 # Private upload request for `omni upload` (G5). Agents never upload; the owner runs --run and makes it public by hand.
 file: renders/muscles-1080p.mp4   # the 1080p 3D lab film G3 signed (git-ignored, like every render)
-thumbnail: renders/packaging/thumb_16.png   # the owner's G1 pick, 2026-11-28: thumb 16, the crowd circle and the peeled door
+thumbnail: renders/packaging/thumb3d_1.jpg   # the owner's pick, 2026-12-02: G1's thumb 16 scene redone in the 3D film's look (GPT Image 2.6, job 27cc1eb0)
 captions:   # the script's own words, timed to the film's narration by local Whisper (narration/words.json)
   en: subtitles/en.srt
 title: What If Your Muscles Were 100x Stronger?

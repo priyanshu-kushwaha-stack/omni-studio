@@ -11,11 +11,12 @@ Higgsfield bills credits from the owner's plan (no dollar rate), so this file re
 | 2026-11-28 | story_script (G2) | Higgsfield generate_image_batch, GPT Image 2.6 (high, 2k, 16:9) | the G1 art quote, round 2: train door close plate, two parts sheets | 6 (balance 1701.64 to 1679.64 for both rounds) | same | 2a281048, 452555b1, 95a9fd42 |
 | 2026-12-01 | final_edit (G3) | ElevenLabs TTS, Luc (owner's Creator account) | narrator lines for the 3D lab film | 44.4 Luc credits, over the 35 quoted | "lets change the voice using what we had finalised", in chat | lab/depth-poc/audio/luc_narration.py |
 | 2026-12-02 | final_edit (G3) | ElevenLabs Music, eleven_music_v2_5, instrumental (owner's **free** account) | four cues x two takes, take B of each used | 5,130 free-plan credits, as quoted | "lets go with this" and "use the free one first", in chat | flow v3SO3UFC5q1ccBtIjvZx |
+| 2026-12-02 | publish_prep (G5) | Higgsfield generate_image_batch, GPT Image 2.6 (high, 2k, 16:9), three 3D film frames as references | three thumbnail raws in the 3D film's look | 6 (balance 1389.64 before) | "Yes, 6 credits", in chat | 27cc1eb0, cd44a677, bf63cbae |
 
 The G1 art quote (22 credits, art.yaml) is fully spent, with no retakes. The prompts went out as quoted; in the two
 parts sheets, the placeholder "(the ... lineup job, once made, figure 2)" was sent as "(the ... lineup, figure 2)",
 with that lineup job attached as the reference.
 
-Total so far: 52 Higgsfield credits (30 thumbnails + 22 art), 44.4 ElevenLabs Creator credits (Luc) and 5,130 ElevenLabs free-plan credits (music).
+Total so far: 58 Higgsfield credits (36 thumbnails + 22 art), 44.4 ElevenLabs Creator credits (Luc) and 5,130 ElevenLabs free-plan credits (music).
 
 The music is free-plan output, not licensed for commercial use: the owner chose on 2026-12-02 to keep it, so this video stays unmonetised unless the cues are regenerated on the Creator account.
