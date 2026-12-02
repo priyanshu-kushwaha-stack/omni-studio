@@ -1,0 +1,44 @@
+{
+  "channel": "say-suppose",
+  "video": "2026-11-28_what-if-your-muscles-were-100x-stronger",
+  "youtube_video_id": "l1E266A_TNA",
+  "requested": {
+    "title": "What If Your Muscles Were 100x Stronger?",
+    "description": "This morning you couldn't open a jam jar. Tonight a train door lies peeled open at your feet. Every muscle in your body now pulls a hundred times harder, and nothing else changed: the same bones, the same tendons, the same nerves.\n\nWhat is the first thing you would lift? Tell us in the comments. The best what-ifs become videos.\n\nChapters\n0:00 The platform\n0:55 The morning after\n2:01 The jump, the throw, the gym\n3:10 The cost\n4:00 Gran\n4:37 The doors\n5:34 Is any of this real?\n\nThe strength is made up. The numbers are real:\n- Adult grip strength norms: Mathiowetz et al. (1985), as tabulated at https://pabau.com/templates/grip-strength-norms/\n- Human bite force, up to about 700 newtons: https://biologyinsights.com/how-much-bite-power-does-a-human-have/\n- A bull African elephant weighs up to 6 tonnes: WWF https://www.wwf.org.uk/learn/wildlife/african-elephants\n- Vertical jump norms: https://www.topendsports.com/testing/norms/vertical-jump.htm\n- Falling objects and kinetic energy: OpenStax College Physics 2e, 2.7 and 7.2\n  https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects\n  https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem\n- Fastest baseball pitch, 170 km/h: Guinness World Records https://www.guinnessworldrecords.com/world-records/fastest-baseball-pitch-male\n- Heaviest deadlift, 510 kg: Guinness World Records https://www.guinnessworldrecords.com/world-records/heaviest-deadlift\n- The Achilles tendon carries up to about 12 times body weight in running: Komi (1990), J Biomech, PMID 2081741\n- Pelvic avulsion fractures in young athletes: Rossi and Dragoni (2001), Skeletal Radiology, PMID 11357449\n- Tendon sensors that make a muscle ease off (the Golgi tendon reflex): https://en.wikipedia.org/wiki/Golgi_tendon_reflex\n- The harder a muscle pulls, the noisier its force: Harris and Wolpert (1998), Nature, PMID 9723616\n- Tendon rupture under a single heavy load: StatPearls https://www.ncbi.nlm.nih.gov/sites/books/NBK513235/\n- The boy in Berlin born without working myostatin: Schuelke et al. (2004), NEJM 350:2682-8; reported at https://www.nbcnews.com/id/wbna5278028\n\nNarrated with an AI voice. Animated in 3D, in code.",
+    "tags": [
+      "what if",
+      "super strength",
+      "muscles",
+      "myostatin",
+      "human body",
+      "science",
+      "animated story",
+      "say suppose"
+    ],
+    "categoryId": "27",
+    "language": "en",
+    "privacyStatus": "private",
+    "madeForKids": false,
+    "containsSyntheticMedia": false
+  },
+  "readback": {
+    "found": true,
+    "id": "l1E266A_TNA",
+    "channelId": "UC_Ve59ry_JYiX8sUaSOV8sQ",
+    "privacyStatus": "private",
+    "publishAt": null,
+    "selfDeclaredMadeForKids": false,
+    "madeForKids": false,
+    "containsSyntheticMedia": null
+  },
+  "readback_problems": [
+    "containsSyntheticMedia reads back None, asked False"
+  ],
+  "captions": [
+    {
+      "language": "en",
+      "file": "subtitles/en.srt",
+      "id": "AUieDaZhpNeh6vC47_xq7NJih3SYsRgNgoqcVMkcqc0t"
+    }
+  ]
+}
