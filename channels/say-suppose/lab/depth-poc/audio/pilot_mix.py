@@ -11,6 +11,7 @@ Lab code: not the kit.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -23,6 +24,8 @@ sys.path.insert(0, str(ROOT / "core/engines/suppose/scripts"))
 import sfx  # noqa: E402
 
 SR = sfx.SR
+# every ambience bed (rooms, drones, wind, hum, traffic) goes through fade_bed; BED_DB lowers them all at once (owner, 2026-12-02: -10 dB, the old 0 dB read as background noise)
+BED_GAIN = 10 ** (float(os.environ.get("BED_DB", "-10")) / 20)
 D2, A2, D4, FS4, A4, D5, A5 = 73.42, 110.0, 293.66, 369.99, 440.0, 587.33, 880.0
 
 
@@ -30,7 +33,7 @@ def fade_bed(n: int, pts: list[tuple[float, float]]) -> np.ndarray:
     """A gain curve through (time, gain) points, linear between them."""
     t = np.arange(n) / SR
     ts, gs = zip(*pts, strict=True)
-    return np.interp(t, ts, gs)
+    return np.interp(t, ts, gs) * BED_GAIN
 
 
 def pink(rng: np.random.Generator, n: int) -> np.ndarray:
