@@ -36,3 +36,17 @@ A/B/C was chosen on the first look.
 - Signed-out fetch of `https://www.youtube.com/@SaySuppose`: name, description and keywords match `about.md`;
   the served picture and banner are the uploaded files.
 - Country is not on the public page; it was read back as India in Studio before "Settings saved".
+
+## 2026-12-03: older videos' thumbnails in the 3D look
+
+The owner asked for every older video's thumbnail to match the new 3D look ("3D look for all", then "All B").
+Higgsfield GPT Image 2.6 (high, 2k, 16:9), the old thumbnail plus a 3D film frame as references, two options per
+video: 16 credits (8 images x 2), jobs 90a44287, 936c53fc, aefcdd49, c2011cbe, c798dd6d, c0a56f0b, 6ecaa91d,
+f04b781e. Caption and readout added locally; files are not in git.
+
+| Video | id | Pick | Set in Studio |
+|---|---|---|---|
+| What If AI Predicted Every Choice You Make? | D1Zr-AkkwFc | B (936c53fc) | yes, saved and reloaded |
+| What If You Saw Who Wants You to Fail? | 9XdddTnb0H0 | B (c2011cbe) | yes, saved and reloaded |
+| What If AI Rented Your Brain While You Slept? | Rw9Mb1morvA | B (c0a56f0b) | no: an A/B thumbnail test is running (3 variants); left for the owner |
+| What If You Could Pause Time for 10 Seconds a Day? | -si5nCzgQl8 | B (f04b781e) | no: its thumbnail carries a "Test" label (A/B test); left for the owner |
