@@ -54,6 +54,29 @@
       ],
       "selected": "higgsfield_gpt_image_2_6",
       "reason": "Owner approved 6, then 12, then 12 credits in chat on 2026-11-28 for three rounds of thumbnails; 30 credits spent"
+    },
+    {
+      "decision_id": "d-003",
+      "stage": "final_edit",
+      "category": "render_runtime_selection",
+      "subject": "The cut that is published",
+      "options_considered": [
+        {
+          "option_id": "lab-3d",
+          "label": "The 3D lab film (channels/say-suppose/lab/depth-poc, Remotion + three.js), Luc narration, take B music, rendered 1080p",
+          "score": 1.0,
+          "reason": "The owner's call on 2026-12-01: 'lets plan to publish it'"
+        },
+        {
+          "option_id": "v1-2d",
+          "label": "The v1 2D first cut (render/cut-720p.mp4 on claude/blissful-noyce-198f07)",
+          "score": 0.2,
+          "reason": "The G2 first cut",
+          "rejected_because": "Replaced by the 3D lab film; the owner judged the 2D look flat (2026-11-28)"
+        }
+      ],
+      "selected": "lab-3d",
+      "reason": "Owner, 2026-12-01 and 2026-12-02: Luc voice, new title and end card, music take B, ambience 10 dB lower, render 1080p, keep the free-plan music, contains_synthetic_media false"
     }
   ]
 }
